@@ -12,8 +12,9 @@ Last updated: 2026-12-11. Plans and decision rules are in the linked plan files;
 | [GAINS Phase 4](#gains-phase-4-perturbation-experiments) | Does the joint direction change relighting more than other directions, for the same change in captured views? | **Complete** | No: it fails the pre-set rule. Normal-only perturbation does as well or better |
 | [GAINS Phase 4 audit](#gains-phase-4-audit) | Do mask errors or interpolation change the Phase 4 result? | **Complete** | No. Two mask errors confirmed and corrected; the verdict stands |
 | [GAINS Phase 5](#gains-phase-5-relighting-aware-directions-and-correction-oracle) | Do relighting-aware joint corrections recover ground truth under held-out light? | **Complete** | No: even the seven-coordinate oracle gains nothing (-0.3%). Do not train a refiner yet; check lighting and geometry first |
-| Learned refiner | | **Not started** | Blocked by the Phase 5 decision |
-| GAINS Phase 6 onwards | To be provided | **Not started** | |
+| [GAINS Phase 6](#gains-phase-6-where-the-relighting-error-comes-from) | How much of the relighting error is normals, materials, light encoding, shadows? | **Complete**, hotdog not interpretable | Normals are a small part. Materials and light encoding dominate but are tied together; missing shadows matter once those are right |
+| [GAINS Phase 7](#gains-phase-7-one-light-against-two) | Does a second observed light make a patch correction transfer to a third? | **Complete** | No: 1.5% gain against a 5% line, and no better than one light. **Patch-refinement experiment closed** |
+| Learned refiner | | **Not started** | Closed by the Phase 7 decision |
 | Roughness-collapse test (hotdog, without the suspected loss term) | Does that loss term cause the collapse? | **Proposed, not run** | Awaiting a decision |
 | [Experiment 0](#experiment-0-shared-geometrypbr-representation) | Do frozen geometry and PBR features share a representation? | **Complete**, plan superseded | A shared code is sufficient; no evidence of a common embedding space |
 | [Experiment 0B](#experiment-0b-learned-compatibility) | Can the two feature sets be mapped separately into compatible codes? | **Complete**, plan superseded | Not supported under the pre-registered rule |
@@ -235,6 +236,58 @@ Image panel (fixed view, chosen before looking): `results/gains/phase5_panel.png
 **Limits.** Development result: both reference lights, all four objects and all patches were used before. The orientation was chosen using reference images from both lights. Four objects cannot support claims about new objects. One seed, one shift per patch. The TensoIR synthetic objects are reserved for confirmation and have not been opened.
 
 **Files.** Raw paired rows: `results/gains/phase5_rows_{native,native_noalign,shipped}.csv.gz`. Tables, including clipping and limit statistics per object: `results/gains/phase5_{native_orientation,native_orientation_noalign,shipped_orientation}.txt`. Checksums of everything kept outside git: `results/gains/MANIFEST.tsv`. Code: `gains_exp/{audit4,oracle5,diag5,orient5,ceiling5,panel5,eval_orient}.py`.
+
+## GAINS Phase 6: where the relighting error comes from
+**Status: complete (2026-12-11).** Protocol: [PHASE6_PROTOCOL.md](experiments/PHASE6_PROTOCOL.md), Part A, with amendment 2. Tables: [current](results/gains/phase6_error_split.txt), [first version](results/gains/phase6_error_split_v1.txt).
+
+**Method.** The dataset has no ground-truth geometry, so a reference geometry is rebuilt from dense clean views (relit images and score cameras excluded). A Monte Carlo renderer with ground-truth albedo and roughness, linear light, shadows and interreflections is compared with the real relit images. Then GAINS factors are swapped for reference ones in all combinations.
+
+**Trust check** (renderer error / GAINS error, at most 0.50 needed):
+
+| Object | Official colour alignment (the frozen gate) | No alignment |
+|---|---|---|
+| chair | 0.36, pass | 0.35 |
+| jugs | 0.43, pass | 0.27 |
+| air_baloons | 0.54, fail | 0.37 |
+| hotdog | 0.76, fail | 0.80 |
+
+Air_baloons fails only because per-channel median alignment tints its cream balloons ([picture](results/gains/phase6_residual_air_baloons.png)). Hotdog fails both ways for a reason not found ([picture](results/gains/phase6_residual_hotdog.png): reference, renderer, GAINS, then 4x errors), so its split is not used. Before amendment 2 (Monte Carlo noise), only chair passed.
+
+**Findings** (chair, jugs, air_baloons; official alignment, RMSE):
+- **Normals are a small part.** Reference normals alone change GAINS error by -17% to +2%. The two reference normal estimates differ by 6 to 8 degrees, against 8 to 11 degrees for GAINS, so small effects are not resolved.
+- **Materials and light encoding dominate, but are not separable.** Linear light alone raises the error 1.2 to 3.6 times, because the learned materials fit the clipped light. With every factor replaced the error is 0.27 to 0.74 of GAINS. Shapley shares are far above 100% with opposite signs, which is the same interaction. No factor is called dominant under the frozen rule, since the split is only trusted in part of the objects.
+- **Shadows and interreflections matter once the rest is right.** Removing them from the reference raises the error 1.4 to 2.3 times. Added to GAINS alone they change little.
+
+## GAINS Phase 7: one light against two
+**Status: complete (2026-12-11).** Protocol, frozen and pushed before any fit: [PHASE7_PROTOCOL.md](experiments/PHASE7_PROTOCOL.md). [Tables](results/gains/phase7_results.txt), [raw rows](results/gains/phase7_rows.csv.gz).
+
+**Question.** Does observing a patch under a second light help correct its normals or materials in a way that improves a third, unseen light? This would need a second observed lighting environment at inference.
+
+**Data.** Synthetic4Relight has images under three lights at the same 200 cameras: the capture light C, `envmap6`, `envmap12`. Only the last two are unseen by GAINS, so they are the primary held-out lights. 54 patches, none excluded. Exposure comes from the light files, not from test images.
+
+**Primary result**: reduction in linear RGB RMS under the held-out light, same cameras, capture change at most 0.005.
+
+| Object | One light, 16 images | One light, 32 images | Two lights, 32 images | Two lights, 16 images | All three (in-sample ceiling) |
+|---|---|---|---|---|---|
+| hotdog | 1.32% | 1.26% | 1.47% | 1.32% | 2.12% |
+| air_baloons | 1.14% | 0.99% | 1.30% | 1.32% | 3.18% |
+| chair | 1.08% | 1.13% | 1.08% | 1.11% | 2.52% |
+| jugs | 2.35% | 0.78% | 2.25% | 1.34% | 9.50% |
+| **Equal-object mean** | **1.47%** | **1.04%** | **1.53%** [0.86, 2.23] | **1.27%** | **4.33%** |
+| held-out `envmap12` | 1.54% | 1.60% | 2.17% | 1.63% | 4.59% |
+| held-out `envmap6` | 1.40% | 0.48% | 0.89% | 0.92% | 4.08% |
+
+**Paired differences** (points): two lights minus one light 0.06 [-0.35, 0.56]; against one light with the same image count 0.49 [0.06, 1.07], mostly jugs; two lights minus one at 16 images each -0.20 [-0.44, 0.04]. All fail the pre-set test (at least 2 points, both folds, 3 of 4 objects).
+
+**Secondary** (two lights): new cameras 1.63%; official alignment 0.57%; tolerance 0.02 3.04%, or -1.44% with official alignment; held-out C (not unseen) 0.16%. Every accepted correction is within 0.005 capture RMS (median 0.0050), and no fit chose zero.
+
+**Highlight panel** ([picture](results/gains/phase7_panel.png)): chair patch 17, `envmap12` held out. Patch RMSE 0.169 for GAINS, 0.172 fitted on C, 0.165 on `envmap6`, 0.170 on both. The error is a broad darkening and colour shift over the whole wooden seat, not a misplaced highlight. This is one patch chosen by a fixed rule.
+
+**Decision.** The full oracle is below 5%, so the patch-refinement experiment is **closed**. The joint, normal-only and material-only comparison was not run, as the protocol requires. Even fitting on the test light itself gives 4.33%, so more lights under the same limit could not be expected to clear the line.
+
+**Limits.** Four objects, one seed, two unseen lights, development data. The light orientation was adopted in Phase 5 after seeing that it fits both lights. One of the two fitting lights is always the capture light, so two *new* fitting lights were tested only with C held out. The result covers rigid patch shifts with the capture light and geometry frozen, not joint re-optimisation of materials, light and shadows. TensoIR was not opened.
+
+---
 
 ## Experiment 0: shared geometry/PBR representation
 **Status: complete (2026-11-03), including the controls round. Plan superseded 2026-12-10.** Procedural objects, frozen Marigold features, 3 seeds, test split evaluated once.

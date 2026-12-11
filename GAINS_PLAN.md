@@ -273,3 +273,10 @@ Protocol and amendment: [experiments/PHASE5_PROTOCOL.md](experiments/PHASE5_PROT
 - Phase 5 decision under the frozen rule: **little to gain**. The seven-coordinate oracle gains -0.3% under held-out light, against a 5% line. The learned refiner is not started.
 - Found on the way: official relighting scoring turns the light 90 degrees away from the reference images. Corrected, Phase 1 relighting is 28.26 dB (paper 28.16).
 - Suggested next: separate the remaining relighting error into normals, shadows and interreflections, and light model.
+
+## Phases 6 and 7
+Protocols: [Phase 6](experiments/PHASE6_PROTOCOL.md), [Phase 7](experiments/PHASE7_PROTOCOL.md). Results: [experiment_results.md](experiment_results.md).
+
+- Phase 6: normals are a small part of the relighting error; materials and light encoding dominate together, and shadows matter once those are right. Hotdog is not interpretable.
+- Phase 7 decision under the frozen rule: **closed**. The full oracle gains 1.5% under a third light against a 5% line, and two lights are no better than one.
+- The learned refiner is not started.

@@ -1,0 +1,64 @@
+patches {'hotdog': '18 of 18, half-split 18', 'air_baloons': '12 of 12, half-split 12', 'chair': '18 of 18, half-split 18', 'jugs': '6 of 6, half-split 6'}
+file-only exposure factors {'hotdog': {'envmap6': [0.8, 0.83, 0.84], 'envmap12': [0.73, 0.76, 0.83]}, 'air_baloons': {'envmap6': [0.75, 0.45, 0.64], 'envmap12': [0.61, 0.52, 0.72]}, 'chair': {'envmap6': [0.75, 0.73, 0.68], 'envmap12': [0.58, 0.56, 0.73]}, 'jugs': {'envmap6': [0.55, 0.56, 0.6], 'envmap12': [0.6, 0.57, 0.72]}}
+official (test-image) factors {'hotdog': {'C': [1.01, 1.0, 0.99], 'envmap6': [1.21, 1.0, 0.64], 'envmap12': [1.17, 0.97, 0.69]}, 'air_baloons': {'C': [1.01, 0.98, 0.99], 'envmap6': [1.2, 0.65, 0.78], 'envmap12': [1.1, 0.58, 0.89]}, 'chair': {'C': [1.0, 0.99, 0.99], 'envmap6': [1.26, 1.1, 0.83], 'envmap12': [1.1, 0.96, 0.93]}, 'jugs': {'C': [0.95, 0.95, 0.94], 'envmap6': [0.79, 0.7, 0.6], 'envmap12': [0.76, 0.66, 0.74]}}
+
+PRIMARY: reduction in linear RGB RMS under the held-out light, fit cameras, tolerance 0.005 (%)
+             ONE  ONE-32  TWO  TWO-EQ  ALL3  patches
+scene                                               
+hotdog      1.32    1.26 1.47    1.32  2.12       18
+air_baloons 1.14    0.99 1.30    1.32  3.18       12
+chair       1.08    1.13 1.08    1.11  2.52       18
+jugs        2.35    0.78 2.25    1.34  9.50        6
+equal-object {'ONE': 1.47, 'ONE-32': 1.04, 'TWO': 1.53, 'TWO-EQ': 1.27, 'ALL3': 4.33}
+  ONE       1.47 [0.81, 2.24]  leave-one-object-out 1.18 to 1.60  patches made worse 9%
+  ONE-32    1.04 [0.32, 1.79]  leave-one-object-out 0.97 to 1.13  patches made worse 15%
+  TWO       1.53 [0.86, 2.23]  leave-one-object-out 1.29 to 1.67  patches made worse 17%
+  TWO-EQ    1.27 [0.67, 1.90]  leave-one-object-out 1.25 to 1.33  patches made worse 17%
+  ALL3      4.33 [3.11, 5.76]  leave-one-object-out 2.61 to 5.07  patches made worse 2%
+
+held-out envmap12
+             ONE  ONE-32  TWO  TWO-EQ  ALL3  only C  only envmap6
+scene                                                            
+hotdog      1.40    1.33 1.57    1.46  2.27    1.12          1.68
+air_baloons 1.29    1.16 1.23    1.55  3.84    0.87          1.72
+chair       1.11    1.13 1.21    1.05  2.01    0.49          1.74
+jugs        2.36    2.79 4.66    2.44 10.22    3.82          0.90
+equal-object {'ONE': 1.54, 'ONE-32': 1.6, 'TWO': 2.17, 'TWO-EQ': 1.63, 'ALL3': 4.59, 'only C': 1.57, 'only envmap6': 1.51}
+
+held-out envmap6
+             ONE  ONE-32   TWO  TWO-EQ  ALL3  only C  only envmap12
+scene                                                              
+hotdog      1.24    1.19  1.37    1.18  1.97    0.79           1.69
+air_baloons 0.98    0.82  1.36    1.09  2.52    0.62           1.34
+chair       1.04    1.14  0.96    1.17  3.03    0.23           1.85
+jugs        2.33   -1.23 -0.15    0.24  8.79    1.90           2.77
+equal-object {'ONE': 1.4, 'ONE-32': 0.48, 'TWO': 0.89, 'TWO-EQ': 0.92, 'ALL3': 4.08, 'only C': 0.88, 'only envmap12': 1.92}
+
+PAIRED DIFFERENCES
+  TWO - ONE:   0.06 points [-0.35, 0.56] | folds 0.63, -0.51 | objects {'hotdog': 0.15, 'air_baloons': 0.16, 'chair': 0.01, 'jugs': -0.09} | pre-set test fail
+  TWO - ONE-32:   0.49 points [0.06, 1.07] | folds 0.57, 0.41 | objects {'hotdog': 0.21, 'air_baloons': 0.31, 'chair': -0.05, 'jugs': 1.47} | pre-set test fail
+  TWO-EQ - ONE:  -0.20 points [-0.44, 0.04] | folds 0.08, -0.48 | objects {'hotdog': 0.0, 'air_baloons': 0.18, 'chair': 0.03, 'jugs': -1.01} | pre-set test fail
+
+SECONDARY (equal-object means, %)
+  new cameras                            {'ONE': 1.27, 'ONE-32': 1.65, 'TWO': 1.63, 'TWO-EQ': 1.32, 'ALL3': 3.38}
+  official alignment                     {'ONE': 0.59, 'ONE-32': 0.16, 'TWO': 0.57, 'TWO-EQ': 0.04, 'ALL3': 2.49}
+  official alignment, new cameras        {'ONE': 0.15, 'ONE-32': 0.8, 'TWO': 0.53, 'TWO-EQ': 0.14, 'ALL3': 1.22}
+  tolerance 0.02                         {'ONE': 2.94, 'ONE-32': 2.98, 'TWO': 3.04, 'TWO-EQ': 3.31, 'ALL3': 10.34}
+  tolerance 0.02, official alignment     {'ONE': -2.66, 'ONE-32': -2.55, 'TWO': -1.44, 'TWO-EQ': -1.85, 'ALL3': 1.16}
+  held-out C (not unseen)                {'ONE': -0.54, 'ONE-32': 0.14, 'TWO': 0.16, 'TWO-EQ': -0.39, 'ALL3': 2.38}
+
+Achieved capture RMS, step, zero solutions, own fitting-light gain
+           capture_median  capture_max  step_median  step_max   zero  fit_gain
+tau  cond                                                                     
+0.01 eq1           0.0050       0.0050       0.0339    0.2000 0.0000    3.6952
+     eq2           0.0050       0.0050       0.0355    0.2000 0.0000    3.5124
+     one           0.0050       0.0050       0.0326    0.2000 0.0000    4.1406
+     two           0.0050       0.0050       0.0330    0.2000 0.0000    3.0764
+0.02 eq1           0.0200       0.0200       0.1594    0.2000 0.0000   10.6479
+     eq2           0.0200       0.0200       0.1668    0.2000 0.0000   10.1132
+     one           0.0200       0.0200       0.1653    0.2000 0.0000   12.8716
+     two           0.0179       0.0200       0.1727    0.2000 0.0000    8.0077
+
+DECISION
+  two lights help: False | lighting diversity at equal image count helps: False 
+  TWO gain 1.53% -> below 5%: CLOSE the patch-refinement experiment
