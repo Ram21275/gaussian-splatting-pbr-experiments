@@ -1,0 +1,74 @@
+
+=== official alignment, reference normals: surfel ===
+RMSE, closure ratio (gate: object mean <= 0.5), and Shapley change as % of GAINS MSE
+         scene     light  gains  closure  ratio       N        M        L       T
+0       hotdog   envmap6  0.081    0.077  0.948  -7.355   33.916  -37.808  21.376
+1       hotdog  envmap12  0.089    0.051  0.575   1.458   48.608   -7.235  24.054
+2  air_baloons   envmap6  0.052    0.039  0.740   3.733  159.271 -103.872 -13.841
+3  air_baloons  envmap12  0.061    0.021  0.348   6.812   77.888  -19.164  22.336
+4        chair   envmap6  0.051    0.023  0.453   7.929  226.382 -157.471   2.634
+5        chair  envmap12  0.073    0.020  0.270   0.993   84.101  -14.106  21.746
+6         jugs   envmap6  0.024    0.012  0.486  16.289  616.986 -579.979  23.071
+7         jugs  envmap12  0.022    0.008  0.369  41.232  218.921 -157.870 -15.865
+             ratio      N       M       L      T
+scene                                           
+hotdog        0.76  -2.95   41.26  -22.52  22.71
+air_baloons   0.54   5.27  118.58  -61.52   4.25
+chair         0.36   4.46  155.24  -85.79  12.19
+jugs          0.43  28.76  417.95 -368.92   3.60
+gate {'hotdog': False, 'air_baloons': False, 'chair': True, 'jugs': True}
+equal-object {'ratio': 0.52, 'N': 8.89, 'M': 183.26, 'L': -134.69, 'T': 10.69}
+
+=== official alignment, reference normals: mesh ===
+RMSE, closure ratio (gate: object mean <= 0.5), and Shapley change as % of GAINS MSE
+         scene     light  gains  closure  ratio       N        M        L       T
+0       hotdog   envmap6  0.081    0.078  0.968 -20.929   36.368  -39.108  30.004
+1       hotdog  envmap12  0.089    0.051  0.570  -4.979   54.700   -9.243  27.082
+2  air_baloons   envmap6  0.052    0.034  0.641 -14.643  180.906 -100.559  -6.779
+3  air_baloons  envmap12  0.061    0.020  0.324   2.206   85.295  -23.345  25.322
+4        chair   envmap6  0.051    0.023  0.457 -11.477  246.383 -160.316   4.502
+5        chair  envmap12  0.073    0.021  0.287  -4.234   89.241  -16.782  23.534
+6         jugs   envmap6  0.024    0.013  0.533 -19.400  681.546 -573.733 -16.815
+7         jugs  envmap12  0.022    0.008  0.370 -73.479  406.667 -220.615 -26.284
+             ratio      N       M       L      T
+scene                                           
+hotdog        0.77 -12.95   45.53  -24.18  28.54
+air_baloons   0.48  -6.22  133.10  -61.95   9.27
+chair         0.37  -7.86  167.81  -88.55  14.02
+jugs          0.45 -46.44  544.11 -397.17 -21.55
+gate {'hotdog': False, 'air_baloons': True, 'chair': True, 'jugs': True}
+equal-object {'ratio': 0.52, 'N': -18.37, 'M': 222.64, 'L': -142.96, 'T': 7.57}
+
+=== no alignment, reference normals: surfel ===
+RMSE, closure ratio (gate: object mean <= 0.5), and Shapley change as % of GAINS MSE
+         scene     light  gains  closure  ratio       N        M        L       T
+0       hotdog   envmap6  0.086    0.083  0.966  -9.682  -19.554   -5.131  40.970
+1       hotdog  envmap12  0.097    0.062  0.639   3.806  -62.681   49.392  68.639
+2  air_baloons   envmap6  0.052    0.026  0.502   6.405   27.413   32.929   8.070
+3  air_baloons  envmap12  0.066    0.016  0.237   2.237  -31.020   63.102  60.068
+4        chair   envmap6  0.057    0.023  0.402   4.083   59.534   28.991  -8.796
+5        chair  envmap12  0.070    0.020  0.290  -0.455  -55.640   74.525  73.162
+6         jugs   envmap6  0.035    0.010  0.294  10.934  136.723 -115.780  59.501
+7         jugs  envmap12  0.036    0.009  0.240  14.191   46.134    5.447  28.481
+             ratio      N      M      L      T
+scene                                         
+hotdog        0.80  -2.94 -41.12  22.13  54.80
+air_baloons   0.37   4.32  -1.80  48.02  34.07
+chair         0.35   1.81   1.95  51.76  32.18
+jugs          0.27  12.56  91.43 -55.17  43.99
+gate {'hotdog': False, 'air_baloons': True, 'chair': True, 'jugs': True}
+equal-object {'ratio': 0.45, 'N': 3.94, 'M': 12.61, 'L': 16.68, 'T': 41.26}
+
+RMSE ladder (aligned): one factor swapped from GAINS | one factor reverted from the reference
+         scene     light   gains      +N      +M      +L      +T     ref      -N      -M      -L      -T   refT0   refT1   refT2   refT3
+0       hotdog   envmap6  0.0809  0.0792  0.0934  0.1138  0.0792  0.0767  0.0678  0.1167  0.0898  0.0959  0.0959  0.0983  0.0801  0.0767
+1       hotdog  envmap12  0.0892  0.0885  0.0751  0.0970  0.0861  0.0513  0.0534  0.0921  0.0561  0.0797  0.0797  0.0801  0.0556  0.0513
+2  air_baloons   envmap6  0.0525  0.0508  0.0627  0.1002  0.0537  0.0388  0.0411  0.1157  0.0705  0.0526  0.0526  0.0505  0.0418  0.0388
+3  air_baloons  envmap12  0.0613  0.0599  0.0378  0.0745  0.0590  0.0213  0.0253  0.0672  0.0363  0.0490  0.0490  0.0467  0.0250  0.0213
+4        chair   envmap6  0.0506  0.0501  0.0620  0.1216  0.0534  0.0229  0.0279  0.1184  0.0735  0.0427  0.0427  0.0439  0.0274  0.0229
+5        chair  envmap12  0.0734  0.0749  0.0452  0.0902  0.0692  0.0198  0.0223  0.0764  0.0390  0.0452  0.0452  0.0459  0.0227  0.0198
+6         jugs   envmap6  0.0239  0.0211  0.0183  0.0857  0.0262  0.0116  0.0121  0.0812  0.0182  0.0190  0.0190  0.0194  0.0119  0.0116
+7         jugs  envmap12  0.0223  0.0186  0.0139  0.0474  0.0263  0.0082  0.0082  0.0424  0.0115  0.0143  0.0143  0.0138  0.0083  0.0082
+
+normal angle, degrees (hit share, GAINS-surfel mean, GAINS-mesh, surfel-mesh, GAINS-surfel median, alpha)
+{'hotdog': [1.0, 10.1, 12.64, 7.5, 6.77, 1.0], 'air_baloons': [0.99, 7.45, 10.46, 8.4, 5.44, 1.0], 'chair': [1.0, 9.15, 10.8, 6.26, 4.83, 1.0], 'jugs': [1.0, 7.6, 10.56, 7.35, 4.68, 1.0]}

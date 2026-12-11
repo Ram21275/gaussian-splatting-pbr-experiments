@@ -23,7 +23,8 @@ class Env:
     def __init__(s, img, kind="linear"):
         if kind == "official": img = np.clip(official_srgb(np.clip(img, 0, 1)), .001, .999).astype(np.float32)
         s.t = torch.from_numpy(np.ascontiguousarray(img)).float().cuda()[None]; H, W = img.shape[:2]; s.H, s.W = H, W
-        th = (torch.arange(H, device="cuda") + .5) / H * math.pi; s.sin = torch.sin(th); p = (s.t[0].mean(-1) + 1e-4) * s.sin[:, None]; s.p = (p / p.sum()).reshape(-1); s.cdf = s.p.double().cumsum(0)
+        th = (torch.arange(H, device="cuda") + .5) / H * math.pi; s.sin = torch.sin(th); q = F.pad(s.t[0].mean(-1)[None, None], (1, 1, 0, 0), mode="circular"); q = F.max_pool2d(F.pad(q, (0, 0, 1, 1), mode="replicate"), 3, 1)[0, 0]      # neighbourhood maximum: covers bilinear lookups next to a bright texel
+        p = (q + 1e-4) * s.sin[:, None]; s.p = (p / p.sum()).reshape(-1); s.cdf = s.p.double().cumsum(0)
     def __call__(s, d):
         l = F.normalize(d, dim=-1) @ TF.T; uv = torch.stack([torch.atan2(l[..., 0], -l[..., 2]) / (2 * math.pi) + .5, torch.acos(l[..., 1].clamp(-1, 1)) / math.pi], -1)
         return dr.texture(s.t, uv.reshape(1, 1, -1, 2).contiguous(), filter_mode="linear").reshape(*d.shape[:-1], 3)
@@ -103,7 +104,7 @@ class Bake:
 
 
 @torch.no_grad()
-def integrate(mesh, x, v, normals, mats, samplers, envs, baked, eps, ng, k=(96, 96, 64), chunk=3000, f0=.04):
+def integrate(mesh, x, v, normals, mats, samplers, envs, baked, eps, ng, k=(288, 288, 192), chunk=1000, f0=.04):
     """Colours for every (normal set, material set, light, transport level 0/1/2). Directions are shared, weighted by the balance heuristic.
     normals {name:(N,3)}, mats {name:(alb,rough,metal)}; returns {(normal, material, light, level): (N,3)}."""
     out = {(a, b, l, t): [] for a in normals for b in mats for l in envs for t in range(3)}; kc, ke, kg = k

@@ -46,3 +46,7 @@ Same four objects, 54 patches, lights and one training seed as before: a develop
 
 ## Amendments
 **Amendment 1 (2026-12-11).** Part B is withdrawn before it ran and replaced by `PHASE7_PROTOCOL.md`, at the user's request: it had no equal-image-count control. Only a one-patch code test (jugs patch 0) had been seen. Part A is unchanged and was running at the time, with no result yet.
+
+**Amendment 2 (2026-12-11), after seeing the first Part A result.** Residual images showed Monte Carlo noise: bright dots next to small bright light texels, and grain. Light sampling now covers bilinear neighbours of bright texels and the sample counts are tripled. Nothing else changes, including the gate. The first version is kept in `phase6/v1` and reported next to the new one. The first hotdog attempt ran out of GPU memory and was repeated.
+
+Also seen: on multi-coloured objects the official per-channel median alignment adds error of its own (red balloons set the scale, cream ones turn green). The gate stays on the aligned metric as frozen; the unaligned result, which was already a planned output, is reported beside it.
