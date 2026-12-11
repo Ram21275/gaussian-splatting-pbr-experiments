@@ -45,4 +45,4 @@ Only "coverage helps" reopens the refiner question. Intervals and per-object val
 Same four objects, 54 patches, lights and one training seed as before: a development result. TensoIR stays unopened.
 
 ## Amendments
-None.
+**Amendment 1 (2026-12-11).** Part B is withdrawn before it ran and replaced by `PHASE7_PROTOCOL.md`, at the user's request: it had no equal-image-count control. Only a one-patch code test (jugs patch 0) had been seen. Part A is unchanged and was running at the time, with no result yet.
