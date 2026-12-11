@@ -77,4 +77,17 @@ Full-object error at the test cameras with (a) the light in true linear HDR inst
 Hotdog pilot to find bugs, then all four objects with this protocol. The pilot cannot change thresholds, directions or roles.
 
 ## Amendments
-None.
+### Amendment 1 (2026-12-11): environment orientation
+**What was seen before this was written:** the as-shipped hotdog pilot in full; the positive control, reference checks and baseline-only orientation sweeps; the official relighting score of hotdog with the corrected orientation. Not seen: any oracle result for the other three objects (those runs had finished but were not opened), and any oracle result with the corrected orientation.
+
+**Problem.** Official `set_envmap`, used only for relighting scores, adds `rotation_y(90)` to the orientation that GAINS uses for its training environments and in its other relighting path in `render.py`. The references do not match the added turn:
+- With ground-truth albedo and roughness, the baseline error is lowest at 260 to 280 degrees of extra yaw for all 8 object and light pairs, which cancels the added 90 degrees.
+- With the learned materials the best yaw is 250 to 280 degrees for all 8 pairs.
+
+As shipped, the oracle is therefore fitted and scored against images lit from a different direction. The positive control (planted errors, our own renders as references, no tolerance) recovers 96% (hotdog) and 98% (jugs) under the other light, so the oracle itself works.
+
+**Change.** The primary analysis uses the native GAINS orientation (no added turn) for the reference and probe lights. This is one fixed, documented orientation for every object and light, not a fitted angle. Everything else is unchanged, including thresholds, directions, splits and the decision rule.
+
+**Reporting.** The as-shipped run is reported next to it, under the same rule. The no-alignment sensitivity run is done only for the corrected orientation. The official sRGB-encoded light stays in use: with learned materials and the corrected orientation, linear HDR light gives a higher baseline error for all 8 pairs.
+
+**Remaining bias.** The orientation was chosen using reference images from both lights, including test lights. It is a single choice shared by every method, so it cannot favour one direction type by tuning, but absolute gains are development numbers.
