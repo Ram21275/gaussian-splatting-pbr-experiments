@@ -1,0 +1,183 @@
+# Experiment results and status
+
+Last updated: 2026-12-11. Plans and decision rules are in the linked plan files; this file records status and results.
+
+## Status
+
+| Experiment | Question | Status | Outcome |
+|---|---|---|---|
+| [GAINS Phase 1](#gains-phase-1-baseline-reproduction) | Does official GAINS reproduce the paper on Synthetic4Relight, 8 views? | **Complete** | Partly reproduced: novel view and albedo match; relighting is 1.4 dB low; roughness collapses |
+| [GAINS Phase 2](#gains-phase-2-rendering-sensitivity) | Can normals and materials be perturbed independently in the real renderer? | **Complete** | Yes; zero perturbation is identical to the official output |
+| [GAINS Phase 3](#gains-phase-3-local-jacobian) | Are the least-observable directions coupled normal-material ones? | **Complete** | No at the trained solution (roughness alone, 53 of 54 patches); some coupling when roughness is set higher |
+| [GAINS Phase 4](#gains-phase-4-perturbation-experiments) | Does the joint direction change relighting more than other directions, for the same change in captured views? | **Complete** | No: it fails the pre-set rule. Normal-only perturbation does as well or better |
+| GAINS Phase 5 onwards | To be provided | **Not started** | |
+| Roughness-collapse test (hotdog, without the suspected loss term) | Does that loss term cause the collapse? | **Proposed, not run** | Awaiting a decision |
+| [Experiment 0](#experiment-0-shared-geometrypbr-representation) | Do frozen geometry and PBR features share a representation? | **Complete**, plan superseded | A shared code is sufficient; no evidence of a common embedding space |
+| [Experiment 0B](#experiment-0b-learned-compatibility) | Can the two feature sets be mapped separately into compatible codes? | **Complete**, plan superseded | Not supported under the pre-registered rule |
+| Experiment 0B-MV | The same question on ImageDream + IDArb features | **Never run**, superseded | Code and plan only; no results |
+| [Experiments A and B](#experiments-a-and-b) | Single-flow Gaussian/PBR generation; stochastic interpolant refinement | **Stopped** after smoke tests, superseded | No scientific result |
+
+Active plan: [GAINS_PLAN.md](GAINS_PLAN.md). GAINS data and checkpoints are under `/media/kavinder/hdd3/RAM/gaussian-splatting/outputs/gains`.
+
+---
+
+## GAINS Phase 1: baseline reproduction
+**Status: complete (2026-12-11).** Official code at commit `d75b5af`, unmodified; official 8-view configuration; seed 0; 23,000 iterations; official scoring.
+
+Each cell is PSNR / SSIM / LPIPS. Relighting is the mean of two environment maps.
+
+| Scene | Novel view | Albedo | Relighting | Roughness MSE |
+|---|---|---|---|---|
+| hotdog | 28.53 / 0.934 / 0.096 | 22.35 / 0.913 / 0.132 | 25.36 / 0.912 / 0.105 | 0.059 |
+| air_baloons | 28.02 / 0.934 / 0.106 | 18.82 / 0.895 / 0.141 | 25.07 / 0.900 / 0.131 | 0.033 |
+| chair | 29.47 / 0.931 / 0.080 | 23.38 / 0.903 / 0.097 | 26.68 / 0.918 / 0.084 | 0.069 |
+| jugs | 31.89 / 0.960 / 0.054 | 25.06 / 0.935 / 0.084 | 29.81 / 0.941 / 0.067 | 0.037 |
+| **Mean (ours)** | **29.48 / 0.940 / 0.084** | **22.40 / 0.911 / 0.114** | **26.73 / 0.918 / 0.097** | **0.049** |
+| Paper mean | 29.32 / 0.94 / 0.08 | 22.34 / 0.91 / 0.10 | 28.16 / 0.93 / 0.09 | 0.04 |
+
+Official scoring rescales albedo and relighting to the ground truth. Without it, mean PSNR is 21.38 (albedo) and 25.94 (relighting).
+
+| Scene | Training (min) | Peak GPU (GB) | Gaussians | Learned roughness, median | True roughness, median | MSE if roughness were 0 |
+|---|---|---|---|---|---|---|
+| hotdog | 54 | 14.9 | 47,411 | 0.002 | 0.118 | 0.056 |
+| air_baloons | 36 | 14.9 | 41,165 | 0.002 | 0.298 | 0.027 |
+| chair | 52 | 14.9 | 59,200 | 0.003 | 0.498 | 0.067 |
+| jugs | 36 | 14.9 | 37,990 | 0.013 | 0.498 | 0.041 |
+
+**Findings**
+- Roughness falls to nearly zero during the material stage. The mean error (0.049) is no better than predicting zero everywhere (0.048).
+- The relighting gap is unexplained. Untested candidates: our depth/normal prior settings (not stated in the paper), variation in the albedo priors, and differences between the released code and the paper's version.
+
+**Open issues**
+- 5 of 9 full training attempts crashed with a segmentation fault between iterations 12,560 and 13,970. Cause unknown. Every reported scene is a complete run from scratch.
+- One seed, so run-to-run spread is unknown. Runtimes are not comparable with the paper because the GPU was shared for three scenes.
+- Normal angular error could not be measured: the dataset has no ground-truth normals.
+
+## GAINS Phase 2: rendering sensitivity
+**Status: complete (2026-12-11).**
+
+- **Parameters per patch (7):** two normal tilts, albedo RGB, roughness, metallic. One unit is 0.1 rad (5.7 deg) of tilt or 0.1 in a material value.
+- **Patches (54):** 12 diffuse, 12 glossy, 18 semi-glossy, 12 mixed. Ground-truth roughness was used for these labels only.
+- **Zero perturbation:** maximum difference from the official renderer is 0.0 on 8 output maps, all 8 captured views, all 4 scenes.
+- **Independent shading normals:** a normal step changes the image but not opacity, depth, geometric normals, albedo or roughness (all 0.0).
+
+## GAINS Phase 3: local Jacobian
+**Status: complete (2026-12-11).** Captured views and fitted light only. Autodiff, checked against reverse autodiff through the whole renderer (agreement about 1e-6) and finite differences. Finite differences agree except for roughness at the trained values, where the signal is essentially zero.
+
+v7 is the weakest direction. "Genuine" means the normal and material image changes cancel to at most half their combined size, a rule fixed before computing.
+
+| Patches out of 54 | Trained | Roughness 0.15* | Roughness 0.3 | Roughness 0.5* |
+|---|---|---|---|---|
+| v7 is roughness alone | 53 | 19 | 5 | 5 |
+| v7 is metallic alone | 0 | 23 | 26 | 25 |
+| v7 is a material-only mix | 1 | 12 | 17 | 7 |
+| v7 is normals alone | 0 | 0 | 0 | 2 |
+| v7 mixes normal and material without cancelling | 0 | 0 | 4 | 9 |
+| **v7 is genuine normal-material compensation** | **0** | **0** | **2** | **6** |
+| Genuine in any of the three weakest directions | 0 | 0 | 4 | 18 |
+| Materials can hide at least half of the easiest-to-hide tilt | 0 | 0 | 5 | 19 |
+
+*Exploratory: added after seeing the trained and 0.3 results.
+
+**Findings**
+- **Trained solution:** the weakest direction is an individually unobservable parameter, not a coupled one. Trained roughness is below 0.08, where the renderer's light lookup stops responding to it. With roughness held fixed, metallic is the weakest alone in 49 of 54.
+- **Coupling grows with roughness,** because rough surfaces blur the light and a tilt then resembles a smooth brightness change.
+
+**Limits**
+- Runs with roughness set by hand are not fitted solutions.
+- At roughness 0.3 the class of v7 depends on the chosen units; the last table row does not.
+- At the trained point the normal derivative holds only for very small tilts. A full 5.7 deg step changes the image by about 0.3 of the prediction.
+- Unseen lighting was not part of this phase; see Phase 4.
+
+## GAINS Phase 4: perturbation experiments
+**Status: complete (2026-12-11).** Same 54 patches. Unseen lights: `envmap6`, `envmap12`, `sunset_000` and three Poly Haven maps; the 7 maps GAINS trained with are excluded. 8 captured and 16 held-out views. Strategies, rule and primary budget were fixed beforehand in [GAINS_PLAN.md](GAINS_PLAN.md). P5j (half normal, half material) was added because P5 turned out to be roughness alone at the trained solution.
+
+**Fixed radius.** Local RMS change in linear RGB x1000, trained model: captured light / mean of 6 unseen lights, 8 captured views, median over 54 patches.
+
+| Strategy | Sign | 0.05 | 0.10 | 0.20 | Share of requested step realised (0.10) |
+|---|---|---|---|---|---|
+| P1 random | + | 12.63 / 10.33 | 23.09 / 18.85 | 43.03 / 34.88 | 0.87 |
+| P1 random | - | 12.61 / 10.39 | 22.82 / 18.67 | 42.86 / 34.33 | 0.87 |
+| P2, P3, P5 (same direction: roughness) | + | 0.01 / 0.01 | 0.46 / 0.30 | 3.1 / 3.1 | 1.00 |
+| P2, P3, P5 | - | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.02 (blocked at 0) |
+| P4 normal only | + | 5.79 / 8.03 | 8.74 / 12.48 | 14.05 / 20.06 | 1.00 |
+| P4 normal only | - | 5.91 / 7.68 | 8.43 / 12.20 | 12.97 / 21.20 | 1.00 |
+| P5j forced joint | + | 4.26 / 6.27 | 6.57 / 9.94 | 9.36 / 15.57 | 1.00 |
+| P5j forced joint | - | 4.65 / 6.22 | 6.87 / 10.24 | 10.32 / 16.18 | 0.74 |
+
+**Held-out views and full image.** Trained model, radius 0.10, mean of both signs, RMS x1000, captured light / unseen lights.
+
+| Strategy | Captured views, local | Held-out views, local | Captured views, full image | Held-out views, full image |
+|---|---|---|---|---|
+| P1 | 23.5 / 18.9 | 24.0 / 18.7 | 1.49 / 1.32 | 1.67 / 1.38 |
+| P2, P3, P5 | 0.23 / 0.15 | 0.30 / 0.17 | 0.017 / 0.010 | 0.021 / 0.011 |
+| P4 | 8.9 / 12.5 | 12.2 / 14.9 | 0.53 / 0.89 | 0.81 / 1.07 |
+| P5j | 7.1 / 9.9 | 9.2 / 11.4 | 0.42 / 0.68 | 0.61 / 0.86 |
+
+**Matched budget (primary test).** Relighting change x1000 on captured views when the captured-light change is 0.005 (5.0 on this scale). In brackets: patches with at least one sign reaching the budget within radius 0.4.
+
+| Strategy | Trained | Roughness 0.3 | Roughness 0.5 |
+|---|---|---|---|
+| P1 random | 4.52 (54) | 3.83 (54) | 3.65 (54) |
+| P2 single parameter | 5.06 (44) | 6.00 (50) | 7.85 (51) |
+| P3 material only | 5.12 (43) | 5.51 (49) | 4.63 (48) |
+| **P4 normal only** | 7.50 (54) | 9.13 (54) | **9.82** (51) |
+| P5 joint singular direction | 5.12 (43) | 6.99 (50) | 7.29 (49) |
+| P5j forced joint | **8.14** (54) | **9.81** (53) | 7.44 (51) |
+
+Per-patch ratios of relighting change at that budget, median [95% interval]. Strategies reach the budget on different patches, so use these ratios, not the table above, to compare.
+
+| Ratio | Trained | Roughness 0.3 | Roughness 0.5 |
+|---|---|---|---|
+| P5 / P1 | 1.19 [1.02, 1.39] | 1.63 [1.36, 2.16] | 1.89 [1.45, 2.36] |
+| P5 / P3 | 1.00 (same direction) | 1.06 [1.04, 1.12] | 1.31 [1.09, 1.62] |
+| **P5 / P4** | **0.74 [0.59, 0.78]** | **0.75 [0.65, 0.84]** | **0.77 [0.57, 0.87]** |
+| P5j / P1 | 1.66 [1.55, 1.81] | 2.61 [2.17, 2.72] | 2.00 [1.84, 2.40] |
+| P5j / P3 | 1.49 [1.32, 1.81] | 1.72 [1.53, 1.84] | 1.62 [1.48, 1.76] |
+| **P5j / P4** | **1.03 [1.02, 1.05]** | **1.10 [0.96, 1.21]** | **0.86 [0.74, 0.97]** |
+
+**Verdict under the pre-set rule: the joint direction does not give greater relighting variation.** P5 and P5j both fail, because neither beats normal-only perturbation (P4) by the required margin at any operating point.
+
+- **At the trained solution P5 is not joint.** It equals the material-only direction in all 54 patches (roughness). It is hidden in the captured views, but nearly as hidden under new light, so it is a harmless direction.
+- **Normals drive the relighting change.** For the same change in captured views, normal-only changes relighting about 1.5 times (trained) to 2 times (roughness 0.5) as much as the captured views. Adding a compensating material change gains 3% at the trained solution.
+- **Closest to a pass:** at roughness 0.3 and the smaller budget 0.002, P5j beats P1, P3 and P4 (P5j/P4 = 1.11 [1.05, 1.20]). This is not the primary budget, and 0.005 and 0.01 do not confirm it.
+
+**Limits**
+- P5 minimises the captured-view change per unit of parameter. It was never designed to maximise the relighting change, so this does not prove that no harmful joint direction exists. Finding the worst case needs the unseen-light Jacobian.
+- P2, P3 and P5 reach the primary budget in only 43 to 44 of 54 patches at the trained solution, and only with positive roughness steps.
+- One shift per patch, one seed, light and geometry fixed. Roughness 0.3 and 0.5 are not fitted solutions. The official loader clips light at 1, which weakens bright highlights.
+
+Full tables: [phase4_analysis.txt](results/gains/phase4_analysis.txt).
+
+---
+
+## Experiment 0: shared geometry/PBR representation
+**Status: complete (2026-11-03), including the controls round. Plan superseded 2026-12-10.** Procedural objects, frozen Marigold features, 3 seeds, test split evaluated once.
+
+Shared code relative to separate codes that see the same inputs (k = 8, matched parameters, test, 95% CI; negative favours shared):
+
+| Normal error | Depth | Albedo | Roughness |
+|---|---|---|---|
+| +2.7% [+1.8, +3.6] | +1.6% [+0.2, +3.1] | -4.3% [-6.6, -2.4] | -6.2% [-7.7, -4.9] |
+
+- A shared code is **sufficient** for geometry. The small material benefit is inconclusive under the rule.
+- There is **no evidence of a common embedding space**: feature similarity (CKA, up2, test) is 0.494 for the trained pair but 0.807 for randomly initialised networks.
+- Metallic is not recovered by the extractor, so metallic results are not interpretable. The first run (v1) is void because it had only 3 training material palettes.
+
+Details: [summary](results/exp0/EXP0_SUMMARY.md), [controls interpretation](results/exp0/ROUND2_INTERPRETATION.md), [plan](experiments/meeting/EXP0_PLAN.md). The summary predates the controls round, so its "not yet run" notes on the null and bottleneck controls are out of date.
+
+## Experiment 0B: learned compatibility
+**Status: complete. Plan superseded 2026-12-10.** Verdict: **not supported** under the pre-registered rule, on both the grey (primary) and black backgrounds. Test split, 3 seeds.
+
+| Grey background, aligned codes (C2) | Normal error | Depth | Albedo | Roughness |
+|---|---|---|---|---|
+| Cross-decoding vs mean predictor | -53.2% | -13.6% | -32.7% | **+8.6%** |
+| Own-modality decoding vs no alignment | -1.0% | +0.2% | -0.5% | **+3.7%** (CI up to +6.5%) |
+
+- Geometry and albedo transfer between the two codes, and correct pairing matters.
+- It fails because roughness transfer is worse than predicting the mean, and roughness reconstruction loss exceeds the +5% limit.
+
+Details: `outputs/exp0b/{grey,black}/RESULTS.md`, [plan](experiments/meeting/EXP0B_PLAN.md).
+
+## Experiments A and B
+**Status: stopped, superseded 2026-12-10.** Only pipeline smoke tests (12 updates, 2 objects) were evaluated. Timing runs were made, and one pilot run (A0, seed 0) paused on its time budget and was never evaluated. The smoke-test numbers only check that the code runs and are not evidence for any method. Records: `outputs/gsi/`, [plan](Meeting_Experiment_Agent_Prompt.md).

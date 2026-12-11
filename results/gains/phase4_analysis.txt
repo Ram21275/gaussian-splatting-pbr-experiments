@@ -1,0 +1,212 @@
+renderer check 1.430511474609375e-06 patches 54 held-out px<100: 0
+P5j / best of 200k random joint (<=1 expected): max 0.9970
+
+################ trained
+P2 param {'rough': 54} | P5 normal share med 0.000; 10-90%: 0 | |P5.P3|>.99: 54 |P5.P2|>.99: 53
+base radiance RMS per light {'fitted': 0.228, 'envmap6.ex': 0.114, 'envmap12.e': 0.168, 'sunset_000': 0.205, 'studio_sma': 0.153, 'kloofendal': 0.179, 'brown_phot': 0.171}
+-- fixed radius, local RMS x1000 (median over patches; mean of signs): obs/fitted | obs/unseen | held/fitted | held/unseen | realised
+  P1   r0.05:  12.878  10.343  12.802  10.395 0.89 || r0.10:  23.544  18.852  23.984  18.726 0.87 || r0.20:  43.500  34.284  44.817  34.328 0.86
+  P2   r0.05:   0.003   0.004   0.005   0.005 0.52 || r0.10:   0.232   0.150   0.294   0.166 0.51 || r0.20:   1.573   1.541   2.128   1.637 0.51
+  P3   r0.05:   0.003   0.004   0.005   0.005 0.52 || r0.10:   0.232   0.150   0.299   0.168 0.51 || r0.20:   1.573   1.541   2.128   1.637 0.51
+  P4   r0.05:   5.770   7.861   7.456   8.977 1.00 || r0.10:   8.924  12.524  12.209  14.858 1.00 || r0.20:  13.237  20.328  21.082  25.724 1.00
+  P5   r0.05:   0.003   0.005   0.005   0.005 0.52 || r0.10:   0.232   0.150   0.299   0.168 0.51 || r0.20:   1.573   1.541   2.128   1.637 0.51
+  P5j  r0.05:   4.555   6.252   5.843   7.071 0.87 || r0.10:   7.062   9.894   9.178  11.444 0.86 || r0.20:  10.347  15.865  15.227  19.069 0.86
+-- fixed radius, full RMS x1000 (median over patches; mean of signs): obs/fitted | obs/unseen | held/fitted | held/unseen | realised
+  P1   r0.05:   0.803   0.734   0.903   0.738 0.89 || r0.10:   1.490   1.324   1.674   1.375 0.87 || r0.20:   2.795   2.449   3.069   2.577 0.86
+  P2   r0.05:   0.000   0.000   0.000   0.000 0.52 || r0.10:   0.017   0.010   0.020   0.011 0.51 || r0.20:   0.101   0.096   0.127   0.108 0.51
+  P3   r0.05:   0.000   0.000   0.000   0.000 0.52 || r0.10:   0.017   0.010   0.021   0.011 0.51 || r0.20:   0.098   0.096   0.127   0.108 0.51
+  P4   r0.05:   0.354   0.519   0.474   0.654 1.00 || r0.10:   0.534   0.886   0.814   1.071 1.00 || r0.20:   0.906   1.465   1.474   1.898 1.00
+  P5   r0.05:   0.000   0.000   0.000   0.000 0.52 || r0.10:   0.017   0.010   0.021   0.011 0.51 || r0.20:   0.098   0.096   0.127   0.108 0.51
+  P5j  r0.05:   0.271   0.411   0.367   0.524 0.87 || r0.10:   0.420   0.678   0.605   0.856 0.86 || r0.20:   0.671   1.191   1.112   1.451 0.86
+-- budget 0.002: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 1.81 held-out relit 1.85 held-out fitted 2.02 reach 1.00 patches 54 radius 0.008
+  P2   relit 1.72 held-out relit 1.82 held-out fitted 2.20 reach 0.48 patches 52 radius 0.155
+  P3   relit 1.72 held-out relit 1.82 held-out fitted 2.26 reach 0.49 patches 52 radius 0.156
+  P4   relit 2.79 held-out relit 3.30 held-out fitted 2.43 reach 1.00 patches 54 radius 0.012
+  P5   relit 1.72 held-out relit 1.82 held-out fitted 2.26 reach 0.49 patches 52 radius 0.156
+  P5j  relit 3.00 held-out relit 3.41 held-out fitted 2.42 reach 1.00 patches 54 radius 0.017
+   P5/P1: 0.97 [0.89, 1.11] n=52 scenes [0.93 1.34 0.89 1.08] 
+   P5/P2: 1.00 [1.00, 1.00] n=52 scenes [1. 1. 1. 1.] 
+   P5/P3: 1.00 [1.00, 1.00] n=52 scenes [1. 1. 1. 1.] 
+   P5/P4: 0.69 [0.53, 0.85] n=52 scenes [0.63 0.71 0.74 0.6 ] 
+   P5j/P1: 1.52 [1.39, 1.64] n=54 scenes [1.58 1.88 1.29 1.94] PASS
+   P5j/P2: 1.54 [1.32, 1.93] n=52 scenes [1.61 1.43 1.5  1.81] PASS
+   P5j/P3: 1.47 [1.26, 1.93] n=52 scenes [1.61 1.43 1.37 1.81] PASS
+   P5j/P4: 1.02 [1.01, 1.03] n=54 scenes [1.02 1.05 1.01 1.05] 
+-- budget 0.005: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 4.52 held-out relit 4.62 held-out fitted 5.06 reach 1.00 patches 54 radius 0.021
+  P2   relit 5.06 held-out relit 5.28 held-out fitted 5.59 reach 0.41 patches 44 radius 0.251
+  P3   relit 5.12 held-out relit 5.32 held-out fitted 5.61 reach 0.40 patches 43 radius 0.251
+  P4   relit 7.50 held-out relit 8.42 held-out fitted 6.27 reach 0.99 patches 54 radius 0.041
+  P5   relit 5.12 held-out relit 5.32 held-out fitted 5.61 reach 0.40 patches 43 radius 0.251
+  P5j  relit 8.14 held-out relit 9.01 held-out fitted 6.59 reach 0.99 patches 54 radius 0.060
+   P5/P1: 1.19 [1.02, 1.39] n=43 scenes [1.02 2.05 0.85 1.2 ] PASS
+   P5/P2: 1.00 [1.00, 1.00] n=43 scenes [1. 1. 1. 1.] 
+   P5/P3: 1.00 [1.00, 1.00] n=43 scenes [1. 1. 1. 1.] 
+   P5/P4: 0.74 [0.59, 0.78] n=43 scenes [0.71 0.78 0.59 0.7 ] 
+   P5j/P1: 1.66 [1.55, 1.81] n=54 scenes [1.65 2.19 1.3  1.93] PASS
+   P5j/P2: 1.47 [1.32, 1.78] n=44 scenes [1.5  1.3  1.5  1.67] PASS
+   P5j/P3: 1.49 [1.32, 1.81] n=43 scenes [1.5  1.3  1.67 1.67] PASS
+   P5j/P4: 1.03 [1.02, 1.05] n=54 scenes [1.04 1.09 1.01 1.17] 
+-- budget 0.01: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 8.88 held-out relit 9.04 held-out fitted 10.10 reach 1.00 patches 54 radius 0.045
+  P2   relit 9.27 held-out relit 6.56 held-out fitted 7.39 reach 0.13 patches 14 radius 0.306
+  P3   relit 9.22 held-out relit 6.56 held-out fitted 7.39 reach 0.13 patches 14 radius 0.306
+  P4   relit 15.77 held-out relit 18.04 held-out fitted 13.96 reach 0.97 patches 54 radius 0.138
+  P5   relit 9.22 held-out relit 6.56 held-out fitted 7.39 reach 0.13 patches 14 radius 0.306
+  P5j  relit 16.08 held-out relit 18.61 held-out fitted 14.20 reach 0.91 patches 51 radius 0.199
+   P5/P1: 1.02 [0.86, 1.19] n=14 scenes [1.02 1.12 0.68  nan] 
+   P5/P2: 1.00 [1.00, 1.00] n=14 scenes [ 1.  1.  1. nan] 
+   P5/P3: 1.00 [1.00, 1.00] n=14 scenes [ 1.  1.  1. nan] 
+   P5/P4: 0.61 [0.45, 0.75] n=14 scenes [0.66 0.59 0.35  nan] 
+   P5j/P1: 1.69 [1.59, 1.85] n=51 scenes [1.7  2.32 1.56 1.86] PASS
+   P5j/P2: 1.83 [1.32, 2.34] n=14 scenes [1.64 1.83 2.98  nan] PASS
+   P5j/P3: 1.83 [1.36, 2.36] n=14 scenes [1.64 1.83 2.99  nan] PASS
+   P5j/P4: 1.05 [1.03, 1.09] n=51 scenes [1.06 1.08 1.02 1.2 ] 
+   per light P5 / P3 [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+   per light P5j / P3 [1.61, 1.61, 1.45, 1.34, 1.22, 1.69]
+   per light P5j / P4 [1.03, 1.02, 1.04, 1.04, 1.04, 1.03]
+   class diffuse {'P5/P3': 1.0, 'P5/P4': 0.54, 'P5j/P3': 1.91, 'P5j/P4': 1.01}
+   class glossy {'P5/P3': 1.0, 'P5/P4': 0.75, 'P5j/P3': 1.47, 'P5j/P4': 1.04}
+   class semi {'P5/P3': 1.0, 'P5/P4': 0.76, 'P5j/P3': 1.5, 'P5j/P4': 1.06}
+   class mixed {'P5/P3': 1.0, 'P5/P4': 0.77, 'P5j/P3': 1.35, 'P5j/P4': 1.04}
+
+################ r0.3
+P2 param {'rough': 39, 'n1': 1, 'metal': 13, 'n2': 1} | P5 normal share med 0.014; 10-90%: 9 | |P5.P3|>.99: 32 |P5.P2|>.99: 9
+base radiance RMS per light {'fitted': 0.226, 'envmap6.ex': 0.113, 'envmap12.e': 0.167, 'sunset_000': 0.203, 'studio_sma': 0.151, 'kloofendal': 0.173, 'brown_phot': 0.169}
+-- fixed radius, local RMS x1000 (median over patches; mean of signs): obs/fitted | obs/unseen | held/fitted | held/unseen | realised
+  P1   r0.05:  11.095   8.396  11.677   8.459 0.93 || r0.10:  21.563  16.147  22.694  16.246 0.91 || r0.20:  41.695  30.618  43.236  31.067 0.90
+  P2   r0.05:   1.388   2.218   1.895   2.387 1.00 || r0.10:   2.756   4.357   3.676   4.709 1.00 || r0.20:   5.359   8.033   7.027   8.761 1.00
+  P3   r0.05:   1.168   1.467   1.651   1.804 0.85 || r0.10:   2.475   2.917   3.314   3.621 0.82 || r0.20:   5.208   5.790   6.765   7.025 0.77
+  P4   r0.05:   2.299   4.206   3.636   4.873 1.00 || r0.10:   4.566   8.291   7.200   9.517 1.00 || r0.20:   8.786  16.188  13.946  18.932 1.00
+  P5   r0.05:   1.072   1.694   1.708   2.185 0.89 || r0.10:   2.272   3.399   3.562   4.343 0.87 || r0.20:   4.713   6.838   7.068   8.282 0.83
+  P5j  r0.05:   1.522   3.128   2.810   3.846 0.98 || r0.10:   3.067   6.225   5.577   7.654 0.97 || r0.20:   5.871  12.312  11.159  15.034 0.97
+-- fixed radius, full RMS x1000 (median over patches; mean of signs): obs/fitted | obs/unseen | held/fitted | held/unseen | realised
+  P1   r0.05:   0.733   0.589   0.782   0.597 0.93 || r0.10:   1.425   1.130   1.530   1.150 0.91 || r0.20:   2.713   2.171   2.999   2.165 0.90
+  P2   r0.05:   0.098   0.132   0.121   0.140 1.00 || r0.10:   0.190   0.261   0.235   0.266 1.00 || r0.20:   0.369   0.480   0.454   0.515 1.00
+  P3   r0.05:   0.076   0.092   0.103   0.113 0.85 || r0.10:   0.159   0.180   0.207   0.230 0.82 || r0.20:   0.332   0.372   0.418   0.469 0.77
+  P4   r0.05:   0.159   0.316   0.245   0.314 1.00 || r0.10:   0.317   0.623   0.479   0.622 1.00 || r0.20:   0.617   1.163   0.950   1.218 1.00
+  P5   r0.05:   0.073   0.099   0.101   0.124 0.89 || r0.10:   0.144   0.203   0.208   0.251 0.87 || r0.20:   0.303   0.413   0.410   0.495 0.83
+  P5j  r0.05:   0.114   0.220   0.181   0.257 0.98 || r0.10:   0.220   0.439   0.361   0.506 0.97 || r0.20:   0.435   0.849   0.707   0.985 0.97
+-- budget 0.002: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 1.53 held-out relit 1.54 held-out fitted 2.02 reach 1.00 patches 54 radius 0.010
+  P2   relit 2.55 held-out relit 2.95 held-out fitted 2.58 reach 0.89 patches 53 radius 0.071
+  P3   relit 2.20 held-out relit 2.40 held-out fitted 2.35 reach 0.96 patches 54 radius 0.086
+  P4   relit 3.69 held-out relit 3.91 held-out fitted 3.07 reach 1.00 patches 54 radius 0.044
+  P5   relit 2.74 held-out relit 3.15 held-out fitted 2.60 reach 0.96 patches 54 radius 0.091
+  P5j  relit 3.97 held-out relit 4.87 held-out fitted 3.53 reach 1.00 patches 54 radius 0.065
+   P5/P1: 1.68 [1.46, 2.09] n=54 scenes [1.74 2.46 1.53 1.18] PASS
+   P5/P2: 1.01 [0.98, 1.15] n=53 scenes [1.01 1.22 0.94 0.69] 
+   P5/P3: 1.07 [1.04, 1.14] n=54 scenes [1.08 1.06 1.09 1.1 ] 
+   P5/P4: 0.77 [0.66, 0.87] n=54 scenes [0.73 0.9  0.87 0.75] 
+   P5j/P1: 2.57 [2.31, 2.98] n=54 scenes [2.54 3.26 2.48 2.08] PASS
+   P5j/P2: 1.48 [1.31, 1.64] n=53 scenes [1.46 1.58 1.41 1.04] PASS
+   P5j/P3: 1.64 [1.48, 1.82] n=54 scenes [1.52 1.64 1.71 1.87] PASS
+   P5j/P4: 1.11 [1.05, 1.20] n=54 scenes [1.11 1.06 1.22 1.14] PASS
+-- budget 0.005: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 3.83 held-out relit 3.88 held-out fitted 5.04 reach 1.00 patches 54 radius 0.025
+  P2   relit 6.00 held-out relit 6.63 held-out fitted 6.36 reach 0.74 patches 50 radius 0.167
+  P3   relit 5.51 held-out relit 6.01 held-out fitted 5.52 reach 0.83 patches 49 radius 0.177
+  P4   relit 9.13 held-out relit 9.81 held-out fitted 7.77 reach 0.97 patches 54 radius 0.112
+  P5   relit 6.99 held-out relit 8.06 held-out fitted 6.35 reach 0.85 patches 50 radius 0.196
+  P5j  relit 9.81 held-out relit 11.96 held-out fitted 8.78 reach 0.95 patches 53 radius 0.172
+   P5/P1: 1.63 [1.36, 2.16] n=50 scenes [1.7  2.11 1.6  1.13] PASS
+   P5/P2: 1.00 [0.93, 1.12] n=48 scenes [1.   1.19 0.99 0.75] 
+   P5/P3: 1.06 [1.04, 1.12] n=49 scenes [1.06 1.05 1.06 1.08] 
+   P5/P4: 0.75 [0.65, 0.84] n=50 scenes [0.7  0.81 0.86 0.62] 
+   P5j/P1: 2.61 [2.17, 2.72] n=53 scenes [2.43 3.1  2.37 1.86] PASS
+   P5j/P2: 1.42 [1.29, 1.66] n=49 scenes [1.43 1.67 1.35 1.15] PASS
+   P5j/P3: 1.72 [1.53, 1.84] n=49 scenes [1.67 1.73 1.77 2.01] PASS
+   P5j/P4: 1.10 [0.96, 1.21] n=53 scenes [0.96 1.01 1.25 1.25] 
+-- budget 0.01: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 7.70 held-out relit 7.78 held-out fitted 10.08 reach 1.00 patches 54 radius 0.051
+  P2   relit 11.30 held-out relit 10.91 held-out fitted 11.28 reach 0.35 patches 34 radius 0.281
+  P3   relit 10.51 held-out relit 10.31 held-out fitted 10.71 reach 0.52 patches 37 radius 0.296
+  P4   relit 17.63 held-out relit 19.04 held-out fitted 15.88 reach 0.90 patches 52 radius 0.229
+  P5   relit 11.80 held-out relit 11.70 held-out fitted 11.67 reach 0.49 patches 36 radius 0.299
+  P5j  relit 17.40 held-out relit 21.39 held-out fitted 15.55 reach 0.66 patches 44 radius 0.288
+   P5/P1: 1.42 [1.15, 1.78] n=36 scenes [1.44 1.43 1.01  nan] PASS
+   P5/P2: 0.94 [0.85, 1.01] n=29 scenes [0.97 0.91 0.85  nan] 
+   P5/P3: 1.03 [0.99, 1.11] n=36 scenes [1.04 1.01 1.    nan] 
+   P5/P4: 0.63 [0.51, 0.78] n=35 scenes [0.63 0.62 0.69  nan] 
+   P5j/P1: 2.38 [1.97, 2.67] n=44 scenes [2.44 2.86 1.97 2.07] PASS
+   P5j/P2: 1.47 [1.32, 1.73] n=33 scenes [1.5  1.54 1.45 1.73] PASS
+   P5j/P3: 1.79 [1.59, 1.94] n=35 scenes [1.8  1.71 1.67  nan] PASS
+   P5j/P4: 1.04 [0.93, 1.10] n=43 scenes [0.92 1.06 1.22 1.05] 
+   per light P5 / P3 [1.08, 1.06, 1.04, 1.14, 1.04, 1.06]
+   per light P5j / P3 [1.96, 1.53, 1.55, 1.96, 1.49, 1.73]
+   per light P5j / P4 [1.14, 1.17, 1.0, 1.1, 1.03, 1.05]
+   class diffuse {'P5/P3': 1.1, 'P5/P4': 0.65, 'P5j/P3': 1.84, 'P5j/P4': 1.01}
+   class glossy {'P5/P3': 1.03, 'P5/P4': 0.62, 'P5j/P3': 1.53, 'P5j/P4': 0.94}
+   class semi {'P5/P3': 1.11, 'P5/P4': 0.86, 'P5j/P3': 1.53, 'P5j/P4': 1.27}
+   class mixed {'P5/P3': 1.06, 'P5/P4': 0.76, 'P5j/P3': 1.7, 'P5j/P4': 1.2}
+
+################ r0.5
+P2 param {'rough': 18, 'n1': 5, 'n2': 28, 'metal': 3} | P5 normal share med 0.211; 10-90%: 26 | |P5.P3|>.99: 12 |P5.P2|>.99: 4
+base radiance RMS per light {'fitted': 0.225, 'envmap6.ex': 0.104, 'envmap12.e': 0.161, 'sunset_000': 0.198, 'studio_sma': 0.135, 'kloofendal': 0.158, 'brown_phot': 0.162}
+-- fixed radius, local RMS x1000 (median over patches; mean of signs): obs/fitted | obs/unseen | held/fitted | held/unseen | realised
+  P1   r0.05:  11.080   7.886  11.187   7.941 0.93 || r0.10:  21.351  15.005  21.595  15.185 0.91 || r0.20:  41.239  29.179  41.538  29.153 0.90
+  P2   r0.05:   1.267   2.161   1.781   2.455 1.00 || r0.10:   2.456   4.329   3.548   4.934 1.00 || r0.20:   5.137   8.785   7.256   9.878 1.00
+  P3   r0.05:   1.155   1.519   1.544   1.571 0.82 || r0.10:   2.486   3.087   3.129   3.184 0.77 || r0.20:   5.376   6.327   6.236   6.571 0.73
+  P4   r0.05:   1.200   2.682   1.708   2.552 1.00 || r0.10:   2.391   5.360   3.397   5.108 1.00 || r0.20:   4.864  10.699   6.900  10.219 1.00
+  P5   r0.05:   0.863   1.629   1.240   1.912 0.96 || r0.10:   1.792   3.289   2.517   3.855 0.96 || r0.20:   3.785   6.746   5.277   7.919 0.95
+  P5j  r0.05:   0.957   1.774   1.489   2.085 0.96 || r0.10:   1.996   3.611   3.076   4.198 0.95 || r0.20:   4.309   7.254   6.363   8.739 0.95
+-- fixed radius, full RMS x1000 (median over patches; mean of signs): obs/fitted | obs/unseen | held/fitted | held/unseen | realised
+  P1   r0.05:   0.728   0.561   0.753   0.561 0.93 || r0.10:   1.402   1.097   1.477   1.092 0.91 || r0.20:   2.676   2.065   2.859   2.074 0.90
+  P2   r0.05:   0.087   0.156   0.124   0.151 1.00 || r0.10:   0.176   0.313   0.248   0.304 1.00 || r0.20:   0.361   0.629   0.492   0.621 1.00
+  P3   r0.05:   0.070   0.089   0.088   0.098 0.82 || r0.10:   0.151   0.183   0.183   0.197 0.77 || r0.20:   0.331   0.369   0.386   0.397 0.73
+  P4   r0.05:   0.080   0.167   0.113   0.174 1.00 || r0.10:   0.159   0.333   0.227   0.348 1.00 || r0.20:   0.320   0.662   0.451   0.697 1.00
+  P5   r0.05:   0.056   0.097   0.083   0.105 0.96 || r0.10:   0.117   0.195   0.171   0.218 0.96 || r0.20:   0.264   0.399   0.370   0.446 0.95
+  P5j  r0.05:   0.068   0.115   0.099   0.140 0.96 || r0.10:   0.142   0.230   0.197   0.280 0.95 || r0.20:   0.299   0.465   0.404   0.572 0.95
+-- budget 0.002: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 1.46 held-out relit 1.45 held-out fitted 2.01 reach 1.00 patches 54 radius 0.010
+  P2   relit 3.22 held-out relit 3.60 held-out fitted 2.47 reach 0.97 patches 54 radius 0.082
+  P3   relit 2.05 held-out relit 2.06 held-out fitted 2.28 reach 0.96 patches 54 radius 0.087
+  P4   relit 4.18 held-out relit 4.60 held-out fitted 2.69 reach 1.00 patches 54 radius 0.084
+  P5   relit 3.54 held-out relit 3.78 held-out fitted 2.67 reach 0.95 patches 54 radius 0.115
+  P5j  relit 3.69 held-out relit 4.23 held-out fitted 2.78 reach 0.99 patches 54 radius 0.103
+   P5/P1: 2.35 [2.00, 2.84] n=54 scenes [3.37 2.81 1.82 1.25] PASS
+   P5/P2: 1.01 [0.87, 1.25] n=54 scenes [1.58 0.96 0.86 0.72] 
+   P5/P3: 1.36 [1.19, 1.66] n=54 scenes [2.04 1.12 1.32 0.92] PASS
+   P5/P4: 0.87 [0.76, 0.99] n=54 scenes [0.95 0.94 0.73 0.81] 
+   P5j/P1: 2.45 [2.16, 2.82] n=54 scenes [2.36 3.5  2.53 1.96] PASS
+   P5j/P2: 1.07 [0.99, 1.18] n=54 scenes [1.26 1.05 1.04 1.  ] 
+   P5j/P3: 1.78 [1.52, 1.89] n=54 scenes [1.76 1.23 1.94 1.75] PASS
+   P5j/P4: 0.90 [0.80, 1.05] n=54 scenes [0.75 1.01 0.9  1.09] 
+-- budget 0.005: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 3.65 held-out relit 3.62 held-out fitted 5.03 reach 1.00 patches 54 radius 0.026
+  P2   relit 7.85 held-out relit 8.05 held-out fitted 6.15 reach 0.86 patches 51 radius 0.186
+  P3   relit 4.63 held-out relit 4.64 held-out fitted 5.38 reach 0.78 patches 48 radius 0.175
+  P4   relit 9.82 held-out relit 10.90 held-out fitted 6.84 reach 0.90 patches 51 radius 0.206
+  P5   relit 7.29 held-out relit 6.67 held-out fitted 6.06 reach 0.77 patches 49 radius 0.231
+  P5j  relit 7.44 held-out relit 9.22 held-out fitted 6.42 reach 0.88 patches 51 radius 0.219
+   P5/P1: 1.89 [1.45, 2.36] n=49 scenes [2.75 2.18 1.15 0.92] PASS
+   P5/P2: 0.96 [0.74, 1.15] n=48 scenes [1.46 0.9  0.59 0.67] 
+   P5/P3: 1.31 [1.09, 1.62] n=48 scenes [1.98 1.04 1.16 0.99] PASS
+   P5/P4: 0.77 [0.57, 0.87] n=47 scenes [0.85 0.87 0.53 0.57] 
+   P5j/P1: 2.00 [1.84, 2.40] n=51 scenes [2.24 2.64 1.87 1.59] PASS
+   P5j/P2: 0.99 [0.95, 1.13] n=49 scenes [1.19 0.97 0.98 1.07] 
+   P5j/P3: 1.62 [1.48, 1.76] n=48 scenes [1.61 1.51 1.69 1.7 ] PASS
+   P5j/P4: 0.86 [0.74, 0.97] n=48 scenes [0.67 1.   0.92 0.97] 
+-- budget 0.01: relit local RMS x1000 captured views [med over reaching patches], reach = mean share of signed dirs, patches reaching, radius
+  P1   relit 7.32 held-out relit 7.23 held-out fitted 10.06 reach 0.99 patches 54 radius 0.054
+  P2   relit 14.26 held-out relit 14.29 held-out fitted 11.87 reach 0.55 patches 41 radius 0.309
+  P3   relit 7.83 held-out relit 7.72 held-out fitted 10.26 reach 0.52 patches 37 radius 0.251
+  P4   relit 18.20 held-out relit 18.01 held-out fitted 11.57 reach 0.55 patches 38 radius 0.314
+  P5   relit 10.54 held-out relit 10.96 held-out fitted 10.83 reach 0.31 patches 26 radius 0.291
+  P5j  relit 12.83 held-out relit 13.02 held-out fitted 11.34 reach 0.47 patches 36 radius 0.301
+   P5/P1: 1.41 [1.12, 1.80] n=26 scenes [1.65 0.88 1.35  nan] 
+   P5/P2: 0.88 [0.62, 1.20] n=25 scenes [1.13 0.31 0.72  nan] 
+   P5/P3: 1.22 [1.02, 1.48] n=24 scenes [1.37 0.96 1.22  nan] 
+   P5/P4: 0.63 [0.58, 0.74] n=21 scenes [0.72 0.62 0.58  nan] 
+   P5j/P1: 1.67 [1.44, 2.27] n=36 scenes [1.64 1.99 2.02 1.29] PASS
+   P5j/P2: 0.95 [0.81, 1.20] n=31 scenes [0.94 0.75 1.08 1.2 ] 
+   P5j/P3: 1.42 [1.33, 1.62] n=30 scenes [1.35 2.07 1.47  nan] PASS
+   P5j/P4: 0.86 [0.62, 0.97] n=29 scenes [0.62 1.02 1.07 0.94] 
+   per light P5 / P3 [1.17, 1.38, 1.13, 1.71, 1.12, 1.14]
+   per light P5j / P3 [1.72, 1.62, 1.51, 2.13, 1.43, 1.4]
+   per light P5j / P4 [0.73, 1.03, 0.69, 0.83, 0.81, 0.7]
+   class diffuse {'P5/P3': 1.56, 'P5/P4': 0.67, 'P5j/P3': 1.76, 'P5j/P4': 0.73}
+   class glossy {'P5/P3': 1.11, 'P5/P4': 0.83, 'P5j/P3': 1.46, 'P5j/P4': 0.8}
+   class semi {'P5/P3': 1.23, 'P5/P4': 0.71, 'P5j/P3': 1.63, 'P5j/P4': 0.95}
+   class mixed {'P5/P3': 1.71, 'P5/P4': 0.77, 'P5j/P3': 1.71, 'P5j/P4': 0.86}
