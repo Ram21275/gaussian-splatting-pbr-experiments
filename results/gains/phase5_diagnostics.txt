@@ -1,0 +1,16 @@
+EXPLORATORY CEILING: 7-coordinate oracle fitted to both reference lights, scored at other cameras under the same two lights (native orientation)
+tolerance 0.005: fit gain 5.5% | other cameras envmap6 4.9% envmap12 4.1% mean 4.5% | per object hotdog 2.4% air_baloons 4.7% chair 3.0% jugs 7.8% | capture change 0.0049
+tolerance 0.02: fit gain 13.3% | other cameras envmap6 9.2% envmap12 11.9% mean 10.6% | per object hotdog 8.8% air_baloons 14.9% chair 8.0% jugs 10.5% | capture change 0.0162
+tolerance None: fit gain 17.0% | other cameras envmap6 12.2% envmap12 16.4% mean 14.3% | per object hotdog 12.9% air_baloons 23.7% chair 10.9% jugs 9.7% | capture change 0.0295
+
+FULL-OBJECT RMSE (linear RGB, official alignment, 16 test cameras)
+  object       light     | shipped orientation | native orientation | native + GT albedo, roughness | native + linear HDR light | native + both
+  hotdog       envmap6   | 0.0949 | 0.0727 | 0.0867 | 0.1018 | 0.0843
+  hotdog       envmap12  | 0.0997 | 0.0859 | 0.0713 | 0.0903 | 0.0735
+  air_baloons  envmap6   | 0.0793 | 0.0522 | 0.0619 | 0.0992 | 0.0533
+  air_baloons  envmap12  | 0.0781 | 0.0604 | 0.0378 | 0.0734 | 0.0546
+  chair        envmap6   | 0.0928 | 0.0488 | 0.0597 | 0.1180 | 0.0431
+  chair        envmap12  | 0.0976 | 0.0723 | 0.0456 | 0.0895 | 0.0472
+  jugs         envmap6   | 0.0268 | 0.0227 | 0.0176 | 0.0804 | 0.0181
+  jugs         envmap12  | 0.0303 | 0.0215 | 0.0139 | 0.0452 | 0.0143
+  ratio to native, geometric mean: 1.37 1.00 0.85 1.72 0.85

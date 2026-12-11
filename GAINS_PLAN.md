@@ -14,12 +14,12 @@ Reproduce GAINS (ECCV 2026) and investigate whether coupled perturbations of sur
 ## Phase status
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Baseline reproduction | complete (relighting and roughness below paper) |
+| 1 | Baseline reproduction | complete (relighting matches the paper after the Phase 5 orientation fix; roughness below paper) |
 | 2 | Rendering sensitivity: patch parameterisation in the GAINS renderer | complete |
 | 3 | Local rendering Jacobian and SVD | complete |
 | 4 | Perturbation strategies under captured and unseen light | complete |
 | 4 audit | Corrected masks, solved radius, per-object and leave-one-out ratios | complete; Phase 4 verdict unchanged |
-| 5 | Relighting-aware directions and correction oracle ([protocol](experiments/PHASE5_PROTOCOL.md)) | protocol frozen, running |
+| 5 | Relighting-aware directions and correction oracle ([protocol](experiments/PHASE5_PROTOCOL.md)) | complete: little to gain, refiner not started |
 | 6+ | To be provided | not started |
 
 ## Phase 1: baseline reproduction
@@ -265,3 +265,11 @@ Per-patch ratios of relighting change at that budget, median [95% interval]. Str
 - One shift per patch, one seed, light and geometry fixed. Roughness 0.3 and 0.5 are not fitted solutions. The official loader clips light at 1, which weakens bright highlights.
 
 Code: `gains_exp/{perturb.py,perturb_analyze.py}`. Full tables for every budget, light and region class: `results/gains/phase4_analysis.txt`. Every measurement: `outputs/gains/phase4/phase4_long.csv` on hdd3.
+
+## Phase 4 audit and Phase 5
+Protocol and amendment: [experiments/PHASE5_PROTOCOL.md](experiments/PHASE5_PROTOCOL.md). Results: the Phase 4 audit and Phase 5 sections of [experiment_results.md](experiment_results.md).
+
+- Audit: two mask errors confirmed and corrected; the Phase 4 verdict stands.
+- Phase 5 decision under the frozen rule: **little to gain**. The seven-coordinate oracle gains -0.3% under held-out light, against a 5% line. The learned refiner is not started.
+- Found on the way: official relighting scoring turns the light 90 degrees away from the reference images. Corrected, Phase 1 relighting is 28.26 dB (paper 28.16).
+- Suggested next: separate the remaining relighting error into normals, shadows and interreflections, and light model.

@@ -6,11 +6,14 @@ Last updated: 2026-12-11. Plans and decision rules are in the linked plan files;
 
 | Experiment | Question | Status | Outcome |
 |---|---|---|---|
-| [GAINS Phase 1](#gains-phase-1-baseline-reproduction) | Does official GAINS reproduce the paper on Synthetic4Relight, 8 views? | **Complete** | Partly reproduced: novel view and albedo match; relighting is 1.4 dB low; roughness collapses |
+| [GAINS Phase 1](#gains-phase-1-baseline-reproduction) | Does official GAINS reproduce the paper on Synthetic4Relight, 8 views? | **Complete** | Partly reproduced: novel view and albedo match; relighting is 1.4 dB low as shipped, but matches (28.26 against 28.16 dB) once a light-orientation error is corrected (found in Phase 5); roughness collapses |
 | [GAINS Phase 2](#gains-phase-2-rendering-sensitivity) | Can normals and materials be perturbed independently in the real renderer? | **Complete** | Yes; zero perturbation is identical to the official output |
 | [GAINS Phase 3](#gains-phase-3-local-jacobian) | Are the least-observable directions coupled normal-material ones? | **Complete** | No at the trained solution (roughness alone, 53 of 54 patches); some coupling when roughness is set higher |
 | [GAINS Phase 4](#gains-phase-4-perturbation-experiments) | Does the joint direction change relighting more than other directions, for the same change in captured views? | **Complete** | No: it fails the pre-set rule. Normal-only perturbation does as well or better |
-| GAINS Phase 5 onwards | To be provided | **Not started** | |
+| [GAINS Phase 4 audit](#gains-phase-4-audit) | Do mask errors or interpolation change the Phase 4 result? | **Complete** | No. Two mask errors confirmed and corrected; the verdict stands |
+| [GAINS Phase 5](#gains-phase-5-relighting-aware-directions-and-correction-oracle) | Do relighting-aware joint corrections recover ground truth under held-out light? | **Complete** | No: even the seven-coordinate oracle gains nothing (-0.3%). Do not train a refiner yet; check lighting and geometry first |
+| Learned refiner | | **Not started** | Blocked by the Phase 5 decision |
+| GAINS Phase 6 onwards | To be provided | **Not started** | |
 | Roughness-collapse test (hotdog, without the suspected loss term) | Does that loss term cause the collapse? | **Proposed, not run** | Awaiting a decision |
 | [Experiment 0](#experiment-0-shared-geometrypbr-representation) | Do frozen geometry and PBR features share a representation? | **Complete**, plan superseded | A shared code is sufficient; no evidence of a common embedding space |
 | [Experiment 0B](#experiment-0b-learned-compatibility) | Can the two feature sets be mapped separately into compatible codes? | **Complete**, plan superseded | Not supported under the pre-registered rule |
@@ -46,7 +49,8 @@ Official scoring rescales albedo and relighting to the ground truth. Without it,
 
 **Findings**
 - Roughness falls to nearly zero during the material stage. The mean error (0.049) is no better than predicting zero everywhere (0.048).
-- The relighting gap is unexplained. Untested candidates: our depth/normal prior settings (not stated in the paper), variation in the albedo priors, and differences between the released code and the paper's version.
+- **Update (Phase 5):** the relighting gap is explained by a 90 degree light-orientation error in official scoring; corrected, the mean is 28.26 / 0.923 / 0.094. The table above is the original as-shipped score.
+- Original note, now superseded: the relighting gap is unexplained. Untested candidates: our depth/normal prior settings (not stated in the paper), variation in the albedo priors, and differences between the released code and the paper's version.
 
 **Open issues**
 - 5 of 9 full training attempts crashed with a segmentation fault between iterations 12,560 and 13,970. Cause unknown. Every reported scene is a complete run from scratch.
@@ -150,6 +154,87 @@ Per-patch ratios of relighting change at that budget, median [95% interval]. Str
 Full tables: [phase4_analysis.txt](results/gains/phase4_analysis.txt).
 
 ---
+
+## GAINS Phase 4 audit
+**Status: complete (2026-12-11). The Phase 4 verdict stands.** Trained operating point, captured-view budget 0.005. Full tables: `results/gains/phase4_audit.txt`; raw rows: `results/gains/phase4_audit_rows.csv`.
+
+Two mask errors were confirmed in the Phase 4 code, and one approximation was replaced:
+1. The capture Jacobian summed over every pixel the patch touched; the RMS used patch weight > 0.5. Both now use > 0.5. P2, P3 and P5 do not change (|cosine| >= 0.999). P4 changes in 3 of 54 patches and P5j in 20 of 54 (|cosine| < 0.99).
+2. The foreground RMS masked the pixel count but not the error sum. The median inflation was at most 0.05% (largest single case 1.5%).
+3. Phase 4 interpolated the matched radius. The real capture RMS there was 0.00502 median, 0.00375 to 0.00559 range. The radius is now solved on real renders to 0.005000.
+
+Paired ratios of relighting RMS, median [95% patch bootstrap]:
+
+| Ratio | Historical (Phase 4 as published) | Corrected | hotdog / air_baloons / chair / jugs (corrected) | Leave-one-object-out |
+|---|---|---|---|---|
+| P5 / P1 | 1.19 [1.02, 1.39] | 1.14 [0.90, 1.36] | 0.96 / 2.09 / 0.72 / 1.23 | 0.96 to 1.26 |
+| P5 / P4 | 0.74 [0.59, 0.78] | 0.73 [0.54, 0.85] | 0.65 / 0.88 / 0.52 / 0.71 | 0.65 to 0.77 |
+| P5j / P1 | 1.66 [1.55, 1.81] | 1.68 [1.52, 1.79] | 1.63 / 2.18 / 1.32 / 1.93 | 1.55 to 1.84 |
+| P5j / P3 | 1.49 [1.32, 1.81] | 1.57 [1.32, 1.88] | 1.58 / 1.21 / 1.93 / 1.63 | 1.32 to 1.66 |
+| P5j / P4 | 1.03 [1.02, 1.05] | 1.04 [1.02, 1.05] | 1.03 / 1.06 / 1.02 / 1.14 | 1.03 to 1.04 |
+
+- P5 beating random (P1) is no longer supported: the interval includes 1 and two objects are below 1.
+- Reach: P5 reaches the budget with the + sign in 43 of 54 patches (jugs 2 of 6) and never with the - sign. P1, P4 and P5j reach it in all 54.
+
+## GAINS Phase 5: relighting-aware directions and correction oracle
+**Status: complete (2026-12-11). Decision under the frozen rule: little to gain. Do not train the refiner yet; investigate lighting and geometry error first.**
+Protocol, frozen before any run (commit `608dea2`), with one later amendment (commit `8461256`): [experiments/PHASE5_PROTOCOL.md](experiments/PHASE5_PROTOCOL.md).
+
+### A light-orientation error in official relighting
+Official `set_envmap`, used for the relighting scores, turns the environment 90 degrees away from the orientation GAINS uses in training. The dataset's reference images do not match that turn. With ground-truth materials, all 8 object and light pairs have their lowest error when it is cancelled (within 10 degrees). Official scoring with only that line changed, same checkpoints:
+
+| PSNR / SSIM / LPIPS | hotdog | air_baloons | chair | jugs | Mean |
+|---|---|---|---|---|---|
+| As shipped | 25.36 / 0.912 / 0.105 | 25.07 / 0.900 / 0.131 | 26.68 / 0.918 / 0.084 | 29.81 / 0.941 / 0.067 | 26.73 / 0.918 / 0.097 |
+| Orientation corrected | 26.68 / 0.917 / 0.101 | 26.69 / 0.909 / 0.126 | 28.43 / 0.922 / 0.082 | 31.22 / 0.946 / 0.066 | **28.26 / 0.923 / 0.094** |
+| Paper | | | | | 28.16 / 0.93 / 0.09 |
+
+This accounts for the Phase 1 relighting gap. Phase 4 is not affected: it compares our renders with each other, and a turned light is still an unseen light.
+
+Amendment 1 makes the corrected orientation primary for the oracle, because the references cannot score a correction under a different light. The as-shipped run gives the same decision.
+
+### Oracle result
+54 patches, coefficients fitted under one reference light at 16 cameras, scored under the other at 16 different cameras, both folds. Gain = reduction in ground-truth RMSE against unchanged GAINS. Tolerance 0.005, radius cap 0.2. Equal-object mean [95% patch bootstrap].
+
+| Method | 1 direction, gain % | 2 directions, gain % | Gain % under the fitting light (1 / 2) |
+|---|---|---|---|
+| Random | 0.25 [-0.14, 0.65] | 0.10 [-0.51, 0.72] | 1.6 / 2.5 |
+| Capture-only weakest | 1.62 [0.72, 2.58] | 0.82 [-0.34, 2.03] | 2.1 / 3.5 |
+| Probe-only strongest | -0.02 [-1.18, 0.90] | 0.52 [-0.94, 1.89] | 1.4 / 2.6 |
+| Relighting-aware normal-only | -2.82 [-7.07, 0.42] | -1.42 [-3.96, 1.73] | -0.0 / 0.6 |
+| Relighting-aware material-only | 0.44 [-0.32, 1.24] | 0.28 [-0.83, 1.53] | 1.9 / 2.8 |
+| **Relighting-aware joint** | **-0.34 [-1.97, 1.74]** | **-0.63 [-2.86, 1.84]** | 2.7 / 3.3 |
+| Seven-coordinate oracle | -0.31 [-1.91, 1.61] | (same) | 7.1 |
+| Seven-coordinate, no capture tolerance | -7.04 | (same) | 20.2 |
+
+Per object, gain %, 1 direction / 2 directions:
+
+| Object | Normal-only | Material-only | Joint | Capture-only | Seven-coordinate |
+|---|---|---|---|---|---|
+| hotdog | 0.31 / 0.45 | -0.16 / -0.27 | 0.80 / 0.22 | 0.10 / -0.17 | 0.42 |
+| air_baloons | -2.05 / -1.45 | 0.87 / 0.58 | -0.03 / -0.23 | 1.41 / 0.58 | -0.45 |
+| chair | -0.52 / 0.11 | -0.38 / -0.42 | -0.23 / -0.67 | 0.30 / 0.24 | 0.37 |
+| jugs | -9.04 / -4.81 | 1.42 / 1.24 | -1.91 / -1.83 | 4.66 / 2.64 | -1.58 |
+
+- **The oracle's held-out gain is -0.3%, far below the 5% line.** Same decision for 1 and 2 directions, tolerances 0.01 and 0.02, the as-shipped orientation (0.2%) and no alignment (2.0%).
+- **Joint passes the pre-set comparison against normal-only with 1 direction (+2.5 points), but that is not a success for joint.** Normal-only made things worse. Joint itself gains nothing, and it loses to capture-only.
+- Capture-only (positive roughness) is the only method whose interval excludes zero, with 1 direction. Most of that comes from jugs (6 patches), and it is below the 2-point margin.
+- Corrections improve the light they were fitted to and do not carry over. Loosening the limits makes the fitted light better and the other light worse.
+- Joint and seven-coordinate corrections hit the capture tolerance in most patches. Nearly every method slightly raises the error against the capture photographs.
+- Directions behave as predicted only for tiny steps. At the 0.2 cap, the rendered change is 0.35 to 0.6 of the linear prediction for normal and joint directions.
+
+Image panel (fixed view, chosen before looking): `results/gains/phase5_panel.png`.
+
+### Why there is little to gain
+`results/gains/phase5_diagnostics.txt`.
+- **The pipeline works.** With planted errors and our own renders as references, the oracle without a tolerance recovers 96 to 98% under the other light (per-object medians). With the 0.005 tolerance it recovers only 15 to 50%, so the tolerance itself rules out most real corrections.
+- *Exploratory, added afterwards:* fitted to **both** lights at once, the seven-coordinate oracle gains 4.5% at other cameras (tolerance 0.005), 10.6% (0.02) and 14.3% (none). So one fitting light is not enough to determine the correction, and even with two, patch shifts explain only a small part of the error.
+- With ground-truth albedo and roughness, full-object error falls by only 15% (geometric mean). The rest comes from what patch materials cannot fix: normals and geometry, missing shadows and interreflections, and the light model. These were not separated.
+- The official loader sRGB-encodes the light and clips it at 1. True linear HDR light does not fix this by itself: error rises 1.7 times with the learned materials, and matches the official light with ground-truth materials.
+
+**Limits.** Development result: both reference lights, all four objects and all patches were used before. The orientation was chosen using reference images from both lights. Four objects cannot support claims about new objects. One seed, one shift per patch. The TensoIR synthetic objects are reserved for confirmation and have not been opened.
+
+**Files.** Raw paired rows: `results/gains/phase5_rows_{native,native_noalign,shipped}.csv.gz`. Tables, including clipping and limit statistics per object: `results/gains/phase5_{native_orientation,native_orientation_noalign,shipped_orientation}.txt`. Checksums of everything kept outside git: `results/gains/MANIFEST.tsv`. Code: `gains_exp/{audit4,oracle5,diag5,orient5,ceiling5,panel5,eval_orient}.py`.
 
 ## Experiment 0: shared geometry/PBR representation
 **Status: complete (2026-11-03), including the controls round. Plan superseded 2026-12-10.** Procedural objects, frozen Marigold features, 3 seeds, test split evaluated once.

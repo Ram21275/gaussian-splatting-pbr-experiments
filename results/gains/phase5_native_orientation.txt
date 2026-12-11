@@ -1,0 +1,201 @@
+PHASE 5 ORACLE native orientation (amendment 1)  objects: hotdog air_baloons chair jugs
+patches 54 used, 0 excluded | fast shading vs full renderer: max 2.4e-07
+alignment scale (RGB), test cameras: {'hotdog': {'envmap6': [1.21, 1.01, 0.65], 'envmap12': [1.16, 0.96, 0.69]}, 'air_baloons': {'envmap6': [1.2, 0.66, 0.79], 'envmap12': [1.09, 0.58, 0.89]}, 'chair': {'envmap6': [1.26, 1.11, 0.82], 'envmap12': [1.09, 0.96, 0.93]}, 'jugs': {'envmap6': [0.78, 0.69, 0.59], 'envmap12': [0.76, 0.66, 0.74]}}
+
+1. Directions (median over patches)
+   CAP   squared weight: normals 0.000  albedo 0.000  roughness 1.000  metallic 0.000 | patches with normals 10-90%: 0/54
+   PROBE squared weight: normals 0.090  albedo 0.904  roughness 0.000  metallic 0.002 | patches with normals 10-90%: 15/54
+   RA-N  squared weight: normals 1.000  albedo 0.000  roughness 0.000  metallic 0.000 | patches with normals 10-90%: 0/54
+   RA-M  squared weight: normals 0.000  albedo 0.203  roughness 0.000  metallic 0.791 | patches with normals 10-90%: 0/54
+   RA-J  squared weight: normals 0.686  albedo 0.041  roughness 0.000  metallic 0.131 | patches with normals 10-90%: 20/54
+   predicted relighting/capture ratio sqrt(q1): RA-N 1.33  RA-M 1.01  RA-J 1.50 | joint over the better block: median 1.021
+
+2. Rendered / predicted RMS change, median over patches (+ sign | - sign), capture then probe light
+   CAP   capture r0.001: 1.04 | 1.00  r0.0125: 0.82 | 0.76  r0.05: 1.27 | 0.77  r0.2: 1.07 | 1.15
+         probe   r0.001: 1.00 | 1.00  r0.0125: 0.85 | 0.59  r0.05: 1.17 | 0.69  r0.2: 1.38 | 0.74
+   PROBE capture r0.001: 1.00 | 1.00  r0.0125: 0.95 | 0.90  r0.05: 0.83 | 0.69  r0.2: 0.66 | 0.54
+         probe   r0.001: 1.00 | 1.00  r0.0125: 0.97 | 0.91  r0.05: 0.93 | 0.73  r0.2: 0.88 | 0.57
+   RA-N  capture r0.001: 0.99 | 0.99  r0.0125: 0.86 | 0.85  r0.05: 0.55 | 0.55  r0.2: 0.35 | 0.37
+         probe   r0.001: 0.99 | 0.99  r0.0125: 0.89 | 0.88  r0.05: 0.66 | 0.63  r0.2: 0.51 | 0.44
+   RA-M  capture r0.001: 1.00 | 1.00  r0.0125: 1.00 | 0.99  r0.05: 1.01 | 0.98  r0.2: 1.02 | 0.96
+         probe   r0.001: 1.00 | 1.00  r0.0125: 1.00 | 0.99  r0.05: 1.00 | 0.96  r0.2: 0.98 | 0.90
+   RA-J  capture r0.001: 0.99 | 0.99  r0.0125: 0.90 | 0.91  r0.05: 0.64 | 0.68  r0.2: 0.47 | 0.53
+         probe   r0.001: 1.00 | 1.00  r0.0125: 0.91 | 0.92  r0.05: 0.71 | 0.71  r0.2: 0.59 | 0.56
+
+3. Search sanity (fit error must not rise as the space grows)
+   k=2 worse than k=1: {'CAP': 0, 'PROBE': 2, 'RA-N': 1, 'RA-M': 0, 'RA-J': 0} | ORACLE7 worse than any restricted: 0 | tolerance or radius violations: 0 0
+
+4. hotdog: 18 patches, tolerance 0.005. Baseline RMSE under test light, mean: envmap6 0.0610 envmap12 0.0852 | against photographs 0.0381
+   method     k | gain % test: both  ->env12  ->env6  median | fit-light gain % | patches worse % | capture change x1000 | photo error change x1000 | step | zero% radius% tol% clipped%
+   RAND         1 |   0.27   0.32   0.23   0.48 |   1.10 |  41 |   4.68 |  +0.41 | 0.017 |   0   0  89  97
+   CAP          1 |   0.10  -0.05   0.24  -0.02 |   0.78 |  39 |   2.15 |  +0.14 | 0.148 |   0  53  11  28
+   PROBE        1 |  -0.06  -0.07  -0.04   0.02 |   0.40 |  44 |   4.61 |  +0.16 | 0.014 |   0   0  86  81
+   RA-N         1 |   0.31  -0.01   0.64   0.09 |   1.07 |  47 |   4.84 |  +0.12 | 0.031 |   0   0  92   0
+   RA-M         1 |  -0.16   0.81  -1.12  -0.41 |   1.34 |  58 |   4.33 |  +0.44 | 0.072 |   0   0  86  94
+   RA-J         1 |   0.80   1.01   0.59   0.46 |   1.52 |  42 |   4.77 |  +0.30 | 0.042 |   0   0  86  89
+   RAND         2 |   0.36   0.46   0.27   0.60 |   1.70 |  39 |   4.93 |  +0.38 | 0.020 |   0   0  97  98
+   CAP          2 |  -0.17   0.66  -0.99   0.02 |   2.22 |  47 |   4.42 |  +0.44 | 0.160 |   0  47  72  89
+   PROBE        2 |   0.05   0.17  -0.07   0.08 |   1.10 |  50 |   4.98 |  +0.34 | 0.016 |   0   0 100  94
+   RA-N         2 |   0.45   0.16   0.75   0.31 |   1.65 |  44 |   4.99 |  +0.03 | 0.031 |   0   0 100   0
+   RA-M         2 |  -0.27   0.78  -1.32  -0.43 |   1.72 |  53 |   4.73 |  +0.53 | 0.079 |   0   0  89 100
+   RA-J         2 |   0.22   0.82  -0.38   0.32 |   1.80 |  42 |   4.99 |  +0.14 | 0.056 |   0   0 100  86
+   ORACLE7      7 |   0.42   1.12  -0.29   0.87 |   3.43 |  25 |   5.00 |  +0.24 | 0.080 |   0  17 100  97
+   ORACLE7-free 7 |  -2.62   3.30  -8.53  -3.35 |  17.56 |  56 |  42.16 | +20.03 | 0.192 |   0  86 100 100
+
+4. air_baloons: 12 patches, tolerance 0.005. Baseline RMSE under test light, mean: envmap6 0.0535 envmap12 0.0509 | against photographs 0.0381
+   method     k | gain % test: both  ->env12  ->env6  median | fit-light gain % | patches worse % | capture change x1000 | photo error change x1000 | step | zero% radius% tol% clipped%
+   RAND         1 |   0.80   0.99   0.62   0.80 |   1.76 |  33 |   4.75 |  +0.46 | 0.023 |   0   0  91  92
+   CAP          1 |   1.41   0.32   2.50   0.92 |   1.46 |  21 |   2.05 |  +0.12 | 0.177 |   0  79   8   0
+   PROBE        1 |  -0.09   0.05  -0.22  -0.35 |   1.25 |  54 |   4.92 |  +0.54 | 0.020 |   0   0  92  62
+   RA-N         1 |  -2.05  -2.48  -1.61  -1.42 |   2.64 |  62 |   4.25 |  +0.29 | 0.053 |   0   0  67   0
+   RA-M         1 |   0.87   1.74  -0.00   0.54 |   2.28 |  33 |   4.38 |  +0.54 | 0.102 |   0   8  71  88
+   RA-J         1 |  -0.03   1.23  -1.29   0.67 |   2.86 |  38 |   4.33 |  +0.58 | 0.078 |   0   4  67  83
+   RAND         2 |   1.00   1.26   0.73   1.13 |   2.92 |  31 |   4.96 |  +0.48 | 0.030 |   0   0  98  95
+   CAP          2 |   0.58   1.17  -0.00   1.32 |   3.32 |  25 |   4.02 |  +0.45 | 0.191 |   0  79  50  88
+   PROBE        2 |   0.44   0.30   0.59   0.32 |   1.82 |  38 |   4.93 |  +0.59 | 0.025 |   0   0  96  79
+   RA-N         2 |  -1.45  -2.88  -0.02  -0.82 |   4.14 |  50 |   4.73 |  +0.07 | 0.066 |   0   0  79   0
+   RA-M         2 |   0.58   1.70  -0.53   0.59 |   2.87 |  33 |   4.81 |  +0.53 | 0.101 |   0  17  83  88
+   RA-J         2 |  -0.23   1.28  -1.74   0.33 |   3.97 |  33 |   4.95 |  +0.59 | 0.087 |   0   4  92  79
+   ORACLE7      7 |  -0.45   0.20  -1.10   0.71 |   7.39 |  33 |   5.00 |  +0.47 | 0.088 |   0  12 100  88
+   ORACLE7-free 7 |  -3.43   3.20 -10.05   2.71 |  30.58 |  46 |  49.77 | +26.09 | 0.198 |   0  88 100 100
+
+4. chair: 18 patches, tolerance 0.005. Baseline RMSE under test light, mean: envmap6 0.0457 envmap12 0.0542 | against photographs 0.0333
+   method     k | gain % test: both  ->env12  ->env6  median | fit-light gain % | patches worse % | capture change x1000 | photo error change x1000 | step | zero% radius% tol% clipped%
+   RAND         1 |  -0.12   0.03  -0.28  -0.39 |   1.32 |  56 |   4.39 |  +0.53 | 0.018 |   0   0  79  94
+   CAP          1 |   0.30  -0.02   0.63   0.05 |   0.73 |  31 |   2.08 |  +0.15 | 0.141 |   0  53  11  19
+   PROBE        1 |   0.15   0.31  -0.00   0.39 |   0.72 |  31 |   4.58 |  +0.45 | 0.021 |   0   3  89  72
+   RA-N         1 |  -0.52  -0.49  -0.56  -0.98 |   0.65 |  58 |   4.32 |  +0.36 | 0.027 |   0   0  67   0
+   RA-M         1 |  -0.38  -0.35  -0.41  -0.36 |   1.36 |  61 |   4.11 |  +0.61 | 0.046 |   0   3  75  83
+   RA-J         1 |  -0.23   0.11  -0.57  -0.62 |   1.16 |  44 |   4.35 |  +0.49 | 0.034 |   0   0  78  81
+   RAND         2 |  -0.00   0.10  -0.11  -0.20 |   1.97 |  53 |   4.83 |  +0.61 | 0.022 |   0   0  92  96
+   CAP          2 |   0.24   0.49  -0.01   0.03 |   2.20 |  31 |   4.08 |  +0.63 | 0.187 |   0  67  53  72
+   PROBE        2 |  -0.19  -0.23  -0.15  -0.28 |   1.64 |  47 |   4.78 |  +0.44 | 0.022 |   0   3  92  86
+   RA-N         2 |   0.11   0.44  -0.21  -0.71 |   2.27 |  53 |   4.80 |  +0.41 | 0.030 |   0   0  94   0
+   RA-M         2 |  -0.42  -0.25  -0.59  -0.74 |   1.94 |  56 |   4.88 |  +0.74 | 0.049 |   0   0  94  92
+   RA-J         2 |  -0.67   0.18  -1.52  -0.74 |   1.65 |  56 |   4.68 |  +0.56 | 0.035 |   0   0  89  86
+   ORACLE7      7 |   0.37   0.83  -0.09  -0.18 |   4.23 |  53 |   5.00 |  +0.65 | 0.063 |   0  11  97  92
+   ORACLE7-free 7 | -14.38  -6.54 -22.23  -4.40 |  17.23 |  67 |  34.50 | +16.34 | 0.195 |   0  92 100 100
+
+4. jugs: 6 patches, tolerance 0.005. Baseline RMSE under test light, mean: envmap6 0.0173 envmap12 0.0139 | against photographs 0.0261
+   method     k | gain % test: both  ->env12  ->env6  median | fit-light gain % | patches worse % | capture change x1000 | photo error change x1000 | step | zero% radius% tol% clipped%
+   RAND         1 |   0.03   0.08  -0.02  -0.43 |   2.32 |  45 |   3.71 |  +0.55 | 0.027 |   0   1  47  93
+   CAP          1 |   4.66   0.75   8.57   3.27 |   5.30 |  25 |   1.76 |  +0.02 | 0.200 |   0 100   0   8
+   PROBE        1 |  -0.08  -0.80   0.65   1.05 |   3.22 |  25 |   4.55 |  +0.87 | 0.026 |   0   0  67  83
+   RA-N         1 |  -9.04  -6.13 -11.95  -3.94 |  -4.42 |  92 |   3.35 |  +0.41 | 0.061 |   0   0  25   0
+   RA-M         1 |   1.42   0.69   2.15   0.73 |   2.68 |  33 |   4.24 |  +0.69 | 0.050 |   0   8  58  83
+   RA-J         1 |  -1.91  -2.45  -1.36  -4.20 |   5.35 |  75 |   4.26 |  +0.78 | 0.074 |   0   0  58  83
+   RAND         2 |  -0.94  -0.60  -1.28  -1.71 |   3.55 |  59 |   4.66 |  +0.85 | 0.046 |   0   2  74  93
+   CAP          2 |   2.64   0.65   4.63   0.31 |   6.06 |  50 |   2.09 |  +0.12 | 0.200 |   0 100   8  67
+   PROBE        2 |   1.76   1.39   2.13   2.66 |   5.97 |  42 |   4.84 |  +0.96 | 0.035 |   0   0  83 100
+   RA-N         2 |  -4.81  -8.50  -1.13  -6.61 |  -5.62 |  75 |   4.27 |  +0.74 | 0.095 |   0  17  58   0
+   RA-M         2 |   1.24   0.98   1.50   0.71 |   4.72 |  50 |   4.80 |  +0.87 | 0.062 |   0   0  92 100
+   RA-J         2 |  -1.83  -3.29  -0.37  -2.43 |   5.77 |  58 |   4.74 |  +0.96 | 0.101 |   0   8  75  83
+   ORACLE7      7 |  -1.58  -0.48  -2.68  -2.53 |  13.49 |  75 |   4.99 |  +1.03 | 0.148 |   0  58  92  92
+   ORACLE7-free 7 |  -7.74 -12.29  -3.19  -8.23 |  15.60 |  83 |  11.87 |  +3.87 | 0.188 |   0  83 100  92
+
+5. Equal-object summary, tolerance 0.005 (PRIMARY): test gain % [95% patch bootstrap] | per object | pooled-error gain % | fit-light gain %
+   RAND     1   0.25 [-0.14, 0.65] |   0.27   0.80  -0.12   0.03 |   0.24 |   1.63
+   CAP      1   1.62 [0.72, 2.58] |   0.10   1.41   0.30   4.66 |   1.48 |   2.07
+   PROBE    1  -0.02 [-1.18, 0.90] |  -0.06  -0.09   0.15  -0.08 |   0.19 |   1.40
+   RA-N     1  -2.82 [-7.07, 0.42] |   0.31  -2.05  -0.52  -9.04 |  -1.58 |  -0.01
+   RA-M     1   0.44 [-0.32, 1.24] |  -0.16   0.87  -0.38   1.42 |   0.69 |   1.92
+   RA-J     1  -0.34 [-1.97, 1.74] |   0.80  -0.03  -0.23  -1.91 |  -0.25 |   2.72
+   RAND     2   0.10 [-0.51, 0.72] |   0.36   1.00  -0.00  -0.94 |   0.23 |   2.54
+   CAP      2   0.82 [-0.34, 2.03] |  -0.17   0.58   0.24   2.64 |   0.96 |   3.45
+   PROBE    2   0.52 [-0.94, 1.89] |   0.05   0.44  -0.19   1.76 |   0.50 |   2.63
+   RA-N     2  -1.42 [-3.96, 1.73] |   0.45  -1.45   0.11  -4.81 |  -1.89 |   0.61
+   RA-M     2   0.28 [-0.83, 1.53] |  -0.27   0.58  -0.42   1.24 |   0.54 |   2.82
+   RA-J     2  -0.63 [-2.86, 1.84] |   0.22  -0.23  -0.67  -1.83 |  -0.60 |   3.30
+   ORACLE7  7  -0.31 [-1.91, 1.61] |   0.42  -0.45   0.37  -1.58 |  -0.27 |   7.14
+   k=1 RA-J - RA-N   +2.48 [-1.74, +8.60]  folds +2.25 / +2.71  objects +0.49 +2.01 +0.30 +7.13  leave-one-out +0.93 to +3.21  BEATS
+   k=1 RA-J - RA-M   -0.78 [-2.27, +0.84]  folds -0.75 / -0.81  objects +0.95 -0.90 +0.15 -3.32  leave-one-out -1.36 to +0.07  no
+   k=1 RA-J - CAP    -1.96 [-4.34, +0.52]  folds -0.27 / -3.64  objects +0.70 -1.44 -0.53 -6.57  leave-one-out -2.85 to -0.42  no
+   k=1 RA-J - PROBE  -0.32 [-2.02, +1.42]  folds +0.11 / -0.75  objects +0.85 +0.06 -0.38 -1.83  leave-one-out -0.72 to +0.18  no
+   k=1 RA-J - RAND   -0.59 [-2.31, +1.39]  folds -0.38 / -0.80  objects +0.52 -0.84 -0.10 -1.94  leave-one-out -0.96 to -0.14  no
+   k=1 RA-N - CAP    -4.44 [-8.27, -1.54]  folds -2.53 / -6.35  objects +0.22 -3.45 -0.83 -13.70  leave-one-out -5.99 to -1.35  no
+   k=1 RA-M - CAP    -1.18 [-2.21, -0.16]  folds +0.47 / -2.83  objects -0.25 -0.54 -0.68 -3.24  leave-one-out -1.49 to -0.49  no
+   k=1 RA-M - RA-N   +3.26 [-0.10, +7.95]  folds +3.00 / +3.52  objects -0.47 +2.91 +0.14 +10.45  leave-one-out +0.86 to +4.50  BEATS
+   k=1 RA-N - RA-M   -3.26 [-7.96, +0.26]  folds -3.00 / -3.52  objects +0.47 -2.91 -0.14 -10.45  leave-one-out -4.50 to -0.86  no
+   ==> k=1 decision: 1 little to gain   (ORACLE7 gain -0.31%)
+   k=2 RA-J - RA-N   +0.80 [-2.13, +4.58]  folds +2.44 / -0.85  objects -0.23 +1.22 -0.79 +2.98  leave-one-out +0.07 to +1.32  no
+   k=2 RA-J - RA-M   -0.91 [-3.46, +1.45]  folds -1.05 / -0.77  objects +0.49 -0.81 -0.25 -3.07  leave-one-out -1.38 to -0.19  no
+   k=2 RA-J - CAP    -1.45 [-4.58, +1.55]  folds -0.99 / -1.91  objects +0.39 -0.82 -0.91 -4.47  leave-one-out -2.07 to -0.45  no
+   k=2 RA-J - PROBE  -1.14 [-3.77, +1.41]  folds -0.66 / -1.63  objects +0.17 -0.67 -0.48 -3.59  leave-one-out -1.58 to -0.33  no
+   k=2 RA-J - RAND   -0.73 [-3.45, +2.06]  folds -0.56 / -0.91  objects -0.14 -1.23 -0.67 -0.89  leave-one-out -0.93 to -0.57  no
+   k=2 RA-N - CAP    -2.25 [-5.63, +1.37]  folds -3.44 / -1.06  objects +0.62 -2.04 -0.13 -7.45  leave-one-out -3.21 to -0.51  no
+   k=2 RA-M - CAP    -0.54 [-1.53, +0.58]  folds +0.06 / -1.14  objects -0.10 -0.00 -0.66 -1.40  leave-one-out -0.72 to -0.26  no
+   k=2 RA-M - RA-N   +1.71 [-2.14, +5.30]  folds +3.50 / -0.08  objects -0.73 +2.04 -0.53 +6.05  leave-one-out +0.26 to +2.52  no
+   k=2 RA-N - RA-M   -1.71 [-5.31, +2.16]  folds -3.50 / +0.08  objects +0.73 -2.04 +0.53 -6.05  leave-one-out -2.52 to -0.26  no
+   ==> k=2 decision: 1 little to gain   (ORACLE7 gain -0.31%)
+
+5. Equal-object summary, tolerance 0.01 (sensitivity): test gain % [95% patch bootstrap] | per object | pooled-error gain % | fit-light gain %
+   RAND     1   0.04 [-0.61, 0.70] |   0.36   1.31  -0.53  -0.96 |   0.18 |   2.68
+   CAP      1   1.63 [0.68, 2.58] |   0.09   1.43   0.32   4.66 |   1.48 |   2.09
+   PROBE    1  -0.34 [-2.05, 1.14] |  -0.10  -0.51   0.30  -1.06 |   0.26 |   2.53
+   RA-N     1  -5.46 [-9.82, -1.21] |   0.05  -4.02  -6.17 -11.71 |  -3.17 |   1.22
+   RA-M     1   0.48 [-0.66, 1.73] |  -0.31   1.38  -0.92   1.75 |   0.91 |   2.92
+   RA-J     1  -1.19 [-4.13, 2.08] |   1.86  -0.15  -1.64  -4.84 |  -0.38 |   4.37
+   RAND     2  -0.37 [-1.42, 0.65] |   0.55   1.62  -0.56  -3.11 |   0.05 |   4.29
+   CAP      2   0.62 [-0.66, 2.04] |  -0.49   0.40   0.07   2.50 |   0.97 |   4.04
+   PROBE    2   0.35 [-2.08, 2.63] |   0.11   0.50  -0.34   1.12 |   0.60 |   4.62
+   RA-N     2  -4.66 [-8.59, -0.40] |   0.39  -3.80  -4.87 -10.34 |  -4.42 |   2.84
+   RA-M     2   0.02 [-1.58, 1.83] |  -0.56   1.09  -1.30   0.85 |   0.47 |   4.26
+   RA-J     2  -1.40 [-5.21, 1.88] |   1.16  -0.43  -3.08  -3.24 |   0.38 |   5.78
+   ORACLE7  7  -1.32 [-3.60, 0.66] |   1.16   2.08  -2.97  -5.57 |   0.24 |  10.05
+   k=1 RA-J - RA-N   +4.27 [-0.50, +10.57]  folds +3.31 / +5.23  objects +1.82 +3.87 +4.53 +6.87  leave-one-out +3.41 to +5.09  BEATS
+   k=1 RA-J - RA-M   -1.67 [-4.08, +0.66]  folds -1.66 / -1.67  objects +2.18 -1.53 -0.72 -6.58  leave-one-out -2.95 to -0.03  no
+   k=1 RA-J - CAP    -2.82 [-6.29, +0.68]  folds -1.24 / -4.40  objects +1.77 -1.58 -1.96 -9.50  leave-one-out -4.34 to -0.59  no
+   k=1 RA-J - PROBE  -0.85 [-3.67, +1.86]  folds -0.19 / -1.51  objects +1.96 +0.36 -1.94 -3.77  leave-one-out -1.78 to +0.13  no
+   k=1 RA-J - RAND   -1.23 [-4.27, +1.69]  folds -1.24 / -1.23  objects +1.51 -1.46 -1.10 -3.88  leave-one-out -2.15 to -0.35  no
+   k=1 RA-N - CAP    -7.09 [-11.56, -3.19]  folds -4.55 / -9.63  objects -0.05 -5.45 -6.49 -16.37  leave-one-out -9.44 to -4.00  no
+   k=1 RA-M - CAP    -1.15 [-2.48, +0.43]  folds +0.43 / -2.73  objects -0.41 -0.04 -1.24 -2.91  leave-one-out -1.52 to -0.56  no
+   k=1 RA-M - RA-N   +5.94 [+1.39, +11.04]  folds +4.97 / +6.90  objects -0.36 +5.41 +5.25 +13.46  leave-one-out +3.43 to +8.04  BEATS
+   k=1 RA-N - RA-M   -5.94 [-11.05, -1.42]  folds -4.97 / -6.90  objects +0.36 -5.41 -5.25 -13.46  leave-one-out -8.04 to -3.43  no
+   ==> k=1 decision: 1 little to gain   (ORACLE7 gain -1.32%)
+   k=2 RA-J - RA-N   +3.26 [-1.18, +8.02]  folds +3.95 / +2.56  objects +0.77 +3.37 +1.79 +7.10  leave-one-out +1.98 to +4.09  BEATS
+   k=2 RA-J - RA-M   -1.42 [-5.39, +1.45]  folds -2.50 / -0.34  objects +1.72 -1.52 -1.79 -4.09  leave-one-out -2.46 to -0.53  no
+   k=2 RA-J - CAP    -2.02 [-6.34, +1.46]  folds -2.64 / -1.39  objects +1.65 -0.83 -3.15 -5.74  leave-one-out -3.24 to -0.78  no
+   k=2 RA-J - PROBE  -1.74 [-5.83, +1.90]  folds -1.50 / -1.99  objects +1.05 -0.93 -2.74 -4.36  leave-one-out -2.68 to -0.87  no
+   k=2 RA-J - RAND   -1.02 [-5.20, +2.33]  folds -1.60 / -0.44  objects +0.61 -2.05 -2.52 -0.14  leave-one-out -1.57 to -0.53  no
+   k=2 RA-N - CAP    -5.28 [-9.89, -0.40]  folds -6.59 / -3.96  objects +0.88 -4.20 -4.94 -12.84  leave-one-out -7.33 to -2.75  no
+   k=2 RA-M - CAP    -0.60 [-1.85, +0.99]  folds -0.14 / -1.06  objects -0.08 +0.69 -1.37 -1.65  leave-one-out -1.03 to -0.25  no
+   k=2 RA-M - RA-N   +4.68 [-0.26, +9.72]  folds +6.45 / +2.90  objects -0.95 +4.89 +3.58 +11.19  leave-one-out +2.50 to +6.55  BEATS
+   k=2 RA-N - RA-M   -4.68 [-9.39, +0.37]  folds -6.45 / -2.90  objects +0.95 -4.89 -3.58 -11.19  leave-one-out -6.55 to -2.50  no
+   ==> k=2 decision: 1 little to gain   (ORACLE7 gain -1.32%)
+
+5. Equal-object summary, tolerance 0.02 (sensitivity): test gain % [95% patch bootstrap] | per object | pooled-error gain % | fit-light gain %
+   RAND     1  -0.99 [-2.44, 0.29] |  -0.06   1.58  -2.21  -3.27 |  -0.14 |   4.06
+   CAP      1   1.63 [0.71, 2.61] |   0.09   1.43   0.35   4.66 |   1.49 |   2.09
+   PROBE    1  -1.36 [-3.65, 0.75] |  -0.89  -1.63   0.01  -2.93 |  -0.06 |   3.51
+   RA-N     1  -7.29 [-12.33, -2.62] |  -1.56  -3.99 -11.35 -12.24 |  -4.71 |   2.32
+   RA-M     1  -0.36 [-2.19, 1.38] |  -0.56   1.80  -2.16  -0.51 |   0.50 |   3.55
+   RA-J     1  -1.87 [-5.15, 1.48] |   1.32   0.27  -3.43  -5.62 |  -0.77 |   5.28
+   RAND     2  -1.96 [-3.77, -0.32] |   0.04   1.57  -3.58  -5.85 |  -0.52 |   6.73
+   CAP      2   0.40 [-1.03, 1.79] |  -0.49   0.18  -0.60   2.50 |   0.67 |   4.44
+   PROBE    2  -1.04 [-3.63, 1.64] |  -1.38  -0.61  -1.29  -0.89 |  -0.17 |   6.45
+   RA-N     2  -5.60 [-9.90, -1.36] |  -0.78  -6.01  -6.87  -8.74 |  -5.09 |   4.75
+   RA-M     2  -0.73 [-2.60, 1.42] |  -0.89   1.98  -2.88  -1.15 |  -0.02 |   5.28
+   RA-J     2  -2.05 [-5.48, 1.13] |  -0.43   0.84  -6.65  -1.97 |  -0.16 |   7.08
+   ORACLE7  7  -3.03 [-7.31, 0.59] |   1.08   2.08  -8.60  -6.67 |  -0.24 |  14.73
+   k=1 RA-J - RA-N   +5.42 [+0.22, +12.31]  folds +4.02 / +6.83  objects +2.88 +4.26 +7.92 +6.63  leave-one-out +4.59 to +6.27  BEATS
+   k=1 RA-J - RA-M   -1.51 [-3.75, +0.78]  folds -0.71 / -2.30  objects +1.88 -1.53 -1.27 -5.11  leave-one-out -2.64 to -0.31  no
+   k=1 RA-J - CAP    -3.50 [-7.39, +0.18]  folds -1.64 / -5.36  objects +1.23 -1.16 -3.77 -10.28  leave-one-out -5.07 to -1.24  no
+   k=1 RA-J - PROBE  -0.51 [-3.64, +2.54]  folds +0.84 / -1.85  objects +2.21 +1.90 -3.44 -2.69  leave-one-out -1.41 to +0.47  no
+   k=1 RA-J - RAND   -0.87 [-3.93, +2.11]  folds -0.54 / -1.21  objects +1.38 -1.31 -1.22 -2.35  leave-one-out -1.63 to -0.38  no
+   k=1 RA-N - CAP    -8.92 [-13.92, -4.37]  folds -5.66 / -12.18  objects -1.66 -5.42 -11.70 -16.91  leave-one-out -11.34 to -6.26  no
+   k=1 RA-M - CAP    -1.99 [-4.15, +0.08]  folds -0.92 / -3.05  objects -0.65 +0.37 -2.51 -5.17  leave-one-out -2.77 to -0.93  no
+   k=1 RA-M - RA-N   +6.93 [+2.18, +12.42]  folds +4.73 / +9.13  objects +1.01 +5.79 +9.19 +11.73  leave-one-out +5.33 to +8.90  BEATS
+   k=1 RA-N - RA-M   -6.93 [-12.51, -2.15]  folds -4.73 / -9.13  objects -1.01 -5.79 -9.19 -11.73  leave-one-out -8.90 to -5.33  no
+   ==> k=1 decision: 1 little to gain   (ORACLE7 gain -3.03%)
+   k=2 RA-J - RA-N   +3.55 [-1.32, +8.62]  folds +3.81 / +3.28  objects +0.35 +6.85 +0.22 +6.77  leave-one-out +2.45 to +4.66  BEATS
+   k=2 RA-J - RA-M   -1.32 [-4.21, +1.07]  folds -0.88 / -1.76  objects +0.46 -1.14 -3.77 -0.82  leave-one-out -1.91 to -0.50  no
+   k=2 RA-J - CAP    -2.45 [-6.46, +0.95]  folds -2.37 / -2.53  objects +0.06 +0.66 -6.06 -4.47  leave-one-out -3.49 to -1.25  no
+   k=2 RA-J - PROBE  -1.01 [-4.22, +2.24]  folds +0.24 / -2.26  objects +0.95 +1.45 -5.37 -1.08  leave-one-out -1.83 to +0.44  no
+   k=2 RA-J - RAND   -0.10 [-3.11, +2.77]  folds -0.03 / -0.17  objects -0.47 -0.73 -3.07 +3.88  leave-one-out -1.42 to +0.89  no
+   k=2 RA-N - CAP    -6.00 [-10.55, -1.12]  folds -6.19 / -5.81  objects -0.29 -6.20 -6.28 -11.24  leave-one-out -7.90 to -4.25  no
+   k=2 RA-M - CAP    -1.13 [-3.00, +0.92]  folds -1.49 / -0.77  objects -0.40 +1.80 -2.28 -3.65  leave-one-out -2.11 to -0.29  no
+   k=2 RA-M - RA-N   +4.87 [-0.38, +10.06]  folds +4.69 / +5.04  objects -0.11 +8.00 +3.99 +7.59  leave-one-out +3.82 to +6.53  BEATS
+   k=2 RA-N - RA-M   -4.87 [-9.92, +0.04]  folds -4.69 / -5.04  objects +0.11 -8.00 -3.99 -7.59  leave-one-out -6.53 to -3.82  no
+   ==> k=2 decision: 1 little to gain   (ORACLE7 gain -3.03%)
+
+6. ORACLE7-free (no capture tolerance): test gain -7.04% | per object -2.62 -3.43 -14.38 -7.74 | fit-light gain 20.24% | capture change x1000 34.6 | photo error change x1000 +16.6
