@@ -45,6 +45,9 @@ INPUT_CAMS = [(15.0, 20.0), (135.0, 20.0), (255.0, 20.0)]          # 3 posed inp
 INPUT5_CAMS = INPUT_CAMS + [(75.0, 45.0), (195.0, -5.0)]           # 5-view robustness set (future)
 TARGET_CAMS = [(60.0, 10.0), (100.0, 40.0), (180.0, 5.0), (220.0, 35.0),
                (300.0, 15.0), (340.0, 45.0), (30.0, -10.0), (160.0, 60.0)]  # 8 held-out cameras
+# 4-view multi-view set: ImageDream/MVDream azimuths 0,90,180,270 (Blender z-up, az=0 at -y) at elevation 5,
+# i.e. our azimuth = az - 90. Used only by Experiment 0B-MV.
+MV_CAMS = [(-90.0, 5.0), (0.0, 5.0), (90.0, 5.0), (180.0, 5.0)]
 ALL_CAMS = INPUT_CAMS + TARGET_CAMS  # index 0..2 inputs, 3..10 targets
 
 

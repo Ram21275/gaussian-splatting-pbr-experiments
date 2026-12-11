@@ -1,3 +1,6 @@
+> **DEPRECATED (2026-12-10).** Superseded. Experiments A and B (single flow, stochastic interpolant) are not being pursued under this plan.
+> The active plan is [GAINS_PLAN.md](GAINS_PLAN.md). The text below is kept unchanged for the record.
+
 # Implementation prompt: two Gaussian-splatting experiments for a research meeting
 
 You are implementing and running a small, reproducible research study. Deliver real measurements and visual results for the two experiment families below. Proceed with repository inspection, environment setup, implementation, meaningful checks and available GPU runs. Do not stop after making a plan. If the GPU, weights or data are unavailable, finish the implementation, smoke checks and exact launch commands, and explicitly mark GPU results as pending. Never invent results or silently substitute a different task.

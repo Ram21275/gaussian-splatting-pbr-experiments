@@ -1,3 +1,6 @@
+> **DEPRECATED (2026-12-10).** Superseded. Experiment 0 and its controls round were completed; results in `results/` and `outputs/exp0/` stay valid as recorded.
+> The active plan is [GAINS_PLAN.md](../../GAINS_PLAN.md). The text below is kept unchanged for the record.
+
 # Experiment 0: do geometry and PBR features share a representation space, or can they?
 
 Written 2026-11-02, **before** any Experiment 0 validation result was inspected. The decision rule in section 6 is locked after validation and before the test split is evaluated.

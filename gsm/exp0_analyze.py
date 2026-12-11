@@ -37,7 +37,8 @@ def load(split):
     mat_t = torch.cat([alb, ro, me], -1)                # 5
     meta = dict(shape=torch.tensor([o[0] for o in objs]), mseed=torch.tensor([o[1] for o in objs]),
                 regime=torch.tensor([0 if o[2] == "part" else 1 for o in objs]))
-    feats = {e: {l: r["feats"][e][l].float().permute(0, 1, 3, 4, 2) for l in LAYERS} for e in EXTRACTORS}  # (n,3,G,G,C)
+    feats = {e: {l: r["feats"][e][l].float().permute(0, 1, 3, 4, 2) for l in LAYERS}
+             for e in EXTRACTORS if e in r["feats"]}  # (n,3,G,G,C); P2-grey files carry normals+iid only
     feats["gt_geo"] = {"maps": geo_t}; feats["gt_mat"] = {"maps": mat_t}
     return dict(n=n, fg=fg, geo=geo_t, mat=mat_t, part=T["part"][..., 0], matid=T["matid"][..., 0],
                 feats=feats, meta=meta, raw=r)
@@ -192,15 +193,15 @@ def sanity(D):
     out["normals_angular_err_deg_mean"] = float(ang[m].mean()); out["normals_angular_err_deg_median"] = float(ang[m].median())
     # depth: per-view least-squares scale/shift (eval only) -> AbsRel
     gd = full["depth"][..., 0].float() / full["mask"][..., 0].float().clamp(min=1e-3)
-    pd = pr["depth"][:, :, 0, ..., 0].float()
+    pd = pr["depth"][:, :, 0, ..., 0].float() if "depth" in pr else None
     rel = []
-    for i in range(pd.shape[0]):
+    for i in range(pd.shape[0] if pd is not None else 0):
         for v in range(3):
             mm = m[i, v]
             A = torch.stack([pd[i, v][mm], torch.ones(int(mm.sum()))], -1)
             sol = torch.linalg.lstsq(A, gd[i, v][mm][:, None]).solution
             rel.append(((A @ sol)[:, 0] - gd[i, v][mm]).abs() / gd[i, v][mm])
-    out["depth_absrel_affine_aligned"] = float(torch.cat(rel).mean())
+    out["depth_absrel_affine_aligned"] = float(torch.cat(rel).mean()) if rel else None
     ga = full["albedo"].float() / full["mask"].float().clamp(min=1e-3)
     pa = to_lin(pr["iid"][:, :, 0].float())                              # IID albedo is sRGB-space
     gr = full["rough"][..., 0].float() / full["mask"][..., 0].float().clamp(min=1e-3)

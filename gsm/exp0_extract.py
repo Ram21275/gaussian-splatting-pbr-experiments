@@ -103,6 +103,9 @@ def main():
     ap.add_argument("--split", required=True)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--bs", type=int, default=6)
+    ap.add_argument("--bg", default="black", choices=["black", "grey"],
+                    help="P1-black (original) or P2-grey: renders composited on mid-grey sRGB 0.5 before the extractors")
+    ap.add_argument("--models", nargs="+", default=list(MODELS))
     args = ap.parse_args()
     dev = "cuda"
     os.makedirs(OUT, exist_ok=True)
@@ -118,7 +121,8 @@ def main():
             if not torch.isfinite(v_).all():
                 raise FloatingPointError(f"non-finite GT {k_} for object {(s, m, r)}")
         for v in range(3):
-            imgs.append(Image.fromarray((g["rgb_L0_train"][v].clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)))
+            rgb_in = g["rgb_L0_train"][v] + (0.5 * (1 - g["mask"][v]) if args.bg == "grey" else 0)
+            imgs.append(Image.fromarray((rgb_in.clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)))
         tgt["mask"].append(pool_target(g["mask"])); tgt["normal_world"].append(pool_target(g["normal"]))
         for k in ["depth", "albedo", "rough", "metal"]:
             tgt[k].append(pool_target(g[k]))
@@ -132,7 +136,8 @@ def main():
                targets={k: torch.stack(v).cpu() for k, v in tgt.items()},
                full128={k: torch.stack(v) for k, v in full.items()}, feats={}, preds={}, timing={"render_s": t_render})
     # ---- extract (same RGB images into every frozen model)
-    for name in MODELS:
+    rec["protocol"] = "P2-grey" if args.bg == "grey" else "P1-black"
+    for name in args.models:
         t1 = time.time()
         pipe = load_pipe(name, dev)
         f, p = run_model(pipe, imgs, args.bs, SEED)
@@ -148,7 +153,7 @@ def main():
             rec["iid_target_properties"] = getattr(pipe, "target_properties", None)
         del pipe; torch.cuda.empty_cache()
         print(f"[{args.split}] {name}: {time.time() - t1:.0f}s pred shape {tuple(p.shape)}", flush=True)
-    path = f"{OUT}/{args.split}{'' if args.limit is None else f'_lim{args.limit}'}.pt"
+    path = f"{OUT}/{args.split}{'_grey' if args.bg == 'grey' else ''}{'' if args.limit is None else f'_lim{args.limit}'}.pt"
     torch.save(rec, path)
     print(json.dumps(dict(path=path, n=len(objs), timing=rec["timing"])))
 
