@@ -18,7 +18,9 @@ Reproduce GAINS (ECCV 2026) and investigate whether coupled perturbations of sur
 | 2 | Rendering sensitivity: patch parameterisation in the GAINS renderer | complete |
 | 3 | Local rendering Jacobian and SVD | complete |
 | 4 | Perturbation strategies under captured and unseen light | complete |
-| 5+ | To be provided | not started |
+| 4 audit | Corrected masks, solved radius, per-object and leave-one-out ratios | complete; Phase 4 verdict unchanged |
+| 5 | Relighting-aware directions and correction oracle ([protocol](experiments/PHASE5_PROTOCOL.md)) | protocol frozen, running |
+| 6+ | To be provided | not started |
 
 ## Phase 1: baseline reproduction
 

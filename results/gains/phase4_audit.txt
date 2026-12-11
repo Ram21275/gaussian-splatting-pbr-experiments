@@ -1,0 +1,91 @@
+PHASE 4 AUDIT: trained operating point, captured-view budget 0.005, six unseen lights, 8 captured views
+Gram matrices recomputed with the Phase 4 mask match the stored ones to 7.1e-10 (relative)
+
+1. Rendered capture RMS at the matched radius (target 0.005)
+   historical directions, Phase 4 interpolated radius: median 0.00502, 5-95% 0.00499 to 0.00512, range 0.00375 to 0.00559 | solved radius: 0.005000 to 0.005000
+   corrected  directions, Phase 4 interpolated radius: median 0.00502, 5-95% 0.00499 to 0.00512, range 0.00375 to 0.00559 | solved radius: 0.005000 to 0.005000
+   Phase 4 as published (interpolated radius, Phase 4 masks), for reference: P5/P1 1.19 [1.02, 1.39], P5/P4 0.74 [0.59, 0.78], P5j/P1 1.66 [1.55, 1.81], P5j/P3 1.49 [1.32, 1.81], P5j/P4 1.03 [1.02, 1.05]
+
+2. Effect of the Jacobian mask on the directions (|cosine| between historical and corrected)
+   P2   median 1.0000  min 1.0000  patches below 0.99: 0
+   P3   median 1.0000  min 0.9995  patches below 0.99: 0
+   P4   median 0.9997  min 0.7523  patches below 0.99: 3
+   P5   median 1.0000  min 0.9992  patches below 0.99: 0
+   P5j  median 0.9985  min 0.0026  patches below 0.99: 20
+   P5 weight on roughness > 0.9: {'historical': 53, 'corrected': 53} | max normal share of P5: {'historical': 0.0001, 'corrected': 0.0001}
+
+3. Foreground RMS: numerator masked to the foreground vs Phase 4 (unmasked), x1000, corrected directions at the solved radius
+   P1   masked 0.2955  unmasked 0.2958  median inflation 0.02%  max 1.4%
+   P2   masked 0.3331  unmasked 0.3331  median inflation 0.00%  max 0.1%
+   P3   masked 0.3587  unmasked 0.3587  median inflation 0.00%  max 0.1%
+   P4   masked 0.5205  unmasked 0.5207  median inflation 0.05%  max 1.5%
+   P5   masked 0.3587  unmasked 0.3587  median inflation 0.00%  max 0.1%
+   P5j  masked 0.5878  unmasked 0.5883  median inflation 0.04%  max 1.4%
+
+4. HISTORICAL directions, exact radius and masks
+   sign and patch reach (signed directions reaching 0.005 within radius 0.4; patches with at least one sign)
+   P1   + 1.00  - 1.00  patches 54/54  hotdog 18/18 air_baloons 12/12 chair 18/18 jugs 6/6  median radius 0.019
+   P2   + 0.81  - 0.00  patches 44/54  hotdog 16/18 air_baloons 11/12 chair 15/18 jugs 2/6  median radius 0.245
+   P3   + 0.80  - 0.00  patches 43/54  hotdog 16/18 air_baloons 11/12 chair 14/18 jugs 2/6  median radius 0.249
+   P4   + 0.98  - 1.00  patches 54/54  hotdog 18/18 air_baloons 12/12 chair 18/18 jugs 6/6  median radius 0.039
+   P5   + 0.80  - 0.00  patches 43/54  hotdog 16/18 air_baloons 11/12 chair 14/18 jugs 2/6  median radius 0.249
+   P5j  + 1.00  - 0.98  patches 54/54  hotdog 18/18 air_baloons 12/12 chair 18/18 jugs 6/6  median radius 0.059
+   paired ratios of relighting RMS (local): median [95% patch bootstrap] n | hotdog air_baloons chair jugs (n) | equal-object geometric mean | leave-one-object-out range
+     P5/P1    1.140 [0.898, 1.366] n=43 |  0.96(16)  2.09(11)  0.72(14)  1.23( 2) | equal-object 1.153 | leave-one-out 0.957 to 1.262
+     P5/P2    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P3    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P4    0.726 [0.540, 0.845] n=43 |  0.65(16)  0.88(11)  0.51(14)  0.72( 2) | equal-object 0.678 | leave-one-out 0.653 to 0.780
+     P5j/P1   1.679 [1.537, 1.809] n=54 |  1.63(18)  2.19(12)  1.30(18)  1.94( 6) | equal-object 1.733 | leave-one-out 1.553 to 1.835
+     P5j/P2   1.547 [1.318, 1.809] n=44 |  1.57(16)  1.21(11)  1.90(15)  1.61( 2) | equal-object 1.555 | leave-one-out 1.416 to 1.573
+     P5j/P3   1.544 [1.318, 1.878] n=43 |  1.57(16)  1.21(11)  1.95(14)  1.61( 2) | equal-object 1.565 | leave-one-out 1.341 to 1.632
+     P5j/P4   1.032 [1.019, 1.046] n=54 |  1.03(18)  1.08(12)  1.02(18)  1.16( 6) | equal-object 1.070 | leave-one-out 1.029 to 1.038
+   paired ratios of relighting RMS (foreground, masked): median [95% patch bootstrap] n | hotdog air_baloons chair jugs (n) | equal-object geometric mean | leave-one-object-out range
+     P5/P1    1.074 [0.870, 1.243] n=43 |  0.91(16)  2.03(11)  0.68(14)  1.15( 2) | equal-object 1.095 | leave-one-out 0.909 to 1.217
+     P5/P2    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P3    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P4    0.628 [0.498, 0.731] n=43 |  0.60(16)  0.82(11)  0.46(14)  0.63( 2) | equal-object 0.613 | leave-one-out 0.594 to 0.709
+     P5j/P1   1.730 [1.624, 1.892] n=54 |  1.67(18)  2.27(12)  1.49(18)  2.04( 6) | equal-object 1.843 | leave-one-out 1.654 to 1.900
+     P5j/P2   1.736 [1.461, 2.003] n=44 |  1.75(16)  1.31(11)  2.09(15)  1.84( 2) | equal-object 1.723 | leave-one-out 1.510 to 1.759
+     P5j/P3   1.751 [1.436, 2.035] n=43 |  1.75(16)  1.31(11)  2.17(14)  1.84( 2) | equal-object 1.740 | leave-one-out 1.436 to 1.778
+     P5j/P4   1.033 [1.019, 1.047] n=54 |  1.03(18)  1.08(12)  1.02(18)  1.14( 6) | equal-object 1.065 | leave-one-out 1.027 to 1.039
+   same, by sign: only signs that reach the budget for both strategies
+     sign +1 P5/P4    0.687 [0.555, 0.920] n=43 |  0.64(16)  0.93(11)  0.52(14)  0.74( 2) | equal-object 0.692 | leave-one-out 0.644 to 0.837
+     sign +1 P5j/P4   1.027 [1.011, 1.067] n=53 |  1.04(18)  1.21(12)  1.01(18)  1.11( 5) | equal-object 1.089 | leave-one-out 1.022 to 1.048
+     sign +1 P5j/P3   1.541 [1.332, 1.845] n=43 |  1.58(16)  1.15(11)  1.94(14)  1.51( 2) | equal-object 1.519 | leave-one-out 1.332 to 1.654
+     sign -1 P5/P4: only 0 patches
+     sign -1 P5j/P4   1.046 [1.024, 1.076] n=53 |  1.03(18)  1.10(11)  1.03(18)  1.20( 6) | equal-object 1.087 | leave-one-out 1.034 to 1.076
+     sign -1 P5j/P3: only 0 patches
+
+4. CORRECTED directions, exact radius and masks
+   sign and patch reach (signed directions reaching 0.005 within radius 0.4; patches with at least one sign)
+   P1   + 1.00  - 1.00  patches 54/54  hotdog 18/18 air_baloons 12/12 chair 18/18 jugs 6/6  median radius 0.019
+   P2   + 0.81  - 0.00  patches 44/54  hotdog 16/18 air_baloons 11/12 chair 15/18 jugs 2/6  median radius 0.245
+   P3   + 0.80  - 0.00  patches 43/54  hotdog 16/18 air_baloons 11/12 chair 14/18 jugs 2/6  median radius 0.249
+   P4   + 1.00  - 1.00  patches 54/54  hotdog 18/18 air_baloons 12/12 chair 18/18 jugs 6/6  median radius 0.039
+   P5   + 0.80  - 0.00  patches 43/54  hotdog 16/18 air_baloons 11/12 chair 14/18 jugs 2/6  median radius 0.249
+   P5j  + 0.96  - 1.00  patches 54/54  hotdog 18/18 air_baloons 12/12 chair 18/18 jugs 6/6  median radius 0.058
+   paired ratios of relighting RMS (local): median [95% patch bootstrap] n | hotdog air_baloons chair jugs (n) | equal-object geometric mean | leave-one-object-out range
+     P5/P1    1.141 [0.898, 1.363] n=43 |  0.96(16)  2.09(11)  0.72(14)  1.23( 2) | equal-object 1.153 | leave-one-out 0.957 to 1.262
+     P5/P2    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P3    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P4    0.729 [0.541, 0.846] n=43 |  0.65(16)  0.88(11)  0.52(14)  0.71( 2) | equal-object 0.679 | leave-one-out 0.654 to 0.774
+     P5j/P1   1.678 [1.521, 1.794] n=54 |  1.63(18)  2.18(12)  1.32(18)  1.93( 6) | equal-object 1.734 | leave-one-out 1.548 to 1.842
+     P5j/P2   1.545 [1.319, 1.809] n=44 |  1.58(16)  1.21(11)  1.92(15)  1.63( 2) | equal-object 1.564 | leave-one-out 1.417 to 1.589
+     P5j/P3   1.566 [1.317, 1.878] n=43 |  1.58(16)  1.21(11)  1.93(14)  1.63( 2) | equal-object 1.567 | leave-one-out 1.321 to 1.659
+     P5j/P4   1.035 [1.021, 1.051] n=54 |  1.03(18)  1.06(12)  1.02(18)  1.14( 6) | equal-object 1.060 | leave-one-out 1.031 to 1.041
+   paired ratios of relighting RMS (foreground, masked): median [95% patch bootstrap] n | hotdog air_baloons chair jugs (n) | equal-object geometric mean | leave-one-object-out range
+     P5/P1    1.074 [0.870, 1.243] n=43 |  0.91(16)  2.03(11)  0.68(14)  1.15( 2) | equal-object 1.095 | leave-one-out 0.909 to 1.217
+     P5/P2    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P3    1.000 [1.000, 1.000] n=43 |  1.00(16)  1.00(11)  1.00(14)  1.00( 2) | equal-object 1.000 | leave-one-out 1.000 to 1.000
+     P5/P4    0.629 [0.499, 0.731] n=43 |  0.60(16)  0.82(11)  0.46(14)  0.63( 2) | equal-object 0.615 | leave-one-out 0.594 to 0.708
+     P5j/P1   1.765 [1.605, 1.893] n=54 |  1.67(18)  2.27(12)  1.49(18)  2.03( 6) | equal-object 1.840 | leave-one-out 1.655 to 1.902
+     P5j/P2   1.737 [1.450, 2.000] n=44 |  1.78(16)  1.31(11)  2.11(15)  1.85( 2) | equal-object 1.735 | leave-one-out 1.496 to 1.800
+     P5j/P3   1.750 [1.408, 2.034] n=43 |  1.78(16)  1.31(11)  2.15(14)  1.85( 2) | equal-object 1.744 | leave-one-out 1.417 to 1.818
+     P5j/P4   1.036 [1.021, 1.044] n=54 |  1.04(18)  1.06(12)  1.02(18)  1.14( 6) | equal-object 1.062 | leave-one-out 1.030 to 1.039
+   same, by sign: only signs that reach the budget for both strategies
+     sign +1 P5/P4    0.691 [0.556, 0.920] n=43 |  0.65(16)  0.92(11)  0.53(14)  0.74( 2) | equal-object 0.696 | leave-one-out 0.644 to 0.832
+     sign +1 P5j/P4   1.041 [1.020, 1.077] n=52 |  1.04(18)  1.19(11)  1.01(18)  1.12( 5) | equal-object 1.086 | leave-one-out 1.036 to 1.052
+     sign +1 P5j/P3   1.541 [1.345, 1.848] n=43 |  1.59(16)  1.16(11)  1.94(14)  1.52( 2) | equal-object 1.526 | leave-one-out 1.345 to 1.650
+     sign -1 P5/P4: only 0 patches
+     sign -1 P5j/P4   1.035 [1.017, 1.057] n=54 |  1.03(18)  1.11(12)  1.02(18)  1.11( 6) | equal-object 1.067 | leave-one-out 1.030 to 1.057
+     sign -1 P5j/P3: only 0 patches
