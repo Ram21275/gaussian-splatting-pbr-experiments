@@ -1,0 +1,21 @@
+FETCHDONE
+11:50:34 ok merge room 0.25
+11:50:51 FAIL refine room 0.25
+11:52:36 ok refine room 0.25
+11:54:11 ok eval room 0.25
+11:54:45 ok merge room 0.1
+11:56:04 ok refine room 0.1
+11:58:47 ok eval room 0.1
+12:00:57 ok merge bicycle 0.25
+12:04:22 ok refine bicycle 0.25
+12:06:52 ok eval bicycle 0.25
+12:09:17 ok merge bicycle 0.1
+12:11:22 ok refine bicycle 0.1
+12:12:41 ok eval bicycle 0.1
+12:14:43 ok merge garden 0.25
+12:17:08 ok refine garden 0.25
+12:18:20 ok eval garden 0.25
+12:20:27 ok merge garden 0.1
+12:21:46 ok refine garden 0.1
+12:23:38 ok eval garden 0.1
+12:23:38 ALLDONE

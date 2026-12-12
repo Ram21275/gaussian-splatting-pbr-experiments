@@ -1,0 +1,34 @@
+[
+ {
+  "cam": "DSCF4667.JPG",
+  "pos": 0,
+  "kind": "fine",
+  "y": 550,
+  "x": 0,
+  "size": 200
+ },
+ {
+  "cam": "DSCF4667.JPG",
+  "pos": 0,
+  "kind": "ordinary",
+  "y": 450,
+  "x": 350,
+  "size": 200
+ },
+ {
+  "cam": "DSCF4819.JPG",
+  "pos": 19,
+  "kind": "fine",
+  "y": 600,
+  "x": 1350,
+  "size": 200
+ },
+ {
+  "cam": "DSCF4819.JPG",
+  "pos": 19,
+  "kind": "ordinary",
+  "y": 300,
+  "x": 900,
+  "size": 200
+ }
+]

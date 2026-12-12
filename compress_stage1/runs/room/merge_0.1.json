@@ -1,0 +1,17 @@
+{
+ "N": 1593376,
+ "K_target": 159338,
+ "K_actual": 159338,
+ "ratio_passed": 0.09999993724017432,
+ "finite": true,
+ "sec": 32.41764426231384,
+ "nanogs": "saliteta/NanoGS cc64a752b5def8d17f9992216bfbb9e533f8364f",
+ "settings": {
+  "k": 16,
+  "merge_cap": 0.5,
+  "opacity_threshold": 0.1,
+  "lam_geo": 1.0,
+  "lam_sh": 1.0
+ },
+ "device": "CPU"
+}
