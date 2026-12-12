@@ -10,13 +10,21 @@ set -uo pipefail
 R2=${S2_ROOT:-$S1/runs2}; export S2_ROOT=$R2; mkdir -p logs $R2/logs   # status, job lists and Stage 2 logs live under the output root
 st(){ echo "$(date +%T) $*" >> $R2/status; }
 die(){ st FAIL "$@"; echo "FAIL $*" >&2; exit 1; }
+# The GPU is shared: before each GPU step wait until >= NEED_MB is free; retry (max 3 attempts) only when the step died with a
+# CUDA out-of-memory error. Every step is resumable/skip-verified, so a retry continues rather than repeats. Other errors fail fast.
+NEED_MB=${NEED_MB:-12000}
+waitgpu(){ while :; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0); [ "$f" -ge $NEED_MB ] && return; sleep 60; done; }
+gpu(){ local log=$1; shift; local a; for a in 1 2 3; do waitgpu; echo "=== attempt $a $(date +%T)" >> $log
+  "$@" >> $log 2>&1 < /dev/null && return 0
+  tail -n 5 $log | grep -q "OutOfMemoryError\|CUDA out of memory" || return 1
+  st "oom retry $a: $(basename $log)"; sleep 120; done; return 1; }
 [ -f $R2/selected.json ] || die "no $R2/selected.json (run_dev.sh not finished)"
 grep -q DEVDONE $R2/status || die "development phase not complete"
 [ -f data/FETCH2_OK ] || s2/fetch2.sh || die fetch2
 python s2/grid.py final > $R2/final_jobs.txt || die grid final
 [ $(wc -l < $R2/final_jobs.txt) -eq 4 ] || die "expected 4 final jobs"
 while read -u 3 fam m T lr w tr out model pred; do
-  python s2/train.py --method $m --T $T --lr $lr --weight $w --train $tr --out $model >> $R2/logs/s2_final_train_$fam.log 2>&1 < /dev/null || die final train $fam
+  gpu $R2/logs/s2_final_train_$fam.log python s2/train.py --method $m --T $T --lr $lr --weight $w --train $tr --out $model || die final train $fam
   st ok final train $fam
 done 3< $R2/final_jobs.txt
 HELD="stump flowers treehill counter kitchen bonsai truck train drjohnson playroom"
@@ -27,10 +35,10 @@ for s in $HELD; do
   [ -f runs/$s/eval_0.1.json ] || { python s1.py eval $s 0.1 > logs/$s.eval_0.1.log 2>&1 < /dev/null || die eval $s; }
   python s2/prep.py $s > $R2/logs/s2_prep_$s.log 2>&1 < /dev/null || die prep $s
   while read -u 3 fam m T lr w tr out model pred; do
-    python s2/predict.py $model $s $pred >> $R2/logs/s2_final_pred_$s.log 2>&1 < /dev/null || die predict $s $fam
+    gpu $R2/logs/s2_final_pred_$s.log python s2/predict.py $model $s $pred || die predict $s $fam
     shopt -s nullglob; plys=($pred/$s/*/point_cloud.ply); shopt -u nullglob
     [ ${#plys[@]} -gt 0 ] || die "no predictions $s $fam"
-    python s2/eval2.py $s "${plys[@]}" >> $R2/logs/s2_final_eval_$s.log 2>&1 < /dev/null || die eval2 $s $fam
+    gpu $R2/logs/s2_final_eval_$s.log python s2/eval2.py $s "${plys[@]}" || die eval2 $s $fam
   done 3< $R2/final_jobs.txt
   st ok heldout $s
 done
