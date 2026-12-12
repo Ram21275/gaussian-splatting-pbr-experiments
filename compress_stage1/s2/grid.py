@@ -2,7 +2,7 @@
 python grid.py loso   -> '<family> <method> <T> <lr> <weight> <train scenes> <held-out dev scene> <model dir> <pred root>'
 python grid.py final  -> same fields for the final models (trained on all dev scenes; read from runs2/selected.json)"""
 import sys, os, json
-R2 = '/media/kavinder/hdd3/RAM/compress_stage1/runs2'
+R2 = os.environ.get('S2_ROOT', '/media/kavinder/hdd3/RAM/compress_stage1/runs2')
 DEV = ['bicycle', 'garden', 'room']
 HELDOUT = ['stump', 'flowers', 'treehill', 'counter', 'kitchen', 'bonsai', 'truck', 'train', 'drjohnson', 'playroom']
 FAMILIES = {'one1': ('one', 1), 'iter2': ('iter', 2), 'iter4': ('iter', 4), 'flow': ('flow', 1)}   # flow T unused in training

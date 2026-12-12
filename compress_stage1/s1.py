@@ -79,17 +79,19 @@ def dump(p, d): os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(d, ope
 
 def base(scene):
     a, g, sc = load_scene(scene); tr, te = sc.getTrainCameras(), sc.getTestCameras(); N = g.get_xyz.shape[0]
-    ply = f'{MODELS}/{scene}/point_cloud/iteration_30000/point_cloud.ply'; assert count_ply(ply) == N
+    ply = f'{MODELS}/{scene}/point_cloud/iteration_30000/point_cloud.ply'
+    assert count_ply(ply) == N
     m, per = metrics(g, te); f = fps(g, te)
     dump(f'{OUT}/{scene}/split.json', dict(images=a.images, resolution=a.resolution, white_background=a.white_background,
          train=[c.image_name for c in tr], test=[c.image_name for c in te], extent=sc.cameras_extent,
          wh=[te[0].image_width, te[0].image_height]))
     dump(f'{OUT}/{scene}/crops.json', crops(te))
+    torch.cuda.synchronize(); t_l = time.time(); _g = GaussianModel(a.sh_degree); _g.load_ply(ply); torch.cuda.synchronize(); dense_load_s = time.time() - t_l; del _g   # dense PLY -> GPU
     torch.cuda.synchronize(); t_r = time.time()
     T = torch.stack([rend(g, c).half().cpu() for c in tr]); torch.cuda.synchronize(); dense_render_s = time.time() - t_r   # refinement targets
     torch.save(T, f'{OUT}/{scene}/dense_train_renders.pt')
     R = torch.stack([rend(g, c).half().cpu() for c in te]); torch.save(R, f'{OUT}/{scene}/dense_test_renders.pt')
-    dump(f'{OUT}/{scene}/G.json', dict(model='G_N', N=N, **m, fps=f, bytes=os.path.getsize(ply), dense_render_s=dense_render_s, n_train=len(tr), per_cam=per))
+    dump(f'{OUT}/{scene}/G.json', dict(model='G_N', N=N, **m, fps=f, bytes=os.path.getsize(ply), dense_render_s=dense_render_s, dense_load_s=dense_load_s, n_train=len(tr), per_cam=per))
     print(scene, 'N', N, m, 'fps', round(f, 1))
 
 def K_of(scene, frac):
@@ -113,6 +115,7 @@ def refine(scene, frac):
     torch.manual_seed(0); random.seed(0); np.random.seed(0)
     A = f'{OUT}/{scene}/A_{frac}/point_cloud.ply'; K = count_ply(A)
     a, g, sc = load_scene(scene, ply=A); tr = sc.getTrainCameras(); assert g.get_xyz.shape[0] == K
+    torch.cuda.synchronize(); t_l = time.time(); g.load_ply(A); torch.cuda.synchronize(); A_load_s = time.time() - t_l   # merged PLY -> GPU (timed reload)
     g.active_sh_degree = g.max_sh_degree; g.spatial_lr_scale = sc.cameras_extent
     g._exposure = torch.nn.Parameter(torch.eye(3, 4, device='cuda')[None])   # official setup expects it; never stepped
     op = Namespace(percent_dense=0.01, position_lr_init=1.6e-4, position_lr_final=1.6e-6, position_lr_delay_mult=0.01, position_lr_max_steps=STEPS,
@@ -135,7 +138,7 @@ def refine(scene, frac):
         torch.cuda.synchronize(); el += time.time() - t0
         if it in CKPTS:
             log['ckpt'][it] = dict(sec=el, loss=loss.item()); save(it); print(scene, frac, it, f'{el:.0f}s', round(loss.item(), 4))
-    log['peak_mem_GB'] = torch.cuda.max_memory_allocated() / 1e9; dump(f'{d}/refine.json', log)
+    log['peak_mem_GB'] = torch.cuda.max_memory_allocated() / 1e9; log['A_load_s'] = A_load_s; dump(f'{d}/refine.json', log)
 
 def evaluate(scene, frac):
     R = torch.load(f'{OUT}/{scene}/dense_test_renders.pt'); res = {}

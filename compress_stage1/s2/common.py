@@ -5,6 +5,7 @@ import os, json, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from plyfile import PlyData, PlyElement
 
 S1 = '/media/kavinder/hdd3/RAM/compress_stage1'
+R2 = os.environ.get('S2_ROOT', f'{S1}/runs2')   # output root; the smoke test uses runs2/smoke
 FIELDS = (['x', 'y', 'z'] + [f'scale_{i}' for i in range(3)] + [f'rot_{i}' for i in range(4)] + ['opacity']
           + [f'f_dc_{i}' for i in range(3)] + [f'f_rest_{i}' for i in range(45)])
 D = len(FIELDS)            # 59
@@ -114,7 +115,7 @@ def run_method(net, method, T, own, ctx, z=None, target=None):
 
 def load_cache(scene):
     """per-scene cache written by prep.py"""
-    return torch.load(f'{S1}/runs2/cache/{scene}.pt', map_location='cpu')
+    return torch.load(f'{R2}/cache/{scene}.pt', map_location='cpu', weights_only=False)
 
 def dump(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True); tmp = p + '.tmp'; json.dump(d, open(tmp, 'w'), indent=1); os.replace(tmp, p)

@@ -1,0 +1,40 @@
+room: K = 159338; merge-only A_K test PSNR 26.222, LPIPS 0.3761
+
+== one1
+PASS one1: 300 finite losses (first 0.438, last-50 mean 0.447)
+PASS one1: resumed loss history matches uninterrupted run (max diff 0.00e+00)
+PASS one1: resumed final weights match uninterrupted run (max diff 0.00e+00)
+   production batch 8192: median step 8.3 ms, peak GPU memory 4.98 GB
+PASS one1/one1: K exact (159338, reload 159338, rendered 159338, expected 159338)
+PASS one1/one1: room held-out PSNR 25.608 (A 26.222), LPIPS 0.3800; inference 0.26s
+
+== iter4
+PASS iter4: 300 finite losses (first 0.438, last-50 mean 0.447)
+PASS iter4: resumed loss history matches uninterrupted run (max diff 0.00e+00)
+PASS iter4: resumed final weights match uninterrupted run (max diff 0.00e+00)
+   production batch 8192: median step 22.7 ms, peak GPU memory 5.37 GB
+PASS iter4/iter4: K exact (159338, reload 159338, rendered 159338, expected 159338)
+PASS iter4/iter4: room held-out PSNR 25.499 (A 26.222), LPIPS 0.3816; inference 0.22s
+
+== flow1
+PASS flow1: 300 finite losses (first 1.467, last-50 mean 0.993)
+PASS flow1: resumed loss history matches uninterrupted run (max diff 0.00e+00)
+PASS flow1: resumed final weights match uninterrupted run (max diff 0.00e+00)
+   production batch 8192: median step 8.3 ms, peak GPU memory 4.99 GB
+PASS flow1/flow1: K exact (159338, reload 159338, rendered 159338, expected 159338)
+PASS flow1/flow1: room held-out PSNR 19.409 (A 26.222), LPIPS 0.4978; inference 0.18s
+PASS flow1/flow2: K exact (159338, reload 159338, rendered 159338, expected 159338)
+PASS flow1/flow2: room held-out PSNR 19.441 (A 26.222), LPIPS 0.4973; inference 0.08s
+PASS flow1/flow4: K exact (159338, reload 159338, rendered 159338, expected 159338)
+PASS flow1/flow4: room held-out PSNR 19.296 (A 26.222), LPIPS 0.5006; inference 0.10s
+
+iter2: median step 10.5 ms, peak 5.12 GB
+
+== 48-job grid estimate (20,000 steps per job; 12 jobs per family = 4 configs x 3 folds)
+  one1: training 0.55 h, predict+eval ~0.37 h
+  iter2: training 0.70 h, predict+eval ~0.19 h
+  iter4: training 1.51 h, predict+eval ~0.19 h
+  flow: training 0.55 h, predict+eval ~0.39 h
+  total ~4.5 h sequential on the shared GPU (peak memory max 5.37 GB, largest fold)
+
+ALL CHECKS PASSED

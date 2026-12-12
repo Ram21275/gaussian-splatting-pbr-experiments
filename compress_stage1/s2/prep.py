@@ -8,7 +8,7 @@ from common import *
 from scipy.spatial import cKDTree
 
 def main(scene, target):
-    out = f'{S1}/runs2/cache/{scene}.pt'
+    out = f'{R2}/cache/{scene}.pt'
     if os.path.exists(out): print('exists', out); return
     A_ply = f'{S1}/runs/{scene}/A_0.1/point_cloud.ply'; G_ply = f'{S1}/data/models/{scene}/point_cloud/iteration_30000/point_cloud.ply'
     t0 = time.time(); PG = read_params(G_ply); t_load_dense = time.time() - t0

@@ -1,4 +1,4 @@
-"""select.py: development-only selection from the leave-one-scene-out grid -> runs2/selected.json (protocol 'Tuning').
+"""choose.py: development-only selection from the leave-one-scene-out grid -> runs2/selected.json (protocol 'Tuning').
 Per method family (one1, iter2, iter4, flow): the configuration with the highest mean test PSNR over the 3 folds
 (LPIPS breaks ties within 0.05 dB). For the flow, the step count is chosen the same way. The best simpler predictor is the
 best of one1 / iter2 / iter4 by the same score. Refuses to run unless every grid cell has all 3 folds evaluated."""

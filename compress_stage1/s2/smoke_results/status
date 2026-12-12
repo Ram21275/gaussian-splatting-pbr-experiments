@@ -1,0 +1,8 @@
+predict_eval_sec one1 55
+ok one1
+predict_eval_sec iter4 28
+ok iter4
+predict_eval_sec flow1 59
+ok flow1
+SMOKEDONE
+EXIT 0

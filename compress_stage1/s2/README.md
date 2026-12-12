@@ -1,4 +1,4 @@
-# Stage 2 code: written, compiled and **not yet run** (2026-12-12). For review before any training starts.
+# Stage 2 code (2026-12-12). Smoke test passed (`smoke_results/report.txt`); development grid (`run_dev.sh`) started. `run_final.sh` stays paused (needs `--go`).
 
 Protocol: `../protocol_stage2.md` (frozen, committed before the code). Environment: `. ../env.sh` (GAINS conda env read-only, official 3DGS rasterizer in `../pkgs`).
 
@@ -6,15 +6,15 @@ Protocol: `../protocol_stage2.md` (frozen, committed before the code). Environme
 1. `s2/run_dev.sh`, development only, in tmux:
    - `prep.py <dev scene> --target` for bicycle, garden and room;
    - the 48-job leave-one-scene-out grid (`grid.py loso`): `train.py` → `predict.py` on the left-out dev scene → `eval2.py`;
-   - `select.py` → `runs2/selected.json`.
+   - `choose.py` → `runs2/selected.json`.
 2. **Review `runs2/selected.json`.**
-3. `s2/run_final.sh`:
+3. `s2/run_final.sh --go` (refuses to start without the flag; also requires DEVDONE and selected.json):
    - `fetch2.sh` (held-out data is first downloaded here);
    - 4 final trainings on all dev scenes;
    - per held-out scene: Stage 1 `s1.py base/merge 0.1/refine 0.1/eval 0.1`, then `prep.py`, then `predict.py` for each final model, then `eval2.py`;
    - `report2.py`.
 
-Status lines go to `logs/status2`. Per-step logs are `logs/s2_*.log`.
+Status lines go to `$S2_ROOT/status` (default `runs2/status`). Per-step logs are `$S2_ROOT/logs/s2_*.log`. Launchers stop at the first failure with a non-zero exit and a FAIL line. `S2_ROOT=runs2/smoke` is used by `smoke.sh`.
 
 ## Resume behaviour
 - **train.py:** saves `ckpt.pt` every 1,000 steps by atomic replace. The checkpoint holds the model, Adam, the cosine scheduler, the step count, elapsed time, the loss log, and every RNG state (torch CPU/CUDA, the two sampling generators, numpy, python). A restart resumes from it, and refuses if the config differs. Finished runs (`done.json`) are skipped.

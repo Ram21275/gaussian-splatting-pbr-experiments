@@ -21,4 +21,4 @@ ok=1; for s in stump flowers treehill counter kitchen bonsai truck train drjohns
 done
 for s in stump flowers treehill counter kitchen bonsai; do [ -d data/360_v2/$s/sparse ] || { echo "missing data $s"; ok=0; }; done
 for s in tandt/truck tandt/train db/drjohnson db/playroom; do [ -d data/tandt_db/$s/sparse ] || { echo "missing data $s"; ok=0; }; done
-[ $ok = 1 ] && echo "$(date +%T) ok fetch2" >> logs/status2 || { echo "$(date +%T) FAIL fetch2" >> logs/status2; exit 1; }
+[ $ok = 1 ] && date > data/FETCH2_OK || { echo "fetch2 incomplete" >&2; exit 1; }
