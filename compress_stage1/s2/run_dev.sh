@@ -8,14 +8,14 @@ set -uo pipefail
 R2=${S2_ROOT:-$S1/runs2}; export S2_ROOT=$R2; mkdir -p logs $R2/logs   # status, job lists and Stage 2 logs live under the output root
 st(){ echo "$(date +%T) $*" >> $R2/status; }
 die(){ st FAIL "$@"; echo "FAIL $*" >&2; exit 1; }
-# The GPU is shared: before each GPU step wait until >= NEED_MB is free; retry (max 3 attempts) only when the step died with a
-# CUDA out-of-memory error. Every step is resumable/skip-verified, so a retry continues rather than repeats. Other errors fail fast.
+# The GPU is shared: before each GPU step wait until >= NEED_MB is free; retry only when the step died with a
+# CUDA out-of-memory error (no attempt limit: the user asked to continue whenever memory frees up). Every step is resumable/skip-verified, so a retry continues rather than repeats. Other errors fail fast.
 NEED_MB=${NEED_MB:-12000}
 waitgpu(){ while :; do f=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 0); [ "$f" -ge $NEED_MB ] && return; sleep 60; done; }
-gpu(){ local log=$1; shift; local a; for a in 1 2 3; do waitgpu; echo "=== attempt $a $(date +%T)" >> $log
+gpu(){ local log=$1; shift; local a=0; while :; do a=$((a+1)); waitgpu; echo "=== attempt $a $(date +%T)" >> $log
   "$@" >> $log 2>&1 < /dev/null && return 0
   tail -n 5 $log | grep -q "OutOfMemoryError\|CUDA out of memory" || return 1
-  st "oom retry $a: $(basename $log)"; sleep 120; done; return 1; }
+  st "oom retry $a: $(basename $log)"; sleep 120; done; }
 for s in bicycle garden room; do
   python s2/prep.py $s --target > $R2/logs/s2_prep_$s.log 2>&1 < /dev/null || die prep $s
 done
