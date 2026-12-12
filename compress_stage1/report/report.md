@@ -32,11 +32,11 @@ Protocol: `../protocol.md` (frozen before any model was loaded; Amendment 1 writ
 
   | Scene | PSNR (paper) | LPIPS (paper) |
   |---|---|---|
-  | bicycle | 25.20 (25.25) | 0.212 (0.214) |
-  | garden | 27.32 (27.41) | 0.109 (0.107) |
+  | bicycle | 25.20 (25.25) | 0.212 (0.205) |
+  | garden | 27.32 (27.41) | 0.109 (0.103) |
   | room | 31.39 (30.63) | 0.223 (0.220) |
 
-  The paper values are from Table 5 of arXiv 2308.04079. Room scores 0.76 dB *above* the paper, so the two-sided ±0.5 dB check as first written flags it. Amendment 1 made the check one-sided before any merge was run, because a broken pipeline cannot beat the published run while matching its LPIPS. Under the original wording, room would be inconclusive. The decision does not depend on room: bicycle and garden alone pass at both budgets.
+  The paper values are from Tables 5 and 6 of arXiv 2308.04079. (Corrected 2026-12-12: the LPIPS references for bicycle and garden were first written from memory as 0.214 and 0.107; the paper gives 0.205 and 0.103. Both scenes still pass the check.) Room scores 0.76 dB *above* the paper, so the two-sided ±0.5 dB check as first written flags it. Amendment 1 made the check one-sided before any merge was run, because a broken pipeline cannot beat the published run while matching its LPIPS. Under the original wording, room would be inconclusive. The decision does not depend on room: bicycle and garden alone pass at both budgets.
 - **Merger:** my 10% numbers reproduce the NanoGS paper's own per-scene table (arXiv 2603.16103, Table 5):
 
   | Scene | Mine (PSNR / LPIPS) | NanoGS paper (PSNR / LPIPS) |

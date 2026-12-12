@@ -85,9 +85,11 @@ def base(scene):
          train=[c.image_name for c in tr], test=[c.image_name for c in te], extent=sc.cameras_extent,
          wh=[te[0].image_width, te[0].image_height]))
     dump(f'{OUT}/{scene}/crops.json', crops(te))
-    T = torch.stack([rend(g, c).half().cpu() for c in tr]); torch.save(T, f'{OUT}/{scene}/dense_train_renders.pt')
+    torch.cuda.synchronize(); t_r = time.time()
+    T = torch.stack([rend(g, c).half().cpu() for c in tr]); torch.cuda.synchronize(); dense_render_s = time.time() - t_r   # refinement targets
+    torch.save(T, f'{OUT}/{scene}/dense_train_renders.pt')
     R = torch.stack([rend(g, c).half().cpu() for c in te]); torch.save(R, f'{OUT}/{scene}/dense_test_renders.pt')
-    dump(f'{OUT}/{scene}/G.json', dict(model='G_N', N=N, **m, fps=f, bytes=os.path.getsize(ply), per_cam=per))
+    dump(f'{OUT}/{scene}/G.json', dict(model='G_N', N=N, **m, fps=f, bytes=os.path.getsize(ply), dense_render_s=dense_render_s, n_train=len(tr), per_cam=per))
     print(scene, 'N', N, m, 'fps', round(f, 1))
 
 def K_of(scene, frac):
@@ -118,9 +120,9 @@ def refine(scene, frac):
                    exposure_lr_delay_steps=0, exposure_lr_delay_mult=0.0, optimizer_type='default', iterations=STEPS)
     g.training_setup(op)
     T = torch.load(f'{OUT}/{scene}/dense_train_renders.pt').cuda()
-    d = f'{OUT}/{scene}/B_{frac}'; log = dict(K=K, steps=STEPS, ckpt={}, counts={})
+    d = f'{OUT}/{scene}/B_{frac}'; log = dict(K=K, steps=STEPS, ckpt={}, counts={}, export_s={})
     def save(it):
-        p = f'{d}/ckpt_{it}/point_cloud.ply'; g.save_ply(p); n = count_ply(p); assert n == K == g.get_xyz.shape[0], (n, K); log['counts'][it] = n
+        p = f'{d}/ckpt_{it}/point_cloud.ply'; t_e = time.time(); g.save_ply(p); log['export_s'][it] = time.time() - t_e; n = count_ply(p); assert n == K == g.get_xyz.shape[0], (n, K); log['counts'][it] = n
     torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats(); save(0); el = 0.; order = []
     for it in range(1, STEPS + 1):
         t0 = time.time()
