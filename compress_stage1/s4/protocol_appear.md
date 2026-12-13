@@ -49,4 +49,11 @@ on ≥ 2 of 3 scenes, with lower equal-scene mean LPIPS, in each of the two comp
 regardless. A pass justifies testing a learned decoder; it does not establish a flow advantage.
 
 ## Amendments
-(none yet)
+**A1 (2026-12-13, after the training-only smoke test; no held-out score of any fitted model exists yet).** Smoke test: garden,
+E = 30, settings of section 2 (`appear/smoke/garden/fit.json`; training cameras and dense training renders only). Training data
+term 0.006276 -> 0.003244 (-48.3%); the last 10% of epochs (27 -> 30) gave 0.37% of the total reduction (below the 1% flag);
+5.4 min, peak 2.3 GB on the shared GPU. Ridge term at the end = 9.8% of the objective (larger than "small" suggests); λ stays at
+the pre-registered 0.1 and this is reported as a caveat, not tuned. The flattening is partly the scheduled 10x learning-rate
+decay, so the flag measures convergence under this schedule. **Frozen for all three scenes: E = 30 epochs, λ = 0.1, Adam with
+lr 2.5e-3 (DC) / 1.25e-4 (rest) decayed exponentially to 0.1x, seed 0; convergence flag as in section 2 (last 10% of epochs >
+1% of the total reduction).** Evaluation (section 3-5) follows unchanged.
