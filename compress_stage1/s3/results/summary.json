@@ -1,0 +1,126 @@
+{
+ "rows": {
+  "bicycle": {
+   "nanogs": [
+    20.188486175537108,
+    0.45574485898017886
+   ],
+   "replay": [
+    20.188486175537108,
+    0.45574485898017886
+   ],
+   "opt": [
+    20.783176345825197,
+    0.47120544910430906
+   ],
+   "opacity_only_dpsnr": 0.47544578552246364,
+   "b500": [
+    22.929840545654297,
+    0.36356064438819885
+   ],
+   "K": 613195,
+   "K_reload_search": 613195,
+   "K_reload_eval": 613195,
+   "kept": 3225924,
+   "frac_changed": 0.1574525624286251,
+   "groups_touched": 299367,
+   "eligible_groups": 613195,
+   "measured_distinct": 1128777,
+   "accepted": 370688,
+   "sizes_fixed": true,
+   "obj0": 0.1370403884211555,
+   "obj1": 0.1315816622337646,
+   "fresh_minus_loop": 0.0,
+   "replay_vs_loop": 0.0,
+   "search_s": 4173.563326120377,
+   "peak_GB": 2.639931392,
+   "zero_rounds": 28,
+   "replay_pass": true,
+   "d_psnr": 0.5946901702880893,
+   "d_lpips": 0.015460590124130202
+  },
+  "garden": {
+   "nanogs": [
+    21.20480974515279,
+    0.4029783271253109
+   ],
+   "replay": [
+    21.20480974515279,
+    0.4029783271253109
+   ],
+   "opt": [
+    21.82059892018636,
+    0.41877943525711697
+   ],
+   "opacity_only_dpsnr": 0.39156754811605055,
+   "b500": [
+    25.25316596031189,
+    0.26058307227989036
+   ],
+   "K": 583478,
+   "K_reload_search": 583478,
+   "K_reload_eval": 583478,
+   "kept": 3063711,
+   "frac_changed": 0.18643076974296857,
+   "groups_touched": 316617,
+   "eligible_groups": 583478,
+   "measured_distinct": 1140410,
+   "accepted": 428032,
+   "sizes_fixed": true,
+   "obj0": 0.13432652881601825,
+   "obj1": 0.12751875017185388,
+   "fresh_minus_loop": 0.0,
+   "replay_vs_loop": 0.0,
+   "search_s": 3967.567088842392,
+   "peak_GB": 2.583794176,
+   "zero_rounds": 30,
+   "replay_pass": true,
+   "d_psnr": 0.6157891750335693,
+   "d_lpips": 0.015801108131806074
+  },
+  "room": {
+   "nanogs": [
+    26.221656848222782,
+    0.3760541012653938
+   ],
+   "replay": [
+    26.221656848222782,
+    0.3760541012653938
+   ],
+   "opt": [
+    26.147506567148064,
+    0.3884321856193053
+   ],
+   "opacity_only_dpsnr": 0.5869713807717325,
+   "b500": [
+    29.46667695656801,
+    0.30896900517818254
+   ],
+   "K": 159338,
+   "K_reload_search": 159338,
+   "K_reload_eval": 159338,
+   "kept": 846189,
+   "frac_changed": 0.0841975019765088,
+   "groups_touched": 55715,
+   "eligible_groups": 159338,
+   "measured_distinct": 508100,
+   "accepted": 40960,
+   "sizes_fixed": true,
+   "obj0": 0.04943526790884789,
+   "obj1": 0.04875402570263866,
+   "fresh_minus_loop": 0.0,
+   "replay_vs_loop": 0.0,
+   "search_s": 6131.499279260635,
+   "peak_GB": 3.553526784,
+   "zero_rounds": 85,
+   "replay_pass": true,
+   "d_psnr": -0.07415028107471855,
+   "d_lpips": 0.012378084353911523
+  }
+ },
+ "n_gain": 2,
+ "mean_d_lpips": 0.0145465942032826,
+ "mean_d_psnr": 0.37877635474898,
+ "min_frac_changed": 0.0841975019765088,
+ "decision": "CLOSE (gate missed)"
+}

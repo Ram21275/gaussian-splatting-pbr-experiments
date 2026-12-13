@@ -1,0 +1,27 @@
+{
+ "tree_build_s": 134.58794927597046,
+ "replay_s": 5.598985910415649,
+ "N0": 6131954,
+ "K": 613195,
+ "L": 3225924,
+ "pruned": 2906030,
+ "prune_threshold": 0.1,
+ "passes": 3,
+ "pairs_per_pass": [
+  1562959,
+  805381,
+  244389
+ ],
+ "group_size": {
+  "mean": 5.260845244987321,
+  "max": 8,
+  "singletons": 3431
+ },
+ "depth_max": 3,
+ "K_reload": 613195,
+ "maxdiff_instrumented_vs_cached": 0.0,
+ "maxdiff_replay_vs_cached": 0.0,
+ "maxdiff_reloaded_vs_cached": 0.0,
+ "identical_reloaded_vs_cached": true,
+ "maxdiff_chain_identity": 0.0
+}
