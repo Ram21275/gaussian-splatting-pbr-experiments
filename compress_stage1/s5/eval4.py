@@ -16,7 +16,8 @@ def score_file(path, extra):
     raw, h, dt = codec.timed_decode(path)
     assert h['K'] == K and raw.shape == (K, 59) and np.array_equal(raw[:, :11], raw0[:, :11])
     p, l, per = score_A(raw[:, 11:])
-    return dict(**extra, total_bytes=os.path.getsize(path), decode_s=dt, K_decoded=int(raw.shape[0]), geometry_identical=True,
+    assert extra.get('total_bytes', os.path.getsize(path)) == os.path.getsize(path)
+    return dict(extra, total_bytes=os.path.getsize(path), decode_s=dt, K_decoded=int(raw.shape[0]), geometry_identical=True,
                 psnr=p, lpips=l, train_data_term=tr.data_term(raw[:, 11:]), per_cam=per)
 out = dict(scene=scene, stage=stage, K=K, variants={})
 if stage == 'B':

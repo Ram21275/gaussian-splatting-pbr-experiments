@@ -1,0 +1,28 @@
+{
+ "recovery": {
+  "A*4 clipped nearest": {
+   "psnr": {
+    "bicycle": 0.8791695695095523,
+    "garden": 0.8924485263383423,
+    "room": 0.8441661192200564
+   },
+   "lpips": {
+    "bicycle": 0.8348677364004379,
+    "garden": 0.886537405723745,
+    "room": 0.8811516661929574
+   },
+   "mean_psnr": 0.8652289090205086,
+   "mean_lpips": 0.8682001118977882
+  }
+ },
+ "checks": {
+  "baseline_byte_identical": true,
+  "baseline_reproduced": true,
+  "ref6_reproduced": true
+ },
+ "trigger": {
+  "mean_gap_clipped_to_6bit_dB": 0.1309566239414058,
+  "threshold": 0.2,
+  "stageC": false
+ }
+}

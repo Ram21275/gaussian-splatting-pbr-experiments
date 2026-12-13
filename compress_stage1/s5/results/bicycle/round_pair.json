@@ -1,0 +1,25 @@
+{
+ "scene": "bicycle",
+ "method": "pair",
+ "config": {
+  "scene": "bicycle",
+  "method": "pair",
+  "P": 4,
+  "S": 4,
+  "kc": 8,
+  "seed": 0,
+  "out": null
+ },
+ "K": 613195,
+ "n_pairs": 278224,
+ "frac_paired": 0.9074568448862107,
+ "coord_updates": 117733440,
+ "frac_codes_changed_vs_nearest": 0.4427398367022997,
+ "encoder_s": 297.72664999961853,
+ "gradient_s": 2.2775015830993652,
+ "probes_s": 14.263719320297241,
+ "solve_s": 277.5092248916626,
+ "peak_mem_GB": 2.031144448,
+ "data_nearest": 0.0068511777962475305,
+ "data_method": 0.006006941996988725
+}

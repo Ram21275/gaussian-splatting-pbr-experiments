@@ -1,0 +1,25 @@
+{
+ "scene": "room",
+ "method": "single",
+ "config": {
+  "scene": "room",
+  "method": "single",
+  "P": 4,
+  "S": 4,
+  "kc": 8,
+  "seed": 0,
+  "out": null
+ },
+ "K": 159338,
+ "n_pairs": 0,
+ "frac_paired": 0.0,
+ "coord_updates": 30592896,
+ "frac_codes_changed_vs_nearest": 0.39000975912839375,
+ "encoder_s": 123.0835325717926,
+ "gradient_s": 6.362039804458618,
+ "probes_s": 68.30409049987793,
+ "solve_s": 48.26393270492554,
+ "peak_mem_GB": 3.007182848,
+ "data_nearest": 0.0008725957640682977,
+ "data_method": 0.0007568244663536247
+}

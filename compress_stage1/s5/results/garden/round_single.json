@@ -1,0 +1,25 @@
+{
+ "scene": "garden",
+ "method": "single",
+ "config": {
+  "scene": "garden",
+  "method": "single",
+  "P": 4,
+  "S": 4,
+  "kc": 8,
+  "seed": 0,
+  "out": "q4/smoke/garden_single"
+ },
+ "K": 583478,
+ "n_pairs": 0,
+ "frac_paired": 0.0,
+ "coord_updates": 112027776,
+ "frac_codes_changed_vs_nearest": 0.43073135719484423,
+ "encoder_s": 170.44464635849,
+ "gradient_s": 4.482972860336304,
+ "probes_s": 20.55527925491333,
+ "solve_s": 144.63236260414124,
+ "peak_mem_GB": 1.922095616,
+ "data_nearest": 0.003395019504039184,
+ "data_method": 0.002975771769082972
+}
