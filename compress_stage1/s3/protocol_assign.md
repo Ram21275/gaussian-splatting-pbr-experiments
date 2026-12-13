@@ -66,4 +66,13 @@ misses the gate closes this tested variant (exchange search with fixed trees and
 changes almost no assignments (< 1% of kept splats change group), the pilot is **inconclusive** and the limitation is reported.
 
 ## Amendments
-(none yet)
+**A1 (2026-12-13, after the smoke test; no held-out score of any searched model exists yet).** Smoke test, garden, 2 rounds,
+M = 2048, seed 0 (`assign/smoke/garden/result.json`): every round accepted moves that changed membership (0.26% of kept splats
+after 2 rounds; group sizes unchanged); in-loop objective of the final state = objective of a fresh render of the exported,
+reloaded PLY (difference 0.0); full official replay = in-loop values (max diff 0.0); K after reload = K. Training objective
+0.134327 -> 0.133801. Time 50 s and 41 s per round, peak 2.6 GB (shared GPU). A round's cost is dominated by the 1 gradient pass
+and 9 objective passes, which do not depend on M, so the full M = 16,384 round costs about the same.
+**R = 100 rounds for every scene**, all other settings as in section 3 (C = 262,144, M = 16,384, S = 8, k_c = 8, seed 0).
+Chosen from timing only (about 1.5 h per scene on an idle GPU; each move exchanges 2 splats, so up to ~1% of kept splats in the
+large scenes per round, well above the 1% inconclusive threshold). The endpoint is the assignment after round 100. The three
+scenes run concurrently on the shared GPU; wall times are flagged as contended.
