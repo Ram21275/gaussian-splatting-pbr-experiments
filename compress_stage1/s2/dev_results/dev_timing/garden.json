@@ -1,0 +1,9 @@
+{
+ "scene": "garden",
+ "dense_load_s": 4.224322557449341,
+ "dense_render_s": 6.576685667037964,
+ "A_load_s": 0.3817930221557617,
+ "export_s": 1.60636568069458,
+ "n_train": 161,
+ "note": "measured after the grid, GPU shared with other users' jobs"
+}

@@ -1,0 +1,9 @@
+{
+ "scene": "bicycle",
+ "dense_load_s": 4.429045915603638,
+ "dense_render_s": 7.290595293045044,
+ "A_load_s": 0.3940145969390869,
+ "export_s": 1.646716594696045,
+ "n_train": 169,
+ "note": "measured after the grid, GPU shared with other users' jobs"
+}

@@ -1,0 +1,204 @@
+{
+ "chosen": {
+  "one1": {
+   "config": "lr3e-4_uniform",
+   "name": "one1_lr3e-4_uniform",
+   "tag": "one1",
+   "psnr": 22.54341138668549,
+   "lpips": 0.3983238624354713
+  },
+  "iter2": {
+   "config": "lr3e-4_uniform",
+   "name": "iter2_lr3e-4_uniform",
+   "tag": "iter2",
+   "psnr": 22.466084742749857,
+   "lpips": 0.40002902505489496
+  },
+  "iter4": {
+   "config": "lr3e-4_uniform",
+   "name": "iter4_lr3e-4_uniform",
+   "tag": "iter4",
+   "psnr": 22.484588886081664,
+   "lpips": 0.40045084422597516
+  },
+  "flow": {
+   "config": "lr1e-3_uniform",
+   "name": "flow_lr1e-3_uniform",
+   "tag": "flow2",
+   "psnr": 22.4100480064979,
+   "lpips": 0.4116075450436682
+  }
+ },
+ "best_simple": "one1",
+ "flow_steps": "flow2",
+ "table": [
+  {
+   "family": "one1",
+   "config": "one1_lr3e-4_uniform",
+   "tag": "one1",
+   "psnr": 22.54341138668549,
+   "lpips": 0.3983238624354713
+  },
+  {
+   "family": "one1",
+   "config": "one1_lr3e-4_mass",
+   "tag": "one1",
+   "psnr": 22.300071648491755,
+   "lpips": 0.41263355231310567
+  },
+  {
+   "family": "one1",
+   "config": "one1_lr1e-3_uniform",
+   "tag": "one1",
+   "psnr": 22.373964607776742,
+   "lpips": 0.40191228490354663
+  },
+  {
+   "family": "one1",
+   "config": "one1_lr1e-3_mass",
+   "tag": "one1",
+   "psnr": 22.169164063217295,
+   "lpips": 0.4136375570615642
+  },
+  {
+   "family": "iter2",
+   "config": "iter2_lr3e-4_uniform",
+   "tag": "iter2",
+   "psnr": 22.466084742749857,
+   "lpips": 0.40002902505489496
+  },
+  {
+   "family": "iter2",
+   "config": "iter2_lr3e-4_mass",
+   "tag": "iter2",
+   "psnr": 22.266128381582405,
+   "lpips": 0.4134575590032798
+  },
+  {
+   "family": "iter2",
+   "config": "iter2_lr1e-3_uniform",
+   "tag": "iter2",
+   "psnr": 22.387463285413563,
+   "lpips": 0.4032732865354444
+  },
+  {
+   "family": "iter2",
+   "config": "iter2_lr1e-3_mass",
+   "tag": "iter2",
+   "psnr": 22.231185730828177,
+   "lpips": 0.4128320038815339
+  },
+  {
+   "family": "iter4",
+   "config": "iter4_lr3e-4_uniform",
+   "tag": "iter4",
+   "psnr": 22.484588886081664,
+   "lpips": 0.40045084422597516
+  },
+  {
+   "family": "iter4",
+   "config": "iter4_lr3e-4_mass",
+   "tag": "iter4",
+   "psnr": 22.278116451654682,
+   "lpips": 0.4128468190069891
+  },
+  {
+   "family": "iter4",
+   "config": "iter4_lr1e-3_uniform",
+   "tag": "iter4",
+   "psnr": 22.40529914464706,
+   "lpips": 0.4009889903053259
+  },
+  {
+   "family": "iter4",
+   "config": "iter4_lr1e-3_mass",
+   "tag": "iter4",
+   "psnr": 22.43715637149974,
+   "lpips": 0.40739144838009117
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr3e-4_uniform",
+   "tag": "flow1",
+   "psnr": 22.03502845209888,
+   "lpips": 0.41557767764115944
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr3e-4_uniform",
+   "tag": "flow2",
+   "psnr": 22.09210323284834,
+   "lpips": 0.42386310414371325
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr3e-4_uniform",
+   "tag": "flow4",
+   "psnr": 21.165678225541726,
+   "lpips": 0.4531046452685299
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr3e-4_mass",
+   "tag": "flow1",
+   "psnr": 21.9672168827872,
+   "lpips": 0.4265000776271535
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr3e-4_mass",
+   "tag": "flow2",
+   "psnr": 22.091959971729505,
+   "lpips": 0.43209311535215783
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr3e-4_mass",
+   "tag": "flow4",
+   "psnr": 21.37222025871277,
+   "lpips": 0.45839387397353465
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr1e-3_uniform",
+   "tag": "flow1",
+   "psnr": 22.353521569243867,
+   "lpips": 0.4019859774117796
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr1e-3_uniform",
+   "tag": "flow2",
+   "psnr": 22.4100480064979,
+   "lpips": 0.4116075450436682
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr1e-3_uniform",
+   "tag": "flow4",
+   "psnr": 21.66802514614203,
+   "lpips": 0.4385177385170236
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr1e-3_mass",
+   "tag": "flow1",
+   "psnr": 22.198166133114416,
+   "lpips": 0.41837544053538234
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr1e-3_mass",
+   "tag": "flow2",
+   "psnr": 22.025672541642802,
+   "lpips": 0.43231101814880324
+  },
+  {
+   "family": "flow",
+   "config": "flow_lr1e-3_mass",
+   "tag": "flow4",
+   "psnr": 21.316221332224007,
+   "lpips": 0.45763062924910813
+  }
+ ]
+}

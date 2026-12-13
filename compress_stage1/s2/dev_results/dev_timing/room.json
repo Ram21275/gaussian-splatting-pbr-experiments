@@ -1,0 +1,9 @@
+{
+ "scene": "room",
+ "dense_load_s": 1.167680025100708,
+ "dense_render_s": 7.785690069198608,
+ "A_load_s": 0.20137739181518555,
+ "export_s": 0.5252180099487305,
+ "n_train": 272,
+ "note": "measured after the grid, GPU shared with other users' jobs"
+}
