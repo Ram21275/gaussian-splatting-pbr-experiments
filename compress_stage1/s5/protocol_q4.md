@@ -45,4 +45,12 @@ total), encoder time (range selection, rounding), decode time, training data ter
 pair − single at equal compute.
 
 ## Amendments
-(none yet)
+**A1 (2026-12-13, after the training-only smoke test on garden; no held-out score of any new model exists yet).** Garden, training
+views only. Clip selection (`q4/garden/clip.json`, 43 evaluations, 67 s): p = (DC 0.03, band1 0.001, band2 0.003, band3 0.01);
+the DC choice is at the edge of the pre-registered grid — the grid is kept and this is reported. Training data term: A* fp32
+0.003244, 4-bit min/max 0.004200, clipped 0.003395. Rounding on the clipped grid (`q4/smoke/garden_{single,pair}/round.json`):
+single 0.002976, pair 0.002964 (91% of splats paired; both 112.0 M coordinate updates and identical probes; 43% of codes differ
+from nearest). Both fall below the A* fp32 training term: the model includes the exact data-term gradient at A*, which A* (fit with
+a ridge, decayed schedule) does not zero, so rounding partly continues the fit; this is reported, not corrected. Equal compute is
+defined as identical probes and coordinate updates; pair wall time is about 2x single (extra cross-block construction: 324 s vs
+171 s), reported. **Frozen: P = 4, S = 4, k = 8, seed 0 for all scenes**; garden's smoke outputs are its stage-C models (same settings).
