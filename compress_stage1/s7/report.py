@@ -5,7 +5,7 @@ import mlib as L, probe as PB
 BOOT, BOOT_SEED, MIN_N, CLOSE_MARGIN = 2000, 99, 150, 0.05
 
 def credit(Se, Sf, De, Df):
-    p = (Se - Sf) * (De - Df); return np.where(Se == Sf, 0.5, (p > 0).astype(float))
+    Se, Sf = np.asarray(Se, float), np.asarray(Sf, float); p = (Se - Sf) * (De - Df); return np.where(Se == Sf, 0.5, (p > 0).astype(float))
 
 def table(rows, norm_of, target='D'):
     """per comparison: round, cell, |dD| and the A/B/C (and C-component) credits"""
