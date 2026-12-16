@@ -1,0 +1,305 @@
+{
+ "all_ok": true,
+ "checks": [
+  {
+   "round": 0,
+   "pair": [
+    2585391,
+    3038660
+   ],
+   "N": 3225924,
+   "Ge_count": 3225923,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 0,
+   "pair": [
+    39027,
+    871763
+   ],
+   "N": 3225924,
+   "Ge_count": 3225923,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 0,
+   "pair": [
+    562629,
+    3031155
+   ],
+   "N": 3225924,
+   "Ge_count": 3225923,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 0,
+   "pair": [
+    1009229,
+    1219391
+   ],
+   "N": 3225924,
+   "Ge_count": 3225923,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 1,
+   "pair": [
+    341650,
+    1253276
+   ],
+   "N": 1662965,
+   "Ge_count": 1662964,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 1,
+   "pair": [
+    657139,
+    1264352
+   ],
+   "N": 1662965,
+   "Ge_count": 1662964,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 1,
+   "pair": [
+    502251,
+    618395
+   ],
+   "N": 1662965,
+   "Ge_count": 1662964,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 1,
+   "pair": [
+    784270,
+    1478456
+   ],
+   "N": 1662965,
+   "Ge_count": 1662964,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 2,
+   "pair": [
+    68217,
+    508419
+   ],
+   "N": 857584,
+   "Ge_count": 857583,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 2,
+   "pair": [
+    314888,
+    750527
+   ],
+   "N": 857584,
+   "Ge_count": 857583,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 2,
+   "pair": [
+    96133,
+    108346
+   ],
+   "N": 857584,
+   "Ge_count": 857583,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  },
+  {
+   "round": 2,
+   "pair": [
+    19855,
+    416170
+   ],
+   "N": 857584,
+   "Ge_count": 857583,
+   "minus_one": true,
+   "moment_matching_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "apply_one_eq": {
+    "mu": true,
+    "sc": true,
+    "q": true,
+    "op": true,
+    "sh": true
+   },
+   "others_unchanged": true
+  }
+ ]
+}

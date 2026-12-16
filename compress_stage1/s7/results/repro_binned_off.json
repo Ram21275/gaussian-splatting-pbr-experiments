@@ -1,0 +1,61 @@
+{
+ "scene": "bicycle",
+ "mode": "binned",
+ "scorer": null,
+ "nanogs": "saliteta/NanoGS cc64a752b5def8d17f9992216bfbb9e533f8364f",
+ "settings": {
+  "k": 16,
+  "merge_cap": 0.5,
+  "opacity_threshold": 0.1,
+  "lam_geo": 1.0,
+  "lam_sh": 1.0
+ },
+ "ratio": 0.09999985322786178,
+ "N0": 6131954,
+ "target": 613195,
+ "prune_threshold": 0.1,
+ "after_prune": 3225924,
+ "rounds": [
+  {
+   "round": 0,
+   "N": 3225924,
+   "edges": 32309474,
+   "finite": 32309474,
+   "P": 2612729,
+   "pairs": 1562959,
+   "pairs_sha": "4bc72b357245551605e816d083bc38cc935c7ca8035de5399f25c4f0def7a575",
+   "sec": 137.57475519180298
+  },
+  {
+   "round": 1,
+   "N": 1662965,
+   "edges": 16488592,
+   "finite": 16488592,
+   "P": 1049770,
+   "pairs": 805381,
+   "pairs_sha": "ae05bc1f7c7077e3927e153a39fd829b614eee4d49892a281d563cf16f735207",
+   "sec": 193.83034372329712
+  },
+  {
+   "round": 2,
+   "N": 857584,
+   "edges": 8436152,
+   "finite": 8436152,
+   "P": 244389,
+   "pairs": 244389,
+   "pairs_sha": "75b8f65f806cf79e802a9359587ff9d1077fd59121fed31731ef827032ed1fce",
+   "sec": 214.70969915390015
+  }
+ ],
+ "K": 613195,
+ "sec": 221.7928535938263,
+ "out": "/media/kavinder/hdd3/RAM/compress_stage1/amp/bicycle/repro_binned_off.ply",
+ "out_sha": "d577f14d9d7d640b61b88e36aa2254a08ea486f92daffa9635cb3d3c2713386b",
+ "pairs_identical": [
+  true,
+  true,
+  true
+ ],
+ "identical_to_official_run": true,
+ "identical_to_stage1": true
+}

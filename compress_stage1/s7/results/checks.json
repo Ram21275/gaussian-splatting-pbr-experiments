@@ -1,0 +1,47 @@
+{
+ "sh_matches_official_eval_sh": 1.1102230246251565e-16,
+ "hand_pixel": {
+  "alpha": [
+   0.33314870221627224,
+   0.33314870221627235
+  ],
+  "C": [
+   [
+    0.06952359930602237,
+    0.09541851952933228,
+    0.23483632382417205
+   ],
+   [
+    0.06952359930602237,
+    0.09541851952933231,
+    0.23483632382417213
+   ]
+  ],
+  "max_err": 1.1102230246251565e-16
+ },
+ "identical_C": 0.0,
+ "identical_C_same_set": 0.0,
+ "dark_gap_terms": {
+  "cA": 0.03410851006015059,
+  "cC": 0.0
+ },
+ "colour_boundary_terms": {
+  "cA": 0.0,
+  "cC": 0.01269073114298599
+ },
+ "colour_boundary_official_merge_info": {
+  "cA": 0.048782171793059936,
+  "cC": 0.014089121421995658
+ },
+ "uniform_colour_official_merge_info": {
+  "cA": 0.048782171793059936,
+  "cC": 0.006182183732330965
+ },
+ "pass": {
+  "sh": true,
+  "hand": true,
+  "identical": true,
+  "dark_gap": true,
+  "colour_boundary": true
+ }
+}
