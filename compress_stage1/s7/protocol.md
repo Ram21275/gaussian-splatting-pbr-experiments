@@ -179,3 +179,90 @@ Equal-depth ties are broken by input order (stable sort). This is the only way s
 - an explicit record that both members of every comparison were rendered with the same camera list.
 
 The decision rule in section 8 is unchanged.
+
+## 9. Full-scene comparison (Prompt 3), frozen 2026-12-17 before any full-scene encode or score
+
+**Gate history.** Prompt 1 asked for a full-scene gate to be committed, but none was: sections 1–8 cover only the ranking diagnostic. The gate below is the first full-scene rule. It is committed before any full-scene model is encoded or scored.
+
+### Arms
+All arms run at the Stage 1 10% target on bicycle, garden and room, with the bicycle settings unchanged:
+- **A (official):** the unmodified official greedy on cost.
+- **B (sharpness-only):** key (bin, B_e, c_e, edge ID).
+- **C (frozen full damage score):** key (bin, C_e, c_e, edge ID). This is the primary arm.
+- **Calpha (secondary ablation):** key (bin, opacity-change term MAE(a⁻, a⁺), c_e, edge ID).
+
+Shared settings for B, C and Calpha:
+- The key is a lexicographic sort key, not a closeness comparator.
+- Bins are the frozen h = 1e-3 CDF bins; ordering between bins is unchanged.
+- **Normalisers:** per round, the medians of the four raw terms over a fixed uniform sample of 2,000 finite edges, drawn with numpy default_rng(20261216 + round).
+- **Selection and merge:** the official `greedy_pairs_from_edges` with cap P = min(N − K, ⌊0.5·N0⌋), then the official `merge_pairs`. Each accepted merge consumes two live splats and emits one. The final count is exactly K: 613,195 / 583,478 / 159,338.
+- **Not used:** colour refitting, quantization changes, post-merge optimization and context splats.
+
+### Batched scoring (`bprobe.py`, `pipe.py`)
+- **Batched scorer.** The batched implementation of the frozen terms matches the scalar `probe.terms` to max abs 2.8e-17 on 300 random edges.
+- **Contested edges.** Only contested edges get scored keys, plus every accepted edge:
+  - A contested edge shares a splat with another edge of the same bin.
+  - This is exact. A greedy matching's accepted set depends only on the relative order of edges that share a splat, and bins fix every cross-bin order.
+  - Accepted edges are scored so that the official greedy emits them in the reference order. That order sets merge_pairs' storage order and the first P under the cap.
+- **Reference equivalence (`equiv.py`).** Tested on a 20,000-splat bicycle crop, 3 rounds to 10%, for arms C, B and Calpha at h = 1e-3 and at a 10× wider stress width.
+  - The optimized pipeline selects identical pairs in every round and writes byte-identical PLYs to a reference that scores every edge.
+  - Changed merges in this test: 2–19% per round, so it includes conflicts that arise after earlier choices change and the capped final round.
+  - Found and fixed during this check, before any full-scene run: scoring only contested edges gave the right round-0 set but a different emission order. That permuted the next round's splat indices, and therefore its edge IDs and tie-breaks.
+
+### Encoder reporting
+Per arm and scene:
+- wall time, both end to end and excluding the bookkeeping official greedy run used for the changed-merge fraction;
+- scoring and greedy time;
+- peak RSS and peak GPU memory;
+- hardware and load average.
+
+Changed merges per round: the fraction of the arm's accepted pairs not selected by the official greedy on the same snapshot. Raw pair IDs are compared only within one snapshot, never across rounds or arms.
+
+### File checks (each PLY reloaded independently)
+- count = K;
+- vertex property names, order and types identical to the official file, all float32;
+- actual bytes equal to the official file's;
+- all values finite;
+- the official arm's file must be byte-identical to Stage 1 A_0.1.
+
+### Held-out evaluation
+- **Views:** real held-out test photos (LLFF every-8th split), rendered with the official renderer as in Stage 1.
+- **Metrics:** PSNR and LPIPS-VGG per view, averaged per scene.
+- **Edge masks:** defined once per test photo from the photo only.
+  - Luminance Y = 0.299R + 0.587G + 0.114B at evaluation resolution.
+  - 3×3 Sobel magnitude with replicate padding.
+  - E = pixels at or above that photo's 90th percentile of magnitude.
+  - Saved with sha256; the identical masks are used for every arm.
+- **Edge and off-edge error:**
+  - MAE_E = Σ E_p‖Î_p − I_p‖₁ / (3 Σ E_p);
+  - MAE_¬E is the same over 1 − E;
+  - both averaged over views.
+- **Sign conventions:**
+  - ΔLPIPS = LPIPS_arm − LPIPS_ref; negative favours the arm.
+  - ΔPSNR = PSNR_arm − PSNR_ref; **positive** favours the arm.
+- **Reported:**
+  - C − A (primary), C − B, Calpha − A and B − A;
+  - per scene, with garden and room separately (bicycle supplied the diagnostic);
+  - edge and off-edge MAE.
+
+### Figures (`fig_full.py`, rule fixed now)
+**Splat retention.** A 2D histogram of final splat centres in the plane of the two leading principal axes of the training camera centres, 128 bins over the 1st–99th percentiles, showing count(C) − count(A):
+- positive: C retained more splats there;
+- negative: extra merges paid for them.
+
+**Crops (128×128 windows, stride 32, on held-out views), each showing photo, A, B and C:**
+- **Failure case:** the window over all test views with the largest mean(err_C − err_A), where err is the per-pixel channel-mean |Î − I|.
+- **Smooth region:** the window with the lowest edge-mask density in the view with median ΔLPIPS(C − A). Ties go to the first window in raster order.
+- **Success case:** the window with the smallest mean(err_C − err_A).
+
+### Decision rule (primary: ΔL = LPIPS_C − LPIPS_A; mean ΔL over the 3 scenes)
+- **PASS** if all of the following hold:
+  - mean ΔL < 0;
+  - ΔL < 0 on garden and on room individually;
+  - mean ΔLPIPS(C − B) < 0;
+  - mean ΔPSNR(C − A) ≥ −0.05 dB (no PSNR collapse);
+  - exact two-sided sign test on per-view ΔLPIPS(C − A), pooled over the garden and room test views (24 + 39), gives p < 0.05 with the majority favouring C.
+- **FAIL** if mean ΔL ≥ 0, or if ΔL ≥ 0 on both garden and room.
+- **INCONCLUSIVE** otherwise.
+
+Calpha and B − A are secondary and do not enter the rule. Reserved scenes are not used. The pilot stops after this report.
