@@ -171,3 +171,11 @@ Equal-depth ties are broken by input order (stable sort). This is the only way s
 1. **Probe definition superseded.** The earlier draft (context splats, fixed window 3·max scale of m_e, colour MAE without gradients) was superseded by the user's exact A/B/C specification before any score was compared with damage. The earlier definition was never run.
 2. **Colour-boundary check:** see section 6.
 3. **Normalisers.** Computed from a uniform reference sample of the round, not from the compared candidates. They are fixed per round, so A/B/C rankings within a round do not depend on the sampled comparisons.
+
+## Amendments
+
+**A1 (2026-12-17, during the diagnostic run, before any accuracy was computed; reporting only).** At the user's request the report adds:
+- per-round 95% intervals for A, B, C, C − A and C − B, using the same cluster bootstrap restricted to each round's comparisons;
+- an explicit record that both members of every comparison were rendered with the same camera list.
+
+The decision rule in section 8 is unchanged.

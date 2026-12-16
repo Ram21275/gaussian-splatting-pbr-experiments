@@ -42,7 +42,13 @@ def main(scene):
         out['pooled']['C_minus_A'] = out['pooled']['C'] - out['pooled']['A']; out['pooled']['C_minus_B'] = out['pooled']['C'] - out['pooled']['B']
         for rn, b in out['by_round'].items(): b['C_minus_A'] = b['C'] - b['A']; b['C_minus_B'] = b['C'] - b['B']
         out['ci95'], out['n_clusters'] = boot(Tk, ('A', 'B', 'C', 'CA', 'CB'), rng) if Tk else ({}, 0)
+        for rn, b in out['by_round'].items():                        # reporting only (amendment A1): per-round cluster-bootstrap CIs
+            Tr = [t for t in Tk if t['round'] == rn]; b['ci95'], b['n_clusters'] = boot(Tr, ('A', 'B', 'C', 'CA', 'CB'), rng) if Tr else ({}, 0)
         rep[target] = out
+    # camera sharing: diag.py draws one camera list per comparison (from the shared splat) and renders both members with it
+    rep['cameras'] = dict(one_camera_list_per_comparison=all('cams' in r and 'cams' not in r['e'] and 'cams' not in r['f'] for _, r in rows),
+                          cams_per_comparison={str(k): sum(1 for _, r in rows if len(r['cams']) == k) for k in range(1, 5)},
+                          distinct_cameras=len({c for _, r in rows for c in r['cams']}))
     P = rep['D']; ci = P['ci95']
     rounds_both = sum(1 for b in P['by_round'].values() if b['n'] and b['C_minus_A'] > 0 and b['C_minus_B'] > 0)
     if P['n_above_floor'] < MIN_N: dec = 'INCONCLUSIVE'
