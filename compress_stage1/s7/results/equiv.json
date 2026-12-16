@@ -1,0 +1,149 @@
+{
+ "batched_vs_scalar": {
+  "n": 300,
+  "max_abs": 2.7755575615628914e-17,
+  "max_rel": 2.3045540170956224e-15
+ },
+ "small_splats": 20000,
+ "pipeline": [
+  {
+   "h": 0.001,
+   "arm": "C",
+   "rounds": 3,
+   "identical_pairs": true,
+   "identical_ply": true,
+   "changed_frac_by_round": [
+    0.028836251287332648,
+    0.03696263559662515,
+    0.04573170731707317
+   ],
+   "contested": [
+    9633,
+    4506,
+    2275
+   ],
+   "accepted_extra": [
+    4577,
+    2344,
+    1228
+   ],
+   "K": 2000
+  },
+  {
+   "h": 0.001,
+   "arm": "B",
+   "rounds": 3,
+   "identical_pairs": true,
+   "identical_ply": true,
+   "changed_frac_by_round": [
+    0.03336766220391349,
+    0.03937324226597027,
+    0.021341463414634148
+   ],
+   "contested": [
+    9633,
+    4499,
+    2255
+   ],
+   "accepted_extra": [
+    4576,
+    2340,
+    1234
+   ],
+   "K": 2000
+  },
+  {
+   "h": 0.001,
+   "arm": "Calpha",
+   "rounds": 3,
+   "identical_pairs": true,
+   "identical_ply": true,
+   "changed_frac_by_round": [
+    0.028012358393408855,
+    0.035757332261952594,
+    0.039634146341463415
+   ],
+   "contested": [
+    9633,
+    4480,
+    2292
+   ],
+   "accepted_extra": [
+    4575,
+    2352,
+    1215
+   ],
+   "K": 2000
+  },
+  {
+   "h": 0.01,
+   "arm": "C",
+   "rounds": 3,
+   "identical_pairs": true,
+   "identical_ply": true,
+   "changed_frac_by_round": [
+    0.16175561508345354,
+    0.13809714973906062,
+    0.18597560975609756
+   ],
+   "contested": [
+    54043,
+    26507,
+    13544
+   ],
+   "accepted_extra": [
+    3166,
+    1717,
+    869
+   ],
+   "K": 2000
+  },
+  {
+   "h": 0.01,
+   "arm": "B",
+   "rounds": 3,
+   "identical_pairs": true,
+   "identical_ply": true,
+   "changed_frac_by_round": [
+    0.16927512355848434,
+    0.1457326892109501,
+    0.18787878787878787
+   ],
+   "contested": [
+    54043,
+    26193,
+    13683
+   ],
+   "accepted_extra": [
+    3165,
+    1732,
+    888
+   ],
+   "K": 2000
+  },
+  {
+   "h": 0.01,
+   "arm": "Calpha",
+   "rounds": 3,
+   "identical_pairs": true,
+   "identical_ply": true,
+   "changed_frac_by_round": [
+    0.1590862317349249,
+    0.13647342995169082,
+    0.182648401826484
+   ],
+   "contested": [
+    54043,
+    26404,
+    13525
+   ],
+   "accepted_extra": [
+    3175,
+    1715,
+    878
+   ],
+   "K": 2000
+  }
+ ],
+ "all_identical": true
+}
