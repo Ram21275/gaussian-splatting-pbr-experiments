@@ -266,3 +266,9 @@ Changed merges per round: the fraction of the arm's accepted pairs not selected 
 - **INCONCLUSIVE** otherwise.
 
 Calpha and B − A are secondary and do not enter the rule. Reserved scenes are not used. The pilot stops after this report.
+
+### Deviation D-full-1 (after the full-scene run; no score changed)
+`eval_full.check_file` compared plyfile's property dtype against the string `'float'`, but plyfile reports `'f4'`, so
+`all_float32` came out False for every file, including the unmodified official arm. Every property is `<f4`; size =
+62 × 4 × N + 1,531-byte header in all 12 files. The check was corrected to accept `'f4'`, and `recheck.py` recomputed only the
+check fields (sha asserted unchanged). LPIPS, PSNR and MAE values were not recomputed or changed. The decision rule did not involve this field.

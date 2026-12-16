@@ -1,0 +1,83 @@
+{
+ "scene": "room",
+ "arm": "C",
+ "reference": false,
+ "N0": 1593376,
+ "K_target": 159338,
+ "K": 159338,
+ "sec": 105.54034447669983,
+ "peak_rss_gb": 2.762939453125,
+ "peak_gpu_gb": 1.9460272789001465,
+ "host": {
+  "cpu": "x86_64",
+  "nproc": 24,
+  "loadavg_end": [
+   10.2919921875,
+   10.3876953125,
+   10.59326171875
+  ],
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+ },
+ "ply": "/media/kavinder/hdd3/RAM/compress_stage1/amp/room/full/C/point_cloud.ply",
+ "sha": "03bce4712724fae6e9e97a8c3089b0dd0e64b4b63cc5ee1b9ee9d3f7295accc6",
+ "bytes": 39517355,
+ "rounds": [
+  {
+   "round": 0,
+   "N": 846189,
+   "edges": 8611367,
+   "P": 686851,
+   "official_greedy_sec": 3.8549416065216064,
+   "norm": [
+    0.019383228762995555,
+    0.004445323118912731,
+    0.0335545196923296,
+    0.008045435327591772
+   ],
+   "contested": 772650,
+   "score_sec": 20.771815299987793,
+   "greedy_sec": 11.61759638786316,
+   "accepted_extra_scored": 385508,
+   "changed_frac": 0.034415921630392116,
+   "pairs": 410159
+  },
+  {
+   "round": 1,
+   "N": 436030,
+   "edges": 4402359,
+   "P": 276692,
+   "official_greedy_sec": 1.786761999130249,
+   "norm": [
+    0.024935446063492628,
+    0.006798259896789733,
+    0.04077720321392055,
+    0.011346850813539724
+   ],
+   "contested": 384237,
+   "score_sec": 10.251943826675415,
+   "greedy_sec": 5.492623329162598,
+   "accepted_extra_scored": 199823,
+   "changed_frac": 0.029960418915591917,
+   "pairs": 211212
+  },
+  {
+   "round": 2,
+   "N": 224818,
+   "edges": 2248841,
+   "P": 65480,
+   "official_greedy_sec": 0.3487732410430908,
+   "norm": [
+    0.027610114783318176,
+    0.007541954099015416,
+    0.04486178289255335,
+    0.012901061503451383
+   ],
+   "contested": 190589,
+   "score_sec": 5.253435850143433,
+   "greedy_sec": 2.0469136238098145,
+   "accepted_extra_scored": 103468,
+   "changed_frac": 0.02955100794135614,
+   "pairs": 65480
+  }
+ ]
+}

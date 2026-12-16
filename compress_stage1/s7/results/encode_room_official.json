@@ -1,0 +1,51 @@
+{
+ "scene": "room",
+ "arm": "official",
+ "reference": false,
+ "N0": 1593376,
+ "K_target": 159338,
+ "K": 159338,
+ "sec": 40.74886989593506,
+ "peak_rss_gb": 1.75311279296875,
+ "peak_gpu_gb": 0.0,
+ "host": {
+  "cpu": "x86_64",
+  "nproc": 24,
+  "loadavg_end": [
+   11.5244140625,
+   10.64794921875,
+   10.720703125
+  ],
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+ },
+ "ply": "/media/kavinder/hdd3/RAM/compress_stage1/amp/room/full/official/point_cloud.ply",
+ "sha": "f07278289631e2117591fb7d180bcf790da937f55fa64ba2e8da7a384d8d34f2",
+ "bytes": 39517355,
+ "rounds": [
+  {
+   "round": 0,
+   "N": 846189,
+   "edges": 8611367,
+   "P": 686851,
+   "official_greedy_sec": 3.799509048461914,
+   "pairs": 410214
+  },
+  {
+   "round": 1,
+   "N": 435975,
+   "edges": 4401834,
+   "P": 276637,
+   "official_greedy_sec": 1.8168234825134277,
+   "pairs": 211147
+  },
+  {
+   "round": 2,
+   "N": 224828,
+   "edges": 2248926,
+   "P": 65490,
+   "official_greedy_sec": 0.35014915466308594,
+   "pairs": 65490
+  }
+ ],
+ "identical_to_stage1": true
+}

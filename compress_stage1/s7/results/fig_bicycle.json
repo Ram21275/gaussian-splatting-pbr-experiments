@@ -1,0 +1,30 @@
+{
+ "crops": {
+  "failure": {
+   "view": "_DSC8679.JPG",
+   "y": 512,
+   "x": 64,
+   "mean_err_diff": 0.00702548585832119,
+   "selection_value": 0.007025475148111582
+  },
+  "smooth": {
+   "view": "_DSC8768.JPG",
+   "y": 224,
+   "x": 896,
+   "mean_err_diff": 0.0005859709344804287,
+   "selection_value": null
+  },
+  "success": {
+   "view": "_DSC8679.JPG",
+   "y": 32,
+   "x": 32,
+   "mean_err_diff": -0.008005889132618904,
+   "selection_value": -0.008005896583199501
+  }
+ },
+ "retention": {
+  "cells_C_more": 2510,
+  "cells_C_fewer": 2469,
+  "max_abs": 20.0
+ }
+}

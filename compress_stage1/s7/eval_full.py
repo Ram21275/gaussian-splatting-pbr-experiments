@@ -21,7 +21,7 @@ def check_file(p, ref, K):
     a, b = PlyData.read(p)['vertex'], PlyData.read(ref)['vertex']
     names = [(pr.name, pr.val_dtype) for pr in a.properties]; rnames = [(pr.name, pr.val_dtype) for pr in b.properties]
     d = a.data; fin = all(np.isfinite(d[n]).all() for n in d.dtype.names)
-    return dict(count=int(a.count), count_ok=int(a.count) == K, layout_identical=names == rnames, all_float32=all(t == 'float' for _, t in names),
+    return dict(count=int(a.count), count_ok=int(a.count) == K, layout_identical=names == rnames, all_float32=all(t in ('f4', 'float', 'float32') for _, t in names),
                 bytes=os.path.getsize(p), bytes_equal_official=os.path.getsize(p) == os.path.getsize(ref), finite=bool(fin), n_props=len(names))
 
 @torch.no_grad()

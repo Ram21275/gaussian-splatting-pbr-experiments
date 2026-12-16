@@ -1,0 +1,30 @@
+{
+ "crops": {
+  "failure": {
+   "view": "DSCF4915.JPG",
+   "y": 96,
+   "x": 832,
+   "mean_err_diff": 0.031267695128917694,
+   "selection_value": 0.03126772120594978
+  },
+  "smooth": {
+   "view": "DSCF4667.JPG",
+   "y": 64,
+   "x": 1280,
+   "mean_err_diff": 0.0002301702625118196,
+   "selection_value": null
+  },
+  "success": {
+   "view": "DSCF4923.JPG",
+   "y": 96,
+   "x": 64,
+   "mean_err_diff": -0.06007414311170578,
+   "selection_value": -0.06007429584860802
+  }
+ },
+ "retention": {
+  "cells_C_more": 1508,
+  "cells_C_fewer": 1487,
+  "max_abs": 13.0
+ }
+}

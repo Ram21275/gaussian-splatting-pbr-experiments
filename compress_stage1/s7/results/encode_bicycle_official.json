@@ -1,0 +1,51 @@
+{
+ "scene": "bicycle",
+ "arm": "official",
+ "reference": false,
+ "N0": 6131954,
+ "K_target": 613195,
+ "K": 613195,
+ "sec": 156.1228368282318,
+ "peak_rss_gb": 5.672290802001953,
+ "peak_gpu_gb": 0.0,
+ "host": {
+  "cpu": "x86_64",
+  "nproc": 24,
+  "loadavg_end": [
+   9.48828125,
+   11.4892578125,
+   16.20361328125
+  ],
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+ },
+ "ply": "/media/kavinder/hdd3/RAM/compress_stage1/amp/bicycle/full/official/point_cloud.ply",
+ "sha": "d577f14d9d7d640b61b88e36aa2254a08ea486f92daffa9635cb3d3c2713386b",
+ "bytes": 152073891,
+ "rounds": [
+  {
+   "round": 0,
+   "N": 3225924,
+   "edges": 32309474,
+   "P": 2612729,
+   "official_greedy_sec": 18.17263388633728,
+   "pairs": 1562959
+  },
+  {
+   "round": 1,
+   "N": 1662965,
+   "edges": 16488592,
+   "P": 1049770,
+   "official_greedy_sec": 8.173765420913696,
+   "pairs": 805381
+  },
+  {
+   "round": 2,
+   "N": 857584,
+   "edges": 8436152,
+   "P": 244389,
+   "official_greedy_sec": 1.4903297424316406,
+   "pairs": 244389
+  }
+ ],
+ "identical_to_stage1": true
+}
