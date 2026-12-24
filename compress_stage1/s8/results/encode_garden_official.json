@@ -1,0 +1,17 @@
+{
+ "scene": "garden",
+ "arm": "official",
+ "frac": 0.1,
+ "K": 583478,
+ "sec": 135.53373765945435,
+ "score_sec": 0.0,
+ "peak_rss_gb": 5.39892578125,
+ "peak_gpu_gb": 0.0,
+ "load": [
+  5.0654296875,
+  6.0205078125,
+  6.74169921875
+ ],
+ "sha": "e6183af050bcf13b35821cea25dcc8da467b7016e018ed8b4809bae1e64fe5f5",
+ "identical_to_stage1": true
+}

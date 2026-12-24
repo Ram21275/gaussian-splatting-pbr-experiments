@@ -1,0 +1,17 @@
+{
+ "scene": "bicycle",
+ "arm": "official",
+ "frac": 0.1,
+ "K": 613195,
+ "sec": 137.57149362564087,
+ "score_sec": 0.0,
+ "peak_rss_gb": 5.654331207275391,
+ "peak_gpu_gb": 0.0,
+ "load": [
+  9.734375,
+  8.27490234375,
+  7.09423828125
+ ],
+ "sha": "d577f14d9d7d640b61b88e36aa2254a08ea486f92daffa9635cb3d3c2713386b",
+ "identical_to_stage1": true
+}

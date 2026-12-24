@@ -1,0 +1,17 @@
+{
+ "scene": "room",
+ "arm": "official",
+ "frac": 0.1,
+ "K": 159338,
+ "sec": 33.62502360343933,
+ "score_sec": 0.0,
+ "peak_rss_gb": 1.7543792724609375,
+ "peak_gpu_gb": 0.0,
+ "load": [
+  5.7626953125,
+  6.38134765625,
+  7.1201171875
+ ],
+ "sha": "f07278289631e2117591fb7d180bcf790da937f55fa64ba2e8da7a384d8d34f2",
+ "identical_to_stage1": true
+}
