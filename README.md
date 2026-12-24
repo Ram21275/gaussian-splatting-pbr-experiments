@@ -63,3 +63,8 @@ py                          venv wrapper used by every command
 ./py -m gsm.exp0_controls extract --split {val,test}; ./py -m gsm.exp0_controls analyze --split {val,test}
 ./py -m gsm.exp0_iid_checks
 ```
+
+## Experiment record
+- **2026-12-24, training-free inverse-NanoGS split pilot (bicycle, garden, room): STOP.** Valid inverse splits exist, but the
+  best of 16 symmetric equal-colour splits is further from the true children than the unsplit parent (summed error +45%, +19%,
+  +49%). The 10% to 25% decoder was not run. See [`compress_stage1/s10/decision.md`](compress_stage1/s10/decision.md).

@@ -1,0 +1,14 @@
+64d357cb25bd85f710f8551a18d830f8497277fbd8c5805adfd72ffe9ca78227  /media/kavinder/hdd3/RAM/compress_stage1/data/models/bicycle/point_cloud/iteration_30000/point_cloud.ply
+d577f14d9d7d640b61b88e36aa2254a08ea486f92daffa9635cb3d3c2713386b  /media/kavinder/hdd3/RAM/compress_stage1/runs/bicycle/A_0.1/point_cloud.ply
+abfb30c807b6831d55143664495ab5a6c6d93d015efd3c03cc3931f5dda2df52  /media/kavinder/hdd3/RAM/compress_stage1/runs/bicycle/A_0.25/point_cloud.ply
+86a7234c030ce72ca0998e0bd24e55f9085a0062b8c0b81a618e02801be894a1  /media/kavinder/hdd3/RAM/compress_stage1/assign/bicycle/tree.npz
+16701d5e0630dfaca74f8794ed7ce2aa23fa922f87dc09a7e37484e8d3f82d5a  /media/kavinder/hdd3/RAM/compress_stage1/data/models/garden/point_cloud/iteration_30000/point_cloud.ply
+e6183af050bcf13b35821cea25dcc8da467b7016e018ed8b4809bae1e64fe5f5  /media/kavinder/hdd3/RAM/compress_stage1/runs/garden/A_0.1/point_cloud.ply
+ce3dc248636e7a278a7829f1b0ef01f191da970db7b4124b4c93c1d129a7246e  /media/kavinder/hdd3/RAM/compress_stage1/runs/garden/A_0.25/point_cloud.ply
+095e55995ac08d664f826a3bb4271c1f61e02a85b71bdcca80326771f1489ffb  /media/kavinder/hdd3/RAM/compress_stage1/assign/garden/tree.npz
+7db92776b7ee8818866c00de62e1102dde344b5e83abf107e20accd88e2d9201  /media/kavinder/hdd3/RAM/compress_stage1/data/models/room/point_cloud/iteration_30000/point_cloud.ply
+f07278289631e2117591fb7d180bcf790da937f55fa64ba2e8da7a384d8d34f2  /media/kavinder/hdd3/RAM/compress_stage1/runs/room/A_0.1/point_cloud.ply
+fdef4d12ad21509cf66d503468145218b9f13fdaafe660328932adf5821287c2  /media/kavinder/hdd3/RAM/compress_stage1/runs/room/A_0.25/point_cloud.ply
+f395211004e84eb7481aa91d53ff7c7b3c4e206c289d9029842795afffbc04c6  /media/kavinder/hdd3/RAM/compress_stage1/assign/room/tree.npz
+5545b5fe1efe1167b6a609c5f836d8ad4f9837d638c542c5fbd5bddd9cbe6b62  s10/protocol.md
+2026-12-24T21:51:40+05:30
