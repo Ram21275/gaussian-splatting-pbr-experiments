@@ -53,3 +53,19 @@ and these scenes have now been seen, so it is a hypothesis for a new test, not a
 - A loader bug made the first ridge_eps encodes fail before writing anything; fixed and rerun. No other arm was affected.
 - Checks: buffer edit = explicit official merge (max pixel difference 0); S25 snapshot and official 10% PLY byte-identical to
   Stage 1.
+
+## Image comparisons (added after the results; no score changed)
+Full view = the median ridge-versus-official test view. Crops: thin structure, then where ridge is most better and most worse
+than official.
+
+### bicycle
+![full](full_bicycle.png)
+![crops](crops_bicycle.png)
+
+### garden
+![full](full_garden.png)
+![crops](crops_garden.png)
+
+### room
+![full](full_room.png)
+![crops](crops_room.png)
