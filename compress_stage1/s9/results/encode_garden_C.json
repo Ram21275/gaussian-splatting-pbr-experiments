@@ -1,0 +1,147 @@
+{
+ "scene": "garden",
+ "arm": "C",
+ "frac": 0.1,
+ "K": 583478,
+ "k": 16,
+ "lam": 50.61923678315292,
+ "sec": 59.81189846992493,
+ "after_prune": 3063711,
+ "removals": {
+  "2": 2474108,
+  "3": 5900,
+  "4": 225
+ },
+ "multiway_share": 0.00246952604856076,
+ "rounds": [
+  {
+   "N": 3063711,
+   "edges": 30607393,
+   "by_size": {
+    "2": {
+     "candidates": 30607393,
+     "accepted": 1486859,
+     "removals": 1486859,
+     "best_rejected_rank": 10,
+     "median_accepted_rank": 17464538.0
+    },
+    "3": {
+     "candidates": 2800499,
+     "accepted": 2127,
+     "removals": 4254,
+     "best_rejected_rank": 13,
+     "median_accepted_rank": 2883453.0
+    },
+    "4": {
+     "candidates": 2722497,
+     "accepted": 68,
+     "removals": 204,
+     "best_rejected_rank": 72,
+     "median_accepted_rank": 1648661.5
+    }
+   },
+   "t_knn": 21.708564519882202,
+   "t_proposals": 3.550595283508301,
+   "t_select": 1.7439875602722168
+  },
+  {
+   "N": 1572394,
+   "edges": 15473100,
+   "by_size": {
+    "2": {
+     "candidates": 15473100,
+     "accepted": 763712,
+     "removals": 763712,
+     "best_rejected_rank": 4,
+     "median_accepted_rank": 8739253.0
+    },
+    "3": {
+     "candidates": 1423488,
+     "accepted": 657,
+     "removals": 1314,
+     "best_rejected_rank": 6,
+     "median_accepted_rank": 932205.0
+    },
+    "4": {
+     "candidates": 1377606,
+     "accepted": 5,
+     "removals": 15,
+     "best_rejected_rank": 27,
+     "median_accepted_rank": 443450.0
+    }
+   },
+   "t_knn": 10.715473175048828,
+   "t_proposals": 1.8838937282562256,
+   "t_select": 0.8496105670928955
+  },
+  {
+   "N": 807353,
+   "edges": 7833119,
+   "by_size": {
+    "2": {
+     "candidates": 7833119,
+     "accepted": 223537,
+     "removals": 223537,
+     "best_rejected_rank": 9,
+     "median_accepted_rank": 2389619.0
+    },
+    "3": {
+     "candidates": 727601,
+     "accepted": 166,
+     "removals": 332,
+     "best_rejected_rank": 20,
+     "median_accepted_rank": 434249.5
+    },
+    "4": {
+     "candidates": 702555,
+     "accepted": 2,
+     "removals": 6,
+     "best_rejected_rank": 37,
+     "median_accepted_rank": 424710.0
+    }
+   },
+   "t_knn": 5.139753103256226,
+   "t_proposals": 0.93153977394104,
+   "t_select": 0.33216214179992676
+  }
+ ],
+ "leaves_per_output": {
+  "1": 7878,
+  "2": 28416,
+  "3": 45158,
+  "4": 278561,
+  "5": 2725,
+  "6": 7408,
+  "7": 19179,
+  "8": 191650,
+  "9": 2503
+ },
+ "implied_over_leaf_mass": 2.1051503544522303,
+ "mass_ratio_quantiles": [
+  0.6219699973700883,
+  1.1359951926659762,
+  9.71390817667421,
+  804.2292780876828,
+  82263.49409888685
+ ],
+ "alpha_gt_099": 0.8024895540191747,
+ "peak_gpu_gb": 6.439980506896973,
+ "peak_rss_gb": 5.399425506591797,
+ "load": [
+  5.845703125,
+  6.490234375,
+  12.271484375
+ ],
+ "sha": "e1c0d436333a70e6cb2cdecc9ffe22d684f0c1df08547e0c7d28d9073ef1b056",
+ "direct_check": {
+  "groups": 2000,
+  "max_relative_error": {
+   "W": 3.602639419529765e-16,
+   "mu": 7.221231664698051e-13,
+   "Sigma": 9.693513155043023e-14,
+   "f": 3.1363717594555685e-16,
+   "alpha": 1.1102230246251565e-16,
+   "perm": 5.862577493226437e-16
+  }
+ }
+}
