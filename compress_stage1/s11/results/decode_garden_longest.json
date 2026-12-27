@@ -1,0 +1,62 @@
+{
+ "K10": 583478,
+ "K_target": 1458696,
+ "batch1": {
+  "min_child_eig": 1.8408435853402663e-14,
+  "axis_histogram": [
+   583478,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "after_batch1": 1166956,
+ "batch2_parents": 291740,
+ "batch2": {
+  "min_child_eig": 1.8408438451372128e-14,
+  "axis_histogram": [
+   291740,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "after_batch2": 1458696,
+ "decode_sec": 3.174008846282959,
+ "peak_gpu_gb": 0.0,
+ "peak_rss_gb": 1.5754661560058594,
+ "input_bytes": 144704075,
+ "output_bytes": 361758140,
+ "selector": "longest",
+ "load": [
+  4.0625,
+  4.00927734375,
+  5.30712890625
+ ],
+ "reload_count": 1458696,
+ "sha": "bd7adcb0d048c202476fafc6285b2a78e0258ea3cbb5bdd56b7dbbfb39377bac"
+}

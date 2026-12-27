@@ -68,3 +68,6 @@ py                          venv wrapper used by every command
 - **2026-12-24, training-free inverse-NanoGS split pilot (bicycle, garden, room): STOP.** Valid inverse splits exist, but the
   best of 16 symmetric equal-colour splits is further from the true children than the unsplit parent (summed error +45%, +19%,
   +49%). The 10% to 25% decoder was not run. See [`compress_stage1/s10/decision.md`](compress_stage1/s10/decision.md).
+- **2026-12-24, backward-NanoGS full-scene rollout (10% to exact 25%): negative.** Real-neighbour decode is 0.37, 0.44 and
+  0.72 dB below its own 10% input (bicycle, garden, room); direct NanoGS 25% is 1.9 to 2.2 dB above it. See
+  [`compress_stage1/s11/decision.md`](compress_stage1/s11/decision.md).

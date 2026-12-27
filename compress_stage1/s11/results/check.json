@@ -1,0 +1,7 @@
+{
+ "writer_bytes_identical": true,
+ "reload_mapping_max_diff": 0.0,
+ "G_argmax_agreement": 1.0,
+ "G_max_score_gap_of_disagreements": 0.0,
+ "non_finite_G": 0
+}
