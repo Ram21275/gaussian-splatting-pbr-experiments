@@ -1,0 +1,16 @@
+{
+  "scene": "bicycle",
+  "arm": "A_bytes",
+  "fraction": 0.1,
+  "count": 669125,
+  "target_count": 669125,
+  "ratio": 0.1091209262169938,
+  "ply_bytes": 165944531,
+  "sidecar_bytes": 0,
+  "total_bytes": 165944531,
+  "reference_bytes": 165944542,
+  "byte_delta": -11,
+  "encode_seconds": 145.92064060200937,
+  "peak_rss_gib": 5.3096160888671875,
+  "ply_sha256": "3018aa5efd97890c357600ce159c0ba6e839c97ae9ee62d8599c9447533b406d"
+}

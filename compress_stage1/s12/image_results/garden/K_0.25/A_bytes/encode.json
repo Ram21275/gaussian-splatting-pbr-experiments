@@ -1,0 +1,16 @@
+{
+  "scene": "garden",
+  "arm": "A_bytes",
+  "fraction": 0.25,
+  "count": 1585770,
+  "target_count": 1585770,
+  "ratio": 0.2717786125416125,
+  "ply_bytes": 393272492,
+  "sidecar_bytes": 0,
+  "total_bytes": 393272492,
+  "reference_bytes": 393272504,
+  "byte_delta": -12,
+  "encode_seconds": 97.14469653577544,
+  "peak_rss_gib": 5.054107666015625,
+  "ply_sha256": "0367047bc98b4ac5c1c5c09911b57e20cb1a6c97efa7c9894dacd2c383d37689"
+}

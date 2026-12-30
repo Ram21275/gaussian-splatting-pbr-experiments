@@ -1,0 +1,11 @@
+{
+  "scene": "room",
+  "input_edges": 3000,
+  "finite_edges": 3000,
+  "mean_recovered_fraction": 0.39376876039638453,
+  "mean_shaded_error": 0.03781679330660098,
+  "seconds": 8.90118755097501,
+  "byte_penalty": 0,
+  "csv": "/media/kavinder/hdd3/platos-store/RAM/gs-adaptive-merge/compress_stage1/s12/analytic_results/room_edges.csv",
+  "interpretation": "Candidate diagnostic only; no textured rasterizer or full-scene PSNR"
+}

@@ -1,0 +1,11 @@
+{
+  "scene": "bicycle",
+  "fraction": 0.25,
+  "arm": "C",
+  "count": 1532988,
+  "rounds": 2,
+  "gradient_rows_aligned": true,
+  "max_abs_reload_delta": 0.0,
+  "max_rel_reload_delta": 0.0,
+  "ply_sha256": "8958ab739deca5c41262983e12c1acdabb5cde41162da422b82c5b84f4f83a95"
+}

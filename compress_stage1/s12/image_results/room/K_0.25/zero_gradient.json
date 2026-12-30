@@ -1,0 +1,203 @@
+{
+  "scene": "room",
+  "fraction": 0.25,
+  "count": 398344,
+  "official_ply_sha256": "fdef4d12ad21509cf66d503468145218b9f13fdaafe660328932adf5821287c2",
+  "zero_gradient": [
+    {
+      "camera": "DSCF4667.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4675.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4683.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4691.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4699.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4707.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4715.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4723.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4731.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4739.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4747.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4755.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4763.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4771.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4779.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4787.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4795.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4803.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4811.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4819.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4827.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4835.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4843.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4851.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4859.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4867.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4875.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4883.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4891.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4899.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4907.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4915.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4923.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4931.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4939.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4947.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4955.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4963.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSCF4971.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    }
+  ]
+}

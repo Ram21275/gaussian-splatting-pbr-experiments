@@ -1,0 +1,133 @@
+{
+  "scene": "bicycle",
+  "fraction": 0.25,
+  "count": 1532988,
+  "official_ply_sha256": "abfb30c807b6831d55143664495ab5a6c6d93d015efd3c03cc3931f5dda2df52",
+  "zero_gradient": [
+    {
+      "camera": "_DSC8679.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8687.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8695.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8703.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8711.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8719.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8727.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8735.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8744.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8752.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8760.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8768.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8776.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8784.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8792.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8800.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8808.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8816.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8824.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8832.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8840.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8848.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8856.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8864.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "_DSC8872.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    }
+  ]
+}

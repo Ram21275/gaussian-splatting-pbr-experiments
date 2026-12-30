@@ -1,0 +1,11 @@
+{
+  "scene": "garden",
+  "input_edges": 3000,
+  "finite_edges": 3000,
+  "mean_recovered_fraction": 0.4684081482990221,
+  "mean_shaded_error": 0.04459248528933476,
+  "seconds": 33.304298569099046,
+  "byte_penalty": 0,
+  "csv": "/media/kavinder/hdd3/platos-store/RAM/gs-adaptive-merge/compress_stage1/s12/analytic_results/garden_edges.csv",
+  "interpretation": "Candidate diagnostic only; no textured rasterizer or full-scene PSNR"
+}

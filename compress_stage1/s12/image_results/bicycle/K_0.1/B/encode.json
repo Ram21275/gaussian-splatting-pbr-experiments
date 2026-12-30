@@ -1,0 +1,40 @@
+{
+  "scene": "bicycle",
+  "arm": "B",
+  "fraction": 0.1,
+  "initial": 6131954,
+  "pruned": 3225924,
+  "count": 613195,
+  "actual_count": 613195,
+  "rounds": [
+    {
+      "n_before": 3225924,
+      "edges": 32309474,
+      "pairs": 1562959,
+      "pairs_sha256": "4bc72b357245551605e816d083bc38cc935c7ca8035de5399f25c4f0def7a575",
+      "seconds": 76.01614591688849
+    },
+    {
+      "n_before": 1662965,
+      "edges": 16488592,
+      "pairs": 805381,
+      "pairs_sha256": "ae05bc1f7c7077e3927e153a39fd829b614eee4d49892a281d563cf16f735207",
+      "seconds": 37.83182519697584
+    },
+    {
+      "n_before": 857584,
+      "edges": 8436152,
+      "pairs": 244389,
+      "pairs_sha256": "75b8f65f806cf79e802a9359587ff9d1077fd59121fed31731ef827032ed1fce",
+      "seconds": 16.01227112300694
+    }
+  ],
+  "ply_sha256": "d577f14d9d7d640b61b88e36aa2254a08ea486f92daffa9635cb3d3c2713386b",
+  "ply_bytes": 152073891,
+  "sidecar_bytes": 13870651,
+  "total_bytes": 165944542,
+  "encode_seconds": 150.6236831578426,
+  "peak_rss_gib": 5.3080902099609375,
+  "gradient_nonzero": 609420,
+  "sidecar_version": 1
+}

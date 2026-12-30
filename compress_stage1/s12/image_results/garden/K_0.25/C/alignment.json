@@ -1,0 +1,11 @@
+{
+  "scene": "garden",
+  "fraction": 0.25,
+  "arm": "C",
+  "count": 1458696,
+  "rounds": 2,
+  "gradient_rows_aligned": true,
+  "max_abs_reload_delta": 0.0,
+  "max_rel_reload_delta": 0.0,
+  "ply_sha256": "9099a10094071e13106f0b6046376d02ede8ee1d0cbd46a9da85a839d6cf4a6c"
+}

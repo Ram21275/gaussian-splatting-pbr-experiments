@@ -1,0 +1,11 @@
+{
+  "scene": "room",
+  "fraction": 0.25,
+  "arm": "C",
+  "count": 398344,
+  "rounds": 2,
+  "gradient_rows_aligned": true,
+  "max_abs_reload_delta": 0.0,
+  "max_rel_reload_delta": 0.0,
+  "ply_sha256": "785f195dd393c8df7a58356ab7079cd8568d635e14eeee0bd210e623329dd691"
+}

@@ -1,0 +1,40 @@
+{
+  "scene": "room",
+  "arm": "B",
+  "fraction": 0.1,
+  "initial": 1593376,
+  "pruned": 846189,
+  "count": 159338,
+  "actual_count": 159338,
+  "rounds": [
+    {
+      "n_before": 846189,
+      "edges": 8611367,
+      "pairs": 410214,
+      "pairs_sha256": "8d3936a1d4c410459cab328f699955176bfae46e6fdfd7206318e77c16825410",
+      "seconds": 19.565584030933678
+    },
+    {
+      "n_before": 435975,
+      "edges": 4401834,
+      "pairs": 211147,
+      "pairs_sha256": "a5017f0f8cc79ed07705772d19756d621311fbdf89ca36a5f27a100a48204ff2",
+      "seconds": 9.317727423971519
+    },
+    {
+      "n_before": 224828,
+      "edges": 2248926,
+      "pairs": 65490,
+      "pairs_sha256": "60a564294ebb16cc54aa14e44e9b1796b2a01a78b339fc5cd0410e3c2093b9d0",
+      "seconds": 3.8455751091241837
+    }
+  ],
+  "ply_sha256": "f07278289631e2117591fb7d180bcf790da937f55fa64ba2e8da7a384d8d34f2",
+  "ply_bytes": 39517355,
+  "sidecar_bytes": 3583032,
+  "total_bytes": 43100387,
+  "encode_seconds": 38.27013297309168,
+  "peak_rss_gib": 1.4093360900878906,
+  "gradient_nonzero": 157803,
+  "sidecar_version": 1
+}

@@ -1,0 +1,33 @@
+{
+  "scene": "garden",
+  "arm": "B",
+  "fraction": 0.25,
+  "initial": 5834784,
+  "pruned": 3063711,
+  "count": 1458696,
+  "actual_count": 1458696,
+  "rounds": [
+    {
+      "n_before": 3063711,
+      "edges": 30607393,
+      "pairs": 1484395,
+      "pairs_sha256": "e174f15215821d2a790a0af31782f90e8502b3784f2ede0c5c28e19995be3139",
+      "seconds": 71.51656061201356
+    },
+    {
+      "n_before": 1579316,
+      "edges": 15554885,
+      "pairs": 120620,
+      "pairs_sha256": "b53653ec8e58ae6b8fc553025d1901319e8d5b0f0726c526dcaf9b0928d7b159",
+      "seconds": 28.835849781986326
+    }
+  ],
+  "ply_sha256": "ce3dc248636e7a278a7829f1b0ef01f191da970db7b4124b4c93c1d129a7246e",
+  "ply_bytes": 361758140,
+  "sidecar_bytes": 31514364,
+  "total_bytes": 393272504,
+  "encode_seconds": 125.67532911011949,
+  "peak_rss_gib": 5.054176330566406,
+  "gradient_nonzero": 1379452,
+  "sidecar_version": 1
+}

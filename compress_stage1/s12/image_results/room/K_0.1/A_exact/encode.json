@@ -1,0 +1,16 @@
+{
+  "scene": "room",
+  "arm": "A_exact",
+  "fraction": 0.1,
+  "count": 159338,
+  "target_count": 159338,
+  "ratio": 0.09999993724017432,
+  "ply_bytes": 39517355,
+  "sidecar_bytes": 0,
+  "total_bytes": 39517355,
+  "reference_bytes": null,
+  "byte_delta": null,
+  "encode_seconds": 33.93958284682594,
+  "peak_rss_gib": 1.4098281860351562,
+  "ply_sha256": "f07278289631e2117591fb7d180bcf790da937f55fa64ba2e8da7a384d8d34f2"
+}

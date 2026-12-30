@@ -1,0 +1,128 @@
+{
+  "scene": "garden",
+  "fraction": 0.25,
+  "count": 1458696,
+  "official_ply_sha256": "ce3dc248636e7a278a7829f1b0ef01f191da970db7b4124b4c93c1d129a7246e",
+  "zero_gradient": [
+    {
+      "camera": "DSC07956.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC07964.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC07972.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC07980.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC07988.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC07996.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08004.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08012.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08020.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08028.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08036.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08044.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08052.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08060.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08068.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08076.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08084.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08092.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08100.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08108.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08116.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08124.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08132.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    },
+    {
+      "camera": "DSC08140.JPG",
+      "max_abs": 0.0,
+      "bitwise": true
+    }
+  ]
+}
